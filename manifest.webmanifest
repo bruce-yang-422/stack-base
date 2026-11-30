@@ -1,8 +1,8 @@
 {
   "id": "./",
-  "name": "Stack Base — 本機優先工具集合",
+  "name": "Stack Base — 本機優先工具合輯",
   "short_name": "Stack Base",
-  "description": "收錄 Bruce Yang 開發的本機優先網頁工具、PWA 與瀏覽器擴充功能，免登入、支援離線瀏覽與快捷啟動。",
+  "description": "收錄 Bruce Yang 開發的本機優先網頁工具、PWA 與瀏覽器擴充功能，免登入、支援離線瀏覽與快速開啟。",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
@@ -45,8 +45,8 @@
   ],
   "shortcuts": [
     {
-      "name": "精簡啟動模式",
-      "short_name": "精簡模式",
+      "name": "精簡清單檢視",
+      "short_name": "精簡清單",
       "url": "./?view=compact",
       "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
     },

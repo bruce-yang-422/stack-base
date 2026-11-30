@@ -64,7 +64,7 @@ export const TOOLS_CATALOG = [
       ],
     },
     privacy: {
-      zh: '表單內容、個人資料與範本全部保存在瀏覽器本機，無需後端伺服器。',
+      zh: '表單內容、個人資料與範本全部儲存在瀏覽器本機，不需後端伺服器。',
       en: 'All form entries, saved profiles, and templates remain locally in your browser with no backend.',
     },
     tech: ['Vanilla JS', 'PWA', 'Print Layout', 'JSON Backup'],
@@ -91,7 +91,7 @@ export const TOOLS_CATALOG = [
     },
     highlights: {
       zh: [
-        '一鍵轉換並複製，直接貼上 FB／IG／Threads 不跑版',
+        '轉換後直接複製，貼上 FB／IG／Threads 不跑版',
         '內建中英數自動留白與全半形標點整理',
         '保留操作歷史紀錄與即時字數／行數統計',
       ],
@@ -102,7 +102,7 @@ export const TOOLS_CATALOG = [
       ],
     },
     privacy: {
-      zh: '文字全程在瀏覽器本機處理，免帳號、不上傳。',
+      zh: '文字全程在瀏覽器本機處理，免帳號、不會上傳。',
       en: 'All text stays in your browser—no account, no server upload.',
     },
     tech: ['Vanilla JS', 'PWA', 'Service Worker'],
@@ -141,7 +141,7 @@ export const TOOLS_CATALOG = [
       ],
     },
     privacy: {
-      zh: '網址解析完全在本機執行，不回傳任何瀏覽紀錄。',
+      zh: '網址解析全程於本機執行，不會傳送任何瀏覽紀錄。',
       en: 'URLs are parsed locally with zero telemetry or browsing logs.',
     },
     tech: ['Vanilla JS', 'Chrome MV3', 'PWA'],
@@ -169,9 +169,9 @@ export const TOOLS_CATALOG = [
     },
     highlights: {
       zh: [
-        '依網域快速檢索、分類並批次刪除指定 Cookie',
+        '依網域快速搜尋、分類並批次刪除指定 Cookie',
         '支援 JSON、Netscape 與 HTTP Header 三種格式匯出',
-        '產品網站提供完整功能說明與 Chrome 商店安裝入口',
+        '產品網站提供完整功能說明與 Chrome 線上應用程式商店連結',
       ],
       en: [
         'Fast per-domain search, grouping, and batch cookie deletion',
@@ -236,18 +236,18 @@ export const TOOLS_CATALOG = [
     platforms: ['web'],
     isWebApp: true,
     summary: {
-      zh: '最多 50 張圖片拖曳排序，直向、橫向或網格合併，支援自動切段與 ZIP 下載。',
+      zh: '最多 50 張圖片拖曳排序，支援直向、橫向或網格合併，以及自動分段與 ZIP 下載。',
       en: 'Merge up to 50 images vertically, horizontally, or in grids with slicing and ZIP export.',
     },
     description: {
-      zh: '上傳最多 50 張 JPG／PNG／WebP 圖片並拖曳排序，自由選擇直向長圖、橫向拼接或網格拼貼，可微調尺寸、DPI、背景色、圓角、間距與固定高度切段，多段結果一鍵打包 ZIP。另附 Python CLI 批次工具。',
+      zh: '上傳最多 50 張 JPG／PNG／WebP 圖片並拖曳排序，可自由選擇直向長圖、橫向拼接或網格拼貼，也能微調尺寸、DPI、背景色、圓角、間距與固定高度切段，多段結果可直接壓縮為 ZIP 下載；另附 Python CLI 批次工具。',
       en: 'Drag-and-sort up to 50 JPG/PNG/WebP images into vertical, horizontal, or grid layouts with custom DPI, margins, rounded corners, fixed slicing, and ZIP download—plus a Python CLI companion.',
     },
     highlights: {
       zh: [
-        '支援直向、橫向與自訂網格拼接，拖曳即時調整順序',
-        '可設尺寸、DPI、圓角、背景色與固定分段輸出並打包 ZIP',
-        '網頁版互動預覽＋Python CLI 雙軌批次流程',
+        '支援直向、橫向與自訂網格拼接，拖曳即可調整順序',
+        '可設尺寸、DPI、圓角、背景色與固定分段輸出並下載 ZIP',
+        '網頁版互動預覽搭配 Python CLI 批次處理流程',
       ],
       en: [
         'Vertical, horizontal, and grid layouts with drag-and-drop sorting',
@@ -256,7 +256,7 @@ export const TOOLS_CATALOG = [
       ],
     },
     privacy: {
-      zh: '圖片合併與切段皆在瀏覽器端即時渲染處理。',
+      zh: '圖片合併與分段皆在瀏覽器端即時運算處理，不會上傳圖片。',
       en: 'All image compositing and slicing execute client-side.',
     },
     tech: ['Vanilla JS', 'Canvas', 'Python CLI'],
@@ -284,8 +284,8 @@ export const TOOLS_CATALOG = [
     highlights: {
       zh: [
         '多戶獨立管理，自動計算每期抄表度數與水電費分攤',
-        '支援儲值金餘額追蹤與 LINE 格式化帳單一鍵複製',
-        '完整 CSV 匯出備份，無需綁定雲端帳號',
+        '支援儲值金餘額追蹤，並可快速複製 LINE 帳單文字',
+        '提供完整 CSV 匯出備份，不需綁定雲端帳號',
       ],
       en: [
         'Multi-unit meter tracking with automatic utility cost splitting',
@@ -294,7 +294,7 @@ export const TOOLS_CATALOG = [
       ],
     },
     privacy: {
-      zh: '帳務與房客資料全部留在本機瀏覽器，支援自主備份。',
+      zh: '帳務與房客資料全部留在本機瀏覽器，可自行匯出備份。',
       en: 'Tenant and billing records stay locally in your browser with self-managed CSV backups.',
     },
     tech: ['Vanilla JS', 'PWA', 'CSV Backup'],
@@ -316,14 +316,14 @@ export const TOOLS_CATALOG = [
       en: 'Read-only local Markdown/TXT viewer with file tree, Wiki Links, full-text search, Mermaid & KaTeX.',
     },
     description: {
-      zh: '免上傳的本機知識庫閱讀器，唯讀開啟 .md 與 .txt 筆記資料夾，內建檔案樹、全文搜尋、Wiki Links、內嵌筆記、標籤、雙向連結、文章目錄，並完整渲染 KaTeX 數學式、Mermaid 與 Graphviz 圖表。橫跨 Web PWA、Chrome／Edge 擴充與 Flutter Android App。',
+      zh: '免上傳的本機筆記閱讀器，唯讀開啟 .md 與 .txt 筆記資料夾，內建檔案樹、全文搜尋、Wiki Links、內嵌筆記、標籤、雙向連結、文章目錄，並完整支援 KaTeX 數學式、Mermaid 與 Graphviz 圖表顯示；橫跨網頁 PWA、Chrome／Edge 擴充功能與 Flutter Android App。',
       en: 'Read-only local Markdown & TXT vault reader supporting folder trees, full-text search, Wiki Links, embeds, backlinks, TOC, KaTeX, Mermaid, and Graphviz—available on Web PWA, Chrome/Edge, and Android.',
     },
     highlights: {
       zh: [
         '支援檔案樹、全文搜尋、Wiki Links、雙向連結與文章目錄',
-        '內建程式碼高亮、KaTeX 公式、Mermaid 與 Graphviz 圖表渲染',
-        '全平台覆蓋：Web PWA、Chrome／Edge 擴充功能、Flutter Android App，支援九語系',
+        '內建程式碼語法標示、KaTeX 數學公式、Mermaid 與 Graphviz 圖表',
+        '支援多平台：網頁 PWA、Chrome／Edge 擴充功能與 Android 應用程式（9 種語言）',
       ],
       en: [
         'Folder tree, full-text search, Wiki Links, backlinks, and live TOC',
@@ -354,14 +354,14 @@ export const TOOLS_CATALOG = [
       en: 'Unlock, merge, split, and rotate PDFs locally in your browser via WebAssembly.',
     },
     description: {
-      zh: '以 WebAssembly 在瀏覽器本機完成 PDF 批次解鎖、合併、分割、旋轉與頁面整理，無須把敏感合約或帳單上傳至第三方伺服器。同步提供網頁 PWA 與 Chrome／Edge 擴充功能。',
+      zh: '透過 WebAssembly 在瀏覽器本機完成 PDF 批次解鎖、合併、分割、旋轉與頁面整理，不必把敏感合約或帳單上傳至第三方伺服器；同時提供網頁 PWA 與 Chrome／Edge 擴充功能。',
       en: 'Process PDFs—unlock, merge, split, and rotate—entirely inside your browser using WebAssembly without uploading sensitive documents. Ships as a Web PWA and Chrome/Edge extension.',
     },
     highlights: {
       zh: [
-        '支援 PDF 批次解鎖、合併、分割、旋轉等日常文書處理',
-        'WebAssembly 本機引擎運算，處理速度快且完全離線可用',
-        '同時提供 Web PWA 與瀏覽器擴充功能版本',
+        '支援 PDF 批次解鎖、合併、分割、旋轉等常見文書整理',
+        '以 WebAssembly 在本機高速運算，完全離線也能使用',
+        '同時提供網頁 PWA 與瀏覽器擴充功能版本',
       ],
       en: [
         'Batch unlock, merge, split, and rotate PDFs effortlessly',
@@ -392,14 +392,14 @@ export const TOOLS_CATALOG = [
       en: 'Generate single or CSV/Excel batch QR codes & barcodes with printable label sheets.',
     },
     description: {
-      zh: '涵蓋網址、純文字、WiFi、vCard 名片、Email、電話、簡訊等格式，不僅能單張加標題與自選字型，更支援 CSV／Excel 批次產碼、條碼生成與標籤紙排版列印。',
+      zh: '涵蓋網址、純文字、Wi-Fi、vCard 名片、Email、電話、簡訊等格式，不僅能單張加標題與自選字型，也支援匯入 CSV／Excel 批次產生 QR Code、條碼與標籤紙排版列印。',
       en: 'Create URL, text, WiFi, vCard, email, phone, and SMS QR codes plus barcodes—individually with custom captions/fonts or in bulk from CSV/Excel ready for label-sheet printing.',
     },
     highlights: {
       zh: [
-        '支援網址、WiFi、vCard、Email、電話、簡訊與條碼格式',
-        '匯入 CSV／Excel 批次產碼，直接輸出標籤紙列印版型',
-        '可自訂標題與字型，另附 Python 批次工具鏈',
+        '支援網址、Wi-Fi、vCard、Email、電話、簡訊與條碼格式',
+        '匯入 CSV／Excel 批次產生 QR Code，直接輸出標籤紙列印版型',
+        '可自訂標題與字型，另附 Python 批次處理工具',
       ],
       en: [
         'Supports URL, WiFi, vCard, Email, phone, SMS QR codes & barcodes',
@@ -408,7 +408,7 @@ export const TOOLS_CATALOG = [
       ],
     },
     privacy: {
-      zh: '所有產碼、批次解析與排版皆在瀏覽器本機完成。',
+      zh: '所有 QR Code 編碼、試算表解析與排版皆在瀏覽器本機完成。',
       en: 'All encoding, spreadsheet parsing, and layout run locally in-browser.',
     },
     tech: ['Vanilla JS', 'PWA', 'Python CLI'],
@@ -430,14 +430,14 @@ export const TOOLS_CATALOG = [
       en: 'Track menstrual cycles and BBT with calendar views, ovulation estimates, 9 locales & backups.',
     },
     description: {
-      zh: '以 Vue 3 與 TypeScript 打造的隱私優先週期紀錄 PWA，支援日曆與歷史趨勢檢視、基礎體溫紀錄、排卵與關鍵日期估算、本機備份還原與九國介面語言。',
+      zh: '以 Vue 3 與 TypeScript 打造的隱私優先週期紀錄 PWA，支援日曆與歷史趨勢檢視、基礎體溫紀錄、排卵與關鍵日期估算、本機備份還原，並內建 9 種介面語言。',
       en: 'Privacy-first Vue 3 + TypeScript PWA for tracking cycles and basal body temperature, viewing calendar history, estimating ovulation windows, exporting backups, and switching across 9 languages.',
     },
     highlights: {
       zh: [
         '整合週期日曆、基礎體溫紀錄、歷史趨勢與估算日期',
-        '完整支援 9 國語系介面與自主匯出／匯入備份檔',
-        '純個人紀錄與參考工具（不取代專業醫療診斷）',
+        '支援 9 種介面語言，可自行匯出與還原備份檔',
+        '僅供個人紀錄與參考使用（不能取代專業醫療診斷）',
       ],
       en: [
         'Calendar view, BBT logging, history tracking, and date estimates',
@@ -468,14 +468,14 @@ export const TOOLS_CATALOG = [
       en: 'Convert 14 input formats (incl. HEIC) to 9 outputs with resize, watermarks, presets & ZIP.',
     },
     description: {
-      zh: '100% 瀏覽器端執行的批次圖片轉檔工具，支援 HEIC 等 14 類輸入格式與 BMP／GIF／ICO／SVG／WebP 等 9 種輸出，內建縮放、品質壓縮、批次命名、前後比較、浮水印、電商模板與 ZIP 打包下載。',
+      zh: '100% 於瀏覽器端執行的批次圖片轉檔工具，支援 HEIC 等 14 類輸入格式與 BMP／GIF／ICO／SVG／WebP 等 9 種輸出，內建縮放、品質壓縮、批次命名、前後比較、浮水印、電商尺寸範本與 ZIP 下載。',
       en: '100% client-side batch converter supporting 14 inputs (including HEIC) and 9 outputs (WebP, PNG, JPG, ICO, SVG, GIF, BMP, etc.), with resizing, renaming, before/after compare, watermarks, and e-commerce templates.',
     },
     highlights: {
       zh: [
         '支援 HEIC 等 14 類輸入與 9 種輸出格式，含 ICO／SVG 編碼',
-        '內建縮放、品質微調、浮水印、前後對比與電商尺寸模板',
-        '批次轉換後一鍵打包 ZIP 下載，免登入免排隊',
+        '內建縮放、品質調整、浮水印、前後比較與電商尺寸範本',
+        '批次轉換後可直接下載 ZIP，免登入也不用排隊等候',
       ],
       en: [
         '14 input formats (incl. HEIC) and 9 outputs including ICO & SVG',
@@ -484,7 +484,7 @@ export const TOOLS_CATALOG = [
       ],
     },
     privacy: {
-      zh: '100% client-side 本機解碼與轉檔，原圖不離開你的電腦。',
+      zh: '100% 於瀏覽器本機解碼與轉檔，原圖不會離開你的電腦。',
       en: '100% client-side decoding & encoding—photos never leave your machine.',
     },
     tech: ['Vanilla JS', 'HEIC Decoder', 'PWA'],
@@ -502,18 +502,18 @@ export const TOOLS_CATALOG = [
     platforms: ['web', 'pwa'],
     isWebApp: true,
     summary: {
-      zh: '完整 78 張偉特塔羅牌陣抽牌、組裝結構化 AI 解牌 Prompt，並支援 BYOK 直接呼叫 AI。',
+      zh: '完整 78 張偉特塔羅抽牌、整理結構化 AI 解牌 Prompt，並支援自備 API 金鑰直接解牌。',
       en: 'Draw from the 78-card RWS deck, assemble structured AI prompts, or use your own API key.',
     },
     description: {
-      zh: '收錄完整 78 張 1909 Rider–Waite–Smith 經典牌圖，依提問挑選牌陣抽牌後自動生成高品質解牌 Prompt；可自由複製到任意 AI 工具，也能以 BYOK 方式串接 OpenAI、Gemini 或 Claude 直接獲得解讀。',
+      zh: '收錄完整 78 張 1909 Rider–Waite–Smith 經典牌圖，依提問選擇牌陣抽牌後自動產生結構化解牌 Prompt；可複製到任何 AI 工具使用，也能透過 BYOK 自備 OpenAI、Gemini 或 Claude API 金鑰直接取得解讀。',
       en: 'Full 78-card 1909 Rider–Waite–Smith deck with curated spreads that craft structured reading prompts. Copy to any AI chat or plug in your own OpenAI, Gemini, or Claude API key.',
     },
     highlights: {
       zh: [
         '內建完整 78 張經典偉特塔羅正逆位與多種實用牌陣',
-        '自動生成結構化 AI 解牌 Prompt，一鍵複製隨處貼上',
-        '支援瀏覽器端 BYOK 直連 OpenAI、Gemini 或 Claude API',
+        '自動產生結構化 AI 解牌 Prompt，複製後即可貼到各大 AI 工具',
+        '支援瀏覽器端自備 API 金鑰（BYOK），直接串接 OpenAI、Gemini 或 Claude',
       ],
       en: [
         'Complete 78-card Rider–Waite–Smith deck with upright/reversed draws',
@@ -540,18 +540,18 @@ export const TOOLS_CATALOG = [
     platforms: ['extension'],
     isWebApp: false,
     summary: {
-      zh: '將雜亂網頁抽取為乾淨閱讀版面，可細調字體、欄寬、行距與網站專屬規則。',
+      zh: '將雜亂網頁擷取為乾淨閱讀版面，可細調字型、欄寬、行距與各網站專屬規則。',
       en: 'Extract clean article views from web pages with custom typography, width, spacing & per-site rules.',
     },
     description: {
-      zh: 'Chrome Manifest V3 網頁閱讀模式擴充功能，智慧抽取頁面正文並套用舒適版面；內建 Vue 設定頁，可建立排版預設集、針對不同網域設定規則與備份偏好，官網另提供即時互動排版展示。',
+      zh: 'Chrome Manifest V3 網頁閱讀模式擴充功能，自動擷取網頁內文並套用清爽閱讀版面；內建 Vue 設定頁，可建立排版範本、針對不同網域設定規則與備份偏好，官網也提供即時互動排版示範。',
       en: 'Chrome MV3 reader mode extension that extracts main article content into a serene layout, complete with Vue-powered presets, per-site rules, backups, and an interactive web demo.',
     },
     highlights: {
       zh: [
-        '智慧正文抽取，去除側欄與干擾元素還原專注閱讀',
-        '自由調整字體、字級、欄寬、行距與配色主題預設集',
-        '支援網站專屬規則與偏好設定備份，官網可直接試玩',
+        '自動擷取文章內文，去除側欄與干擾元素，專心閱讀',
+        '自由調整字型、文字大小、欄寬、行距與配色主題組合',
+        '支援網站專屬規則與設定備份，官網提供即時互動示範',
       ],
       en: [
         'Smart content extraction removes clutter for focused reading',
@@ -589,7 +589,7 @@ export const TOOLS_CATALOG = [
       zh: [
         '整合台灣銀行即時即期／現金買賣價與央行 5 年走勢圖',
         '支援分批換匯、出國領現與海外刷卡手續費情境試算',
-        '內建 8 國介面語系，零廣告免登入',
+        '內建 8 種介面語言，零廣告、免登入',
       ],
       en: [
         'Live Bank of Taiwan spot/cash quotes plus 5-year CBC trend charts',
@@ -598,7 +598,7 @@ export const TOOLS_CATALOG = [
       ],
     },
     privacy: {
-      zh: '僅向公開匯率資料源取得報價，不追蹤個人查詢紀錄。匯率僅供參考。',
+      zh: '僅向公開匯率資料來源取得報價，不追蹤個人查詢紀錄。匯率僅供參考。',
       en: 'Fetches public FX feeds directly with zero tracking. Rates are for reference only.',
     },
     tech: ['Chrome MV3', 'Vue 3', 'TypeScript', 'Tailwind'],
@@ -620,13 +620,13 @@ export const TOOLS_CATALOG = [
       en: 'Pick meals from 212 Taiwanese dishes or saved spots by time, budget, health level & history.',
     },
     description: {
-      zh: '終結午晚餐與宵夜選擇障礙！內建 212 種台灣日常外食矩陣並可建立個人口袋餐廳，依時段、預算、健康燈號、口味與料理類型篩選、近期去重，並串接地圖搜尋與飲食歷史備份。',
+      zh: '解決午晚餐與宵夜選擇障礙！內建 212 種台灣日常外食清單，並可建立自己的口袋餐廳名單，依時段、預算、健康燈號、口味與料理類型篩選、自動排除近期吃過的項目，並串接地圖搜尋與飲食紀錄備份。',
       en: 'Beat meal indecision with 212 Taiwanese everyday dishes plus custom saved restaurants. Filter by mealtime, budget, health light, flavor, avoid recent repeats, search maps, and back up logs as JSON.',
     },
     highlights: {
       zh: [
-        '內建 212 種台灣日常外食與自訂口袋餐廳清單',
-        '支援時段、預算、健康燈號、口味篩選與近期去重機制',
+        '內建 212 種台灣日常外食與自訂口袋餐廳名單',
+        '支援時段、預算、健康燈號、口味篩選，並可排除近期重複選項',
         '結合定位、OpenStreetMap 與 Google 地圖查詢，附 JSON 備份',
       ],
       en: [
@@ -645,7 +645,7 @@ export const TOOLS_CATALOG = [
   {
     id: 'wifi_qr_code_generator',
     name: { zh: 'WiFi QR Code Generator', en: 'WiFi QR Code Generator' },
-    subtitle: { zh: '常用 Wi-Fi 掃碼卡片與向量匯出', en: 'Printable Wi-Fi Cards & Vector Export' },
+    subtitle: { zh: '常用 Wi-Fi QR Code 卡片與向量匯出', en: 'Printable Wi-Fi Cards & Vector Export' },
     category: 'docs',
     url: 'https://wifiqr.stack-base.com/',
     repo: 'https://github.com/bruce-yang-422/wifi-qr-code-generator',
@@ -658,7 +658,7 @@ export const TOOLS_CATALOG = [
       en: 'Create 2.4G/5G/Wi-Fi 7 MLO QR cards with A4/A5 print layouts, PNG, SVG & K100 EPS export.',
     },
     description: {
-      zh: '快速為居家、門市或辦公室建立訪客連線 QR Code，支援 2.4 GHz、5 GHz、Wi-Fi 7 MLO 與常用網路管理，可輸出 A4／A5／雙 A5 列印版、PDF、分享圖、SVG 及印刷級 K100 EPS，並支援 CSV／Excel 匯入與八國語系。',
+      zh: '快速為居家、門市或辦公室建立訪客連線 QR Code，支援 2.4 GHz、5 GHz、Wi-Fi 7 MLO 與常用網路管理，可輸出 A4／A5／雙 A5 列印版、PDF、分享圖、SVG 及印刷用 K100 EPS，並支援 CSV／Excel 匯入與 8 種介面語言。',
       en: 'Generate scannable QR cards for 2.4GHz, 5GHz, Wi-Fi 7 MLO & guest networks. Export A4/A5 prints, PDF, transparent PNG, SVG, and print-ready K100 EPS, with CSV/Excel import and 8 languages.',
     },
     highlights: {
