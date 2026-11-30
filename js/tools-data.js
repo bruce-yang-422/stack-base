@@ -191,7 +191,7 @@ export const TOOLS_CATALOG = [
     name: { zh: '圖片色票工作室', en: 'Image Palette Studio' },
     subtitle: { zh: '圖片取色、調和配色與設計匯出', en: 'Color Extraction & Design Token Studio' },
     category: 'image',
-    url: 'https://bruce-yang-422.github.io/image-palette-studio/',
+    url: 'https://palette.stack-base.com/',
     repo: 'https://github.com/bruce-yang-422/image-palette-studio',
     icon: 'assets/tools/image_palette_studio.png',
     accent: '#8B5CF6',

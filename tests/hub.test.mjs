@@ -58,8 +58,8 @@ test('Catalog contains all 17 tools with unique IDs, valid URLs, and existing ic
 test('Catalog statistics match STACK_BASE_TOOLS_CATALOG.md counts', () => {
   const stats = computeCatalogStats(TOOLS_CATALOG);
   assert.equal(stats.total, 17);
-  assert.equal(stats.stackBase, 15);
-  assert.equal(stats.external, 2);
+  assert.equal(stats.stackBase, 16);
+  assert.equal(stats.external, 1);
   assert.equal(stats.web, 14);
   assert.equal(stats.pwa, 13);
   assert.equal(stats.extension, 6);
@@ -68,15 +68,16 @@ test('Catalog statistics match STACK_BASE_TOOLS_CATALOG.md counts', () => {
   assert.equal(isStackBaseDomain('https://parchment.stack-base.com/'), true);
   assert.equal(isStackBaseDomain('https://office-forms.stack-base.com/'), true);
   assert.equal(isStackBaseDomain('https://textview.stack-base.com/'), true);
+  assert.equal(isStackBaseDomain('https://palette.stack-base.com/'), true);
   assert.equal(isStackBaseDomain('https://stack-base.com/'), true);
-  assert.equal(isStackBaseDomain('https://bruce-yang-422.github.io/image-palette-studio/'), false);
+  assert.equal(isStackBaseDomain('https://bruce-yang-422.github.io/landlord-billing-manager/'), false);
 
   const stackBaseOnly = filterAndSortTools(TOOLS_CATALOG, { domainScope: 'stack-base' });
   const externalOnly = filterAndSortTools(TOOLS_CATALOG, { domainScope: 'external' });
-  assert.equal(stackBaseOnly.length, 15);
+  assert.equal(stackBaseOnly.length, 16);
   assert.deepEqual(
     externalOnly.map((t) => t.id),
-    ['image_palette_studio', 'landlord-billing-manager']
+    ['landlord-billing-manager']
   );
 });
 
