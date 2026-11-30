@@ -267,7 +267,7 @@ export const TOOLS_CATALOG = [
     name: { zh: '房東帳務管理工具', en: 'Landlord Billing Manager' },
     subtitle: { zh: '租金、抄表與水電分攤帳單', en: 'Rent, Utilities & Meter Billing' },
     category: 'life',
-    url: 'https://bruce-yang-422.github.io/landlord-billing-manager/',
+    url: 'https://rentbill.stack-base.com/',
     repo: 'https://github.com/bruce-yang-422/landlord-billing-manager',
     icon: 'assets/tools/landlord-billing-manager.png',
     accent: '#0D9488',

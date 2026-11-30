@@ -938,6 +938,10 @@ kbd {
   flex-wrap: wrap;
 }
 
+.platform-filters[hidden] {
+  display: none;
+}
+
 .filter-label {
   font-size: 12px;
   font-weight: 600;
