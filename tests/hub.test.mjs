@@ -173,6 +173,7 @@ test('HTML DOM IDs, Service Worker precache assets, and PWA manifest are consist
   for (const icon of manifest.icons) {
     assert.ok(fs.existsSync(path.join(ROOT, icon.src)), `Missing manifest icon: ${icon.src}`);
   }
+  assert.ok(fs.existsSync(path.join(ROOT, 'assets', 'og-image.jpg')), 'Missing SEO OG image: assets/og-image.jpg');
   assert.equal(manifest.display, 'standalone');
   assert.ok(manifest.id, 'Manifest should declare stable id');
   assert.ok(manifest.icons.some((i) => i.purpose === 'any'), 'Manifest should include purpose=any icon');
@@ -186,4 +187,24 @@ test('HTML DOM IDs, Service Worker precache assets, and PWA manifest are consist
     assert.equal('folder' in tool, false, `Public tool data should not expose local folder field: ${tool.id}`);
   }
   assert.ok(!appJs.includes('drawerWorkspace'), 'UI should not render local project folder paths');
+
+  // SEO metadata & structured data (@graph) consistency checks
+  assert.ok(html.includes('rel="canonical" href="https://stack-base.com/"'), 'Missing canonical link');
+  assert.ok(html.includes('hreflang="zh-Hant-TW"'), 'Missing hreflang alternate link');
+  assert.ok(html.includes('property="og:image" content="https://stack-base.com/assets/og-image.jpg"'), 'Missing og:image');
+  assert.ok(html.includes('name="twitter:card" content="summary_large_image"'), 'Missing twitter summary_large_image');
+
+  const ldMatch = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
+  assert.ok(ldMatch, 'Missing JSON-LD structured data script');
+  const ldJson = JSON.parse(ldMatch[1]);
+  assert.ok(Array.isArray(ldJson['@graph']), 'JSON-LD should use @graph');
+  const itemList = ldJson['@graph'].find((n) => n['@type'] === 'ItemList');
+  assert.ok(itemList, 'JSON-LD @graph should contain ItemList');
+  assert.equal(itemList.numberOfItems, TOOLS_CATALOG.length);
+  assert.equal(itemList.itemListElement.length, TOOLS_CATALOG.length);
+  const ldUrls = new Set(itemList.itemListElement.map((el) => el.item.url));
+  for (const tool of TOOLS_CATALOG) {
+    assert.ok(ldUrls.has(tool.url), `JSON-LD ItemList missing tool URL: ${tool.url}`);
+    assert.ok(html.includes(`href="${tool.url}"`), `Static HTML noscript fallback missing tool link: ${tool.url}`);
+  }
 });

@@ -1,19 +1,23 @@
 <!DOCTYPE html>
-<html lang="zh-TW">
+<html lang="zh-Hant-TW">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Stack Base｜本機優先網頁工具與瀏覽器擴充功能</title>
-  <meta name="description" content="收錄由 Bruce Yang 開發的 17 款本機優先網頁工具、PWA 與瀏覽器擴充功能，涵蓋表單填寫中心、Parchment、PDF 本機工具箱、Switch Image、BlankFlow、QRForge、TWD Rate Pulse 等。免登入、資料不上傳，打開就能用。" />
+  <meta name="description" content="收錄 17 款由 Bruce Yang 開發的免費本機優先網頁工具、PWA 與 Chrome／Edge 擴充功能，涵蓋表單填寫、Markdown 閱讀、PDF 本機解鎖與合併、圖片轉檔與色票、QR Code、台幣匯率與房東帳務。免登入、資料不上傳，打開瀏覽器就能用。" />
+  <meta name="keywords" content="Stack Base, 免費線上工具, 本機優先工具, 離線 PWA, Chrome 擴充功能, PDF 解鎖, 圖片轉檔, 圖片色票, Markdown 閱讀器, QR Code 產生器, WiFi QR Code, 行政表單列印, 台幣匯率, 房東帳務, 貼文空行轉換, 乾淨連結, Bruce Yang" />
   <meta name="author" content="Bruce Yang" />
   <meta name="theme-color" content="#f7f6f2" id="metaThemeColor" />
-  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
   <meta name="application-name" content="Stack Base" />
+  <meta name="format-detection" content="telephone=no" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="Stack Base" />
   <link rel="canonical" href="https://stack-base.com/" />
+  <link rel="alternate" hreflang="zh-Hant-TW" href="https://stack-base.com/" />
+  <link rel="alternate" hreflang="x-default" href="https://stack-base.com/" />
 
   <!-- Icons & PWA -->
   <link rel="icon" href="icons/icon.svg" type="image/svg+xml" />
@@ -24,29 +28,288 @@
   <!-- Open Graph / Twitter -->
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="zh_TW" />
+  <meta property="og:locale:alternate" content="en_US" />
   <meta property="og:site_name" content="Stack Base" />
   <meta property="og:url" content="https://stack-base.com/" />
   <meta property="og:title" content="Stack Base｜本機優先網頁工具與瀏覽器擴充功能" />
-  <meta property="og:description" content="收錄 17 款本機優先網頁工具、PWA 與瀏覽器擴充功能，涵蓋文字閱讀、圖片處理、文件表單、條碼與生活財務。免註冊、資料不上傳，打開就能用。" />
-  <meta property="og:image" content="https://stack-base.com/icons/icon-512.png" />
-  <meta name="twitter:card" content="summary" />
+  <meta property="og:description" content="收錄 17 款免費本機優先網頁工具、PWA 與瀏覽器擴充功能，涵蓋文字閱讀、圖片處理、文件表單、條碼與生活財務。免註冊、資料不上傳，打開就能用。" />
+  <meta property="og:image" content="https://stack-base.com/assets/og-image.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1731" />
+  <meta property="og:image:height" content="909" />
+  <meta property="og:image:alt" content="Stack Base 本機優先網頁工具與瀏覽器擴充功能統一入口" />
+  <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Stack Base｜本機優先網頁工具與瀏覽器擴充功能" />
-  <meta name="twitter:description" content="17 款免註冊、本機優先的網頁工具、PWA 與瀏覽器擴充功能統一入口。" />
-  <meta name="twitter:image" content="https://stack-base.com/icons/icon-512.png" />
+  <meta name="twitter:description" content="17 款免註冊、本機優先的免費網頁工具、PWA 與瀏覽器擴充功能統一入口。" />
+  <meta name="twitter:image" content="https://stack-base.com/assets/og-image.jpg" />
+  <meta name="twitter:image:alt" content="Stack Base 本機優先網頁工具與瀏覽器擴充功能統一入口" />
 
-  <!-- Structured Data -->
+  <!-- Structured Data (@graph: WebSite + CollectionPage + ItemList of 17 SoftwareApplications) -->
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
-      "@type": "CollectionPage",
-      "name": "Stack Base",
-      "url": "https://stack-base.com/",
-      "description": "收錄 Bruce Yang 開發的 17 款本機優先網頁工具、PWA 與瀏覽器擴充功能。",
-      "author": {
-        "@type": "Person",
-        "name": "Bruce Yang",
-        "url": "https://github.com/bruce-yang-422"
-      }
+      "@graph": [
+        {
+          "@type": "WebSite",
+          "@id": "https://stack-base.com/#website",
+          "url": "https://stack-base.com/",
+          "name": "Stack Base",
+          "description": "本機優先網頁工具、PWA 與瀏覽器擴充功能統一入口。",
+          "inLanguage": ["zh-Hant-TW", "en"],
+          "author": {
+            "@type": "Person",
+            "@id": "https://github.com/bruce-yang-422#person",
+            "name": "Bruce Yang",
+            "url": "https://github.com/bruce-yang-422"
+          }
+        },
+        {
+          "@type": "CollectionPage",
+          "@id": "https://stack-base.com/#webpage",
+          "url": "https://stack-base.com/",
+          "name": "Stack Base｜本機優先網頁工具與瀏覽器擴充功能",
+          "description": "收錄 17 款由 Bruce Yang 開發的免費本機優先網頁工具、PWA 與瀏覽器擴充功能，免登入、資料皆在瀏覽器本機處理。",
+          "inLanguage": "zh-Hant-TW",
+          "dateModified": "2026-11-30",
+          "isPartOf": { "@id": "https://stack-base.com/#website" },
+          "primaryImageOfPage": {
+            "@type": "ImageObject",
+            "url": "https://stack-base.com/assets/og-image.jpg",
+            "width": 1731,
+            "height": 909
+          },
+          "mainEntity": { "@id": "https://stack-base.com/#itemlist" }
+        },
+        {
+          "@type": "ItemList",
+          "@id": "https://stack-base.com/#itemlist",
+          "name": "Stack Base 收錄工具清單",
+          "numberOfItems": 17,
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "item": {
+                "@type": "SoftwareApplication",
+                "name": "表單填寫中心",
+                "url": "https://office-forms.stack-base.com/",
+                "description": "整合請假、請款、加班、出差、採購、收據、支出證明等 12 種行政財務表單，支援草稿、範本與 A5／A4 列印。",
+                "applicationCategory": "BusinessApplication",
+                "operatingSystem": "Web, PWA",
+                "offers": { "@type": "Offer", "price": "0", "priceCurrency": "TWD" }
+              }
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "item": {
+                "@type": "SoftwareApplication",
+                "name": "BlankFlow",
+                "url": "https://blankflow.stack-base.com/",
+                "description": "保留社群貼文空白行、中英數自動加空格、全半形轉換與字數統計。",
+                "applicationCategory": "UtilitiesApplication",
+                "operatingSystem": "Web, PWA",
+                "offers": { "@type": "Offer", "price": "0", "priceCurrency": "TWD" }
+              }
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "item": {
+                "@type": "SoftwareApplication",
+                "name": "Clean URL（乾淨連結）",
+                "url": "https://cleanlink.stack-base.com/",
+                "description": "移除 UTM、fbclid 等追蹤參數，快速複製乾淨可分享的網址。",
+                "applicationCategory": "UtilitiesApplication",
+                "operatingSystem": "Web, PWA, Chrome",
+                "offers": { "@type": "Offer", "price": "0", "priceCurrency": "TWD" }
+              }
+            },
+            {
+              "@type": "ListItem",
+              "position": 4,
+              "item": {
+                "@type": "SoftwareApplication",
+                "name": "Cookie Manager",
+                "url": "https://cookie-manager.stack-base.com/",
+                "description": "依網域搜尋、分類、刪除網站 Cookie，支援 JSON／Netscape／Header 格式匯出。",
+                "applicationCategory": "DeveloperApplication",
+                "operatingSystem": "Chrome, Edge",
+                "offers": { "@type": "Offer", "price": "0", "priceCurrency": "TWD" }
+              }
+            },
+            {
+              "@type": "ListItem",
+              "position": 5,
+              "item": {
+                "@type": "SoftwareApplication",
+                "name": "圖片色票工作室",
+                "url": "https://palette.stack-base.com/",
+                "description": "圖片 K-means++ 取色、手動吸色、Oklch 調和配色、WCAG 對比檢測與多格式匯出。",
+                "applicationCategory": "DesignApplication",
+                "operatingSystem": "Web, PWA",
+                "offers": { "@type": "Offer", "price": "0", "priceCurrency": "TWD" }
+              }
+            },
+            {
+              "@type": "ListItem",
+              "position": 6,
+              "item": {
+                "@type": "SoftwareApplication",
+                "name": "Image Merger",
+                "url": "https://image-merger.stack-base.com/",
+                "description": "最多 50 張圖片拖曳排序，支援直向、橫向或網格合併，以及自動分段與 ZIP 下載。",
+                "applicationCategory": "MultimediaApplication",
+                "operatingSystem": "Web",
+                "offers": { "@type": "Offer", "price": "0", "priceCurrency": "TWD" }
+              }
+            },
+            {
+              "@type": "ListItem",
+              "position": 7,
+              "item": {
+                "@type": "SoftwareApplication",
+                "name": "房東帳務管理工具",
+                "url": "https://rentbill.stack-base.com/",
+                "description": "多戶租金、水電費分攤、抄表紀錄、水電儲值與 LINE 帳單文字報表。",
+                "applicationCategory": "FinanceApplication",
+                "operatingSystem": "Web, PWA",
+                "offers": { "@type": "Offer", "price": "0", "priceCurrency": "TWD" }
+              }
+            },
+            {
+              "@type": "ListItem",
+              "position": 8,
+              "item": {
+                "@type": "SoftwareApplication",
+                "name": "Parchment",
+                "url": "https://parchment.stack-base.com/",
+                "description": "在本機唯讀瀏覽 Markdown／純文字筆記，支援檔案樹、Wiki Links、全文搜尋與圖表。",
+                "applicationCategory": "ProductivityApplication",
+                "operatingSystem": "Web, PWA, Chrome, Android",
+                "offers": { "@type": "Offer", "price": "0", "priceCurrency": "TWD" }
+              }
+            },
+            {
+              "@type": "ListItem",
+              "position": 9,
+              "item": {
+                "@type": "SoftwareApplication",
+                "name": "PDF 本機工具箱",
+                "url": "https://pdf.stack-base.com/",
+                "description": "PDF 解鎖、合併、分割、旋轉等本機工具箱，透過 WebAssembly 全程免上傳。",
+                "applicationCategory": "UtilitiesApplication",
+                "operatingSystem": "Web, PWA, Chrome",
+                "offers": { "@type": "Offer", "price": "0", "priceCurrency": "TWD" }
+              }
+            },
+            {
+              "@type": "ListItem",
+              "position": 10,
+              "item": {
+                "@type": "SoftwareApplication",
+                "name": "QRForge",
+                "url": "https://qrforge.stack-base.com/",
+                "description": "網址、vCard、Wi-Fi 等單張／CSV 批次 QR Code 與條碼產生、支援標籤紙排版列印。",
+                "applicationCategory": "UtilitiesApplication",
+                "operatingSystem": "Web, PWA",
+                "offers": { "@type": "Offer", "price": "0", "priceCurrency": "TWD" }
+              }
+            },
+            {
+              "@type": "ListItem",
+              "position": 11,
+              "item": {
+                "@type": "SoftwareApplication",
+                "name": "週期與體溫計算器",
+                "url": "https://cycle-bbt.stack-base.com/",
+                "description": "記錄月經週期與基礎體溫、日曆檢視、排卵估算、多語系與本機備份分享。",
+                "applicationCategory": "HealthApplication",
+                "operatingSystem": "Web, PWA",
+                "offers": { "@type": "Offer", "price": "0", "priceCurrency": "TWD" }
+              }
+            },
+            {
+              "@type": "ListItem",
+              "position": 12,
+              "item": {
+                "@type": "SoftwareApplication",
+                "name": "Switch Image",
+                "url": "https://switchimage.stack-base.com/",
+                "description": "支援 14 類輸入（含 HEIC）與 9 種輸出，整合縮放、品質、浮水印、電商尺寸與 ZIP 下載。",
+                "applicationCategory": "MultimediaApplication",
+                "operatingSystem": "Web, PWA",
+                "offers": { "@type": "Offer", "price": "0", "priceCurrency": "TWD" }
+              }
+            },
+            {
+              "@type": "ListItem",
+              "position": 13,
+              "item": {
+                "@type": "SoftwareApplication",
+                "name": "問牌 Prompt",
+                "url": "https://tarot.stack-base.com/",
+                "description": "完整 78 張偉特塔羅抽牌、整理結構化 AI 解牌 Prompt，並支援自備 API 金鑰直接解牌。",
+                "applicationCategory": "LifestyleApplication",
+                "operatingSystem": "Web, PWA",
+                "offers": { "@type": "Offer", "price": "0", "priceCurrency": "TWD" }
+              }
+            },
+            {
+              "@type": "ListItem",
+              "position": 14,
+              "item": {
+                "@type": "SoftwareApplication",
+                "name": "TextView（字讀）",
+                "url": "https://textview.stack-base.com/",
+                "description": "將雜亂網頁擷取為乾淨閱讀版面，可細調字型、欄寬、行距與各網站專屬規則。",
+                "applicationCategory": "UtilitiesApplication",
+                "operatingSystem": "Chrome, Edge",
+                "offers": { "@type": "Offer", "price": "0", "priceCurrency": "TWD" }
+              }
+            },
+            {
+              "@type": "ListItem",
+              "position": 15,
+              "item": {
+                "@type": "SoftwareApplication",
+                "name": "TWD Rate Pulse",
+                "url": "https://fxrate.stack-base.com/",
+                "description": "台灣銀行即時即期／現金牌告、多幣別換算、央行 5 年歷史走勢與換匯情境試算。",
+                "applicationCategory": "FinanceApplication",
+                "operatingSystem": "Chrome, Edge",
+                "offers": { "@type": "Offer", "price": "0", "priceCurrency": "TWD" }
+              }
+            },
+            {
+              "@type": "ListItem",
+              "position": 16,
+              "item": {
+                "@type": "SoftwareApplication",
+                "name": "今天吃什麼？",
+                "url": "https://eat.stack-base.com/",
+                "description": "212 種台灣日常外食與口袋名單抽籤，依時段、預算、健康燈號篩選並記錄飲食。",
+                "applicationCategory": "LifestyleApplication",
+                "operatingSystem": "Web, PWA",
+                "offers": { "@type": "Offer", "price": "0", "priceCurrency": "TWD" }
+              }
+            },
+            {
+              "@type": "ListItem",
+              "position": 17,
+              "item": {
+                "@type": "SoftwareApplication",
+                "name": "WiFi QR Code Generator",
+                "url": "https://wifiqr.stack-base.com/",
+                "description": "支援 2.4G／5G／Wi-Fi 7 MLO 與訪客網路，提供 A4／A5 列印、PNG、SVG 與 K100 EPS 匯出。",
+                "applicationCategory": "UtilitiesApplication",
+                "operatingSystem": "Web, PWA",
+                "offers": { "@type": "Offer", "price": "0", "priceCurrency": "TWD" }
+              }
+            }
+          ]
+        }
+      ]
     }
   </script>
 
@@ -127,14 +390,14 @@
           <div class="hero-copy">
             <div class="hero-eyebrow">
               <span class="hero-eyebrow-dot" aria-hidden="true"></span>
-              <span id="heroBadgeText"></span>
+              <span id="heroBadgeText">本機優先工具合輯</span>
             </div>
             <h1 class="hero-title">
-              <span id="heroTitleMain"></span><span id="heroTitleAccent" class="hero-title-accent"></span>
+              <span id="heroTitleMain">日常順手的小工具，</span><span id="heroTitleAccent" class="hero-title-accent">集中在同一個入口。</span>
             </h1>
-            <p id="heroDescText" class="hero-desc"></p>
+            <p id="heroDescText" class="hero-desc">收錄由 Bruce Yang 開發的本機優先網頁工具、PWA 與瀏覽器擴充功能，涵蓋文字閱讀、圖片處理、文件表單、條碼與生活財務等日常情境。免註冊、資料皆在瀏覽器本機處理，打開就能用。</p>
           </div>
-          <div class="hero-stats" id="heroStats" aria-label="Suite statistics"></div>
+          <div class="hero-stats" id="heroStats" aria-label="工具收錄統計"></div>
         </div>
       </div>
     </section>
@@ -148,9 +411,9 @@
               <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                 <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
               </svg>
-              <span id="pinnedTitleText"></span>
+              <span id="pinnedTitleText">常用釘選</span>
             </h2>
-            <span id="pinnedHintText" class="section-hint"></span>
+            <span id="pinnedHintText" class="section-hint">按數字鍵 1–9 快速開啟，或點選卡片右上角星號自訂</span>
           </div>
         </div>
         <div id="pinnedContainer" class="pinned-grid"></div>
@@ -203,7 +466,32 @@
           </div>
         </div>
 
-        <div id="toolsGrid" class="tools-grid" data-view="showcase"></div>
+        <div id="toolsGrid" class="tools-grid" data-view="showcase">
+          <noscript>
+            <div style="grid-column: 1 / -1; padding: 20px; background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: 14px;">
+              <h2>Stack Base 收錄工具目錄（17 款）</h2>
+              <ul>
+                <li><a href="https://office-forms.stack-base.com/">表單填寫中心</a> — 請假、請款、加班、出差、採購、收據、支出證明等 12 種行政財務表單填寫與列印</li>
+                <li><a href="https://blankflow.stack-base.com/">BlankFlow</a> — 保留社群貼文空白行、中英數留白、全半形轉換與字數統計</li>
+                <li><a href="https://cleanlink.stack-base.com/">Clean URL（乾淨連結）</a> — 移除 UTM 等追蹤參數，複製乾淨網址</li>
+                <li><a href="https://cookie-manager.stack-base.com/">Cookie Manager</a> — 搜尋、分類、刪除與匯出網站 Cookie（Chrome 擴充功能）</li>
+                <li><a href="https://palette.stack-base.com/">圖片色票工作室</a> — 圖片取色、Oklch 配色、WCAG 對比檢測與多格式匯出</li>
+                <li><a href="https://image-merger.stack-base.com/">Image Merger</a> — 多圖拖曳排序、直向／橫向／網格合併與分段 ZIP 下載</li>
+                <li><a href="https://rentbill.stack-base.com/">房東帳務管理工具</a> — 多戶租金、抄表、水電分攤與 LINE 帳單文字</li>
+                <li><a href="https://parchment.stack-base.com/">Parchment</a> — 本機唯讀 Markdown／純文字筆記閱讀器</li>
+                <li><a href="https://pdf.stack-base.com/">PDF 本機工具箱</a> — WebAssembly 本機 PDF 解鎖、合併、分割與旋轉</li>
+                <li><a href="https://qrforge.stack-base.com/">QRForge</a> — 單張／批次 QR Code 與條碼標籤紙列印</li>
+                <li><a href="https://cycle-bbt.stack-base.com/">週期與體溫計算器</a> — 月經週期、基礎體溫與排卵日曆紀錄</li>
+                <li><a href="https://switchimage.stack-base.com/">Switch Image</a> — 圖片格式批次互轉、縮放、浮水印與 ZIP 下載</li>
+                <li><a href="https://tarot.stack-base.com/">問牌 Prompt</a> — 78 張偉特塔羅抽牌與 AI 解牌 Prompt 產生器</li>
+                <li><a href="https://textview.stack-base.com/">TextView（字讀）</a> — 網頁純淨閱讀模式 Chrome 擴充功能</li>
+                <li><a href="https://fxrate.stack-base.com/">TWD Rate Pulse</a> — 台灣銀行即時牌告、多幣別換算與央行 5 年走勢</li>
+                <li><a href="https://eat.stack-base.com/">今天吃什麼？</a> — 212 種台灣日常外食與口袋餐廳抽籤紀錄</li>
+                <li><a href="https://wifiqr.stack-base.com/">WiFi QR Code Generator</a> — 2.4G／5G／Wi-Fi 7 MLO QR Code 卡片列印與向量匯出</li>
+              </ul>
+            </div>
+          </noscript>
+        </div>
 
         <div id="emptyState" class="empty-state" hidden>
           <h3 id="emptyTitle" class="empty-title"></h3>
@@ -221,11 +509,11 @@
             <img class="ext-promo-icon" src="icons/icon.svg" alt="" width="52" height="52" loading="lazy" />
             <div class="ext-promo-copy">
               <div class="ext-promo-badges">
-                <span id="extPromoBadge" class="platform-pill" data-platform="extension"></span>
+                <span id="extPromoBadge" class="platform-pill" data-platform="extension">Chrome / Edge 擴充功能</span>
                 <span class="ext-version-pill">v1.0.0</span>
               </div>
-              <h2 id="extPromoTitle" class="ext-promo-title"></h2>
-              <p id="extPromoDesc" class="ext-promo-desc"></p>
+              <h2 id="extPromoTitle" class="ext-promo-title">從瀏覽器工具列，快速開啟全部工具</h2>
+              <p id="extPromoDesc" class="ext-promo-desc">提供正方形圖示、雙欄小卡與單欄清單三種顯示方式，支援獨立工具開關、拖曳排序、常用釘選 1–9 編號、自訂網址與網頁右鍵選單快速開啟。</p>
               <div id="extPromoFeatures" class="ext-promo-features"></div>
             </div>
           </div>
@@ -237,14 +525,14 @@
               href="https://github.com/bruce-yang-422/stack-base/releases/tag/ext-v1.0.0"
               target="_blank"
               rel="noopener noreferrer"
-            ></a>
+            >下載擴充功能 (ZIP)</a>
             <a
               id="extGuideLink"
               class="btn-secondary ext-cta-btn"
               href="https://github.com/bruce-yang-422/stack-base/tree/main/browser-extension#readme"
               target="_blank"
               rel="noopener noreferrer"
-            ></a>
+            >安裝與使用說明</a>
           </div>
         </div>
       </div>
@@ -255,8 +543,8 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <div class="footer-info">
-        <p id="footerTitleText" class="footer-brand"></p>
-        <p id="footerDescText" class="footer-desc"></p>
+        <p id="footerTitleText" class="footer-brand">Stack Base</p>
+        <p id="footerDescText" class="footer-desc">所有工具皆以「免登入、本機運算、重視隱私」為原則打造。本站僅將你的釘選清單與偏好設定儲存在瀏覽器 localStorage，不含任何第三方追蹤。</p>
         <div id="footerMetaText" class="footer-meta"></div>
       </div>
 
