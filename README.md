@@ -5,7 +5,7 @@
 <h1 align="center">Stack Base</h1>
 
 <p align="center">
-  本機優先網頁工具、PWA 與瀏覽器擴充功能統一入口
+  本機優先網頁工具、PWA、瀏覽器擴充功能與 Windows 工具入口
 </p>
 
 <p align="center">
@@ -20,20 +20,20 @@
   <a href="manifest.webmanifest"><img alt="PWA：支援離線" src="https://img.shields.io/badge/PWA-支援離線-2563EB" /></a>
   <a href="https://github.com/bruce-yang-422/stack-base/releases/tag/ext-v1.0.0"><img alt="擴充功能：ext-v1.0.0" src="https://img.shields.io/badge/Chrome%20%2F%20Edge%20擴充功能-v1.0.0-7C3AED" /></a>
   <img alt="技術：原生前端" src="https://img.shields.io/badge/HTML%20%2F%20CSS%20%2F%20ES%20Modules-零建置-059669" />
-  <img alt="收錄工具：19 款" src="https://img.shields.io/badge/收錄工具-19%20款-475569" />
+  <img alt="工具生態：22 款" src="https://img.shields.io/badge/工具生態-22%20款-475569" />
 </p>
 
 ---
 
 ## 專案簡介
 
-**Stack Base**（[stack-base.com](https://stack-base.com/)）是一個純前端靜態入口網站，集中收錄 19 款由 [Bruce Yang](https://github.com/bruce-yang-422) 開發的本機優先網頁工具、PWA、Chrome／Edge 擴充功能與 Android 應用程式，涵蓋文字閱讀、圖片處理、文件表單、條碼與生活財務等日常情境。
+**Stack Base**（[stack-base.com](https://stack-base.com/)）是一個純前端靜態入口網站，集中介紹由 [Bruce Yang](https://github.com/bruce-yang-422) 開發的 22 款工具：包含 19 款本機優先網頁工具、PWA、Chrome／Edge 擴充功能與 Android 應用程式，以及 3 款另設介紹與下載網站的 Windows 桌面工具。使用情境涵蓋文字閱讀、圖片處理、文件表單、條碼、生活財務、影音下載、提醒與電源管理。
 
 本站採用零建置原生 HTML、CSS 與 ES Modules 開發，所有偏好設定僅儲存於瀏覽器本機，不需註冊帳號、不含第三方追蹤碼，並支援安裝為 PWA 離線使用。
 
 ## 為什麼使用 Stack Base
 
-- **單一入口查找全部工具**：將 19 款分散於各子網域的工具集中於同一頁面，依分類（文字與閱讀、圖片與設計、文件與條碼、連結與瀏覽器、生活與財務）與平台（網頁版、PWA、Chrome 擴充功能、Android 應用程式）快速篩選。
+- **單一入口查找網頁工具**：將 19 款分散於各子網域的網頁、PWA、瀏覽器擴充功能與 Android 工具集中於同一頁面，並在文件中提供 3 款 Windows 桌面工具的介紹與下載入口。
 - **鍵盤優先的快速啟動體驗**：內建 `⌘K` / `Ctrl+K` 快速指令面板，支援中英文名稱、網址與功能關鍵字即時搜尋，並可將常用工具釘選到上方以數字鍵 `1`–`9` 直接開啟。
 - **雙重檢視與詳細說明**：提供「卡片檢視」與高密度 4 欄「精簡清單」（按 `V` 切換）；點選「詳細說明」即可展開工具特色、隱私運作方式、使用技術與原始碼連結。
 - **本機優先與可攜備份**：釘選清單、最近開啟與開啟次數皆保存在瀏覽器 `localStorage`，支援 JSON 匯出與還原備份。
@@ -42,7 +42,7 @@
 
 ## 收錄工具一覽
 
-全部 19 款工具皆部署於 `*.stack-base.com`：
+工具生態共 22 款，皆提供 `*.stack-base.com` 官方入口；其中 Windows 桌面工具的網站包含產品介紹、系統需求與最新版下載連結：
 
 | 工具 | 網址 | 主要用途 | 支援平台 |
 | --- | --- | --- | --- |
@@ -65,6 +65,9 @@
 | WiFi QR Code Generator | [wifiqr.stack-base.com](https://wifiqr.stack-base.com/) | 2.4G／5G／Wi-Fi 7 MLO QR Code 卡片、列印與 SVG／EPS 匯出 | 網頁版、PWA |
 | 英文命名與大小寫轉換工具 | [tool-a01.stack-base.com](https://tool-a01.stack-base.com/) | 英文大小寫、命名格式與字元統計 | 網頁版 |
 | 紙尺 PaperScale | [paperscale.stack-base.com](https://paperscale.stack-base.com/) | 紙張與相片尺寸比較、DPI 像素換算 | 網頁版 |
+| 螢幕熄燈守門員 | [screenoff.stack-base.com](https://screenoff.stack-base.com/) | 讓 Windows 主機保持運作，同時依閒置狀態關閉螢幕並防止通知長時間喚醒 | Windows 10／11 x64、免安裝 |
+| VideoDownloader | [videodownloader.stack-base.com](https://videodownloader.stack-base.com/) | 透過 yt-dlp 與 FFmpeg 下載影片或音訊，支援佇列、格式轉換與下載紀錄 | Windows x64、安裝版 |
+| Cloud Alarm Overlay | [remind.stack-base.com](https://remind.stack-base.com/) | 本機任務、分級提醒、Google Sheets／日曆同步及健康計時工具 | Windows x64、安裝版 |
 
 ## 快速開始
 

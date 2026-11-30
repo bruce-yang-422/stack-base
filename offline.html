@@ -70,6 +70,29 @@
       gap: 10px;
       flex-wrap: wrap;
     }
+    .desktop-tools {
+      margin: 24px 0 0;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+    }
+    .desktop-tools h2 {
+      margin: 0 0 8px;
+      font-size: 15px;
+    }
+    .desktop-tools p {
+      margin-bottom: 12px;
+      font-size: 13px;
+    }
+    .tool-links {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .tool-links a {
+      padding: 7px 10px;
+      font-size: 12px;
+    }
     a, button {
       display: inline-flex;
       align-items: center;
@@ -103,6 +126,15 @@
       <a class="primary" href="./">開啟快取入口頁</a>
       <button class="secondary" type="button" onclick="location.reload()">重新嘗試連線</button>
     </div>
+    <section class="desktop-tools" aria-labelledby="desktop-tools-title">
+      <h2 id="desktop-tools-title">Windows 工具介紹與下載</h2>
+      <p>下列網站需要網路連線；恢復連線後即可查看功能介紹、系統需求與最新版下載。</p>
+      <div class="tool-links">
+        <a class="secondary" href="https://screenoff.stack-base.com/">螢幕熄燈守門員</a>
+        <a class="secondary" href="https://videodownloader.stack-base.com/">VideoDownloader</a>
+        <a class="secondary" href="https://remind.stack-base.com/">Cloud Alarm Overlay</a>
+      </div>
+    </section>
   </main>
 </body>
 </html>
