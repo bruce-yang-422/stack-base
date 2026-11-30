@@ -533,7 +533,7 @@ export const TOOLS_CATALOG = [
     name: { zh: 'TextView（字讀）', en: 'TextView' },
     subtitle: { zh: '網頁純淨閱讀模式 Chrome 擴充', en: 'Distraction-Free Web Reader Extension' },
     category: 'text',
-    url: 'https://bruce-yang-422.github.io/TextView/',
+    url: 'https://textview.stack-base.com/',
     repo: 'https://github.com/bruce-yang-422/TextView',
     icon: 'assets/tools/TextView.svg',
     accent: '#0F766E',

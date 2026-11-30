@@ -4,8 +4,8 @@
 
 收錄由 Bruce Yang 開發的 **17 款**本機優先網頁工具、PWA、Chrome／Edge 擴充功能與 Android 應用程式，涵蓋文字閱讀、圖片處理、文件表單、條碼與生活財務等日常場景：
 
-- **`stack-base.com` 網域工具（14 款）**：掛載 `*.stack-base.com` 自訂網域的專案。
-- **其他作品・GitHub Pages（3 款）**：部署於 `bruce-yang-422.github.io` 的專案（`圖片色票工作室`、`房東帳務管理工具`、`TextView`），於 Hub 內以分隔線與網域標籤自然區分。
+- **`stack-base.com` 網域工具（15 款）**：掛載 `*.stack-base.com` 自訂網域的專案。
+- **其他作品・GitHub Pages（2 款）**：部署於 `bruce-yang-422.github.io` 的專案（`圖片色票工作室`、`房東帳務管理工具`），於 Hub 內以分隔線與網域標籤自然區分。
 
 > **自動網域歸類**：Hub 會依 `js/tools-data.js` 內每款工具的 `url` 自動判斷網域歸屬；未來調整網域時只需更新該工具的 `url` 即可。
 
