@@ -1,0 +1,189 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+import { SITE_META, CATEGORIES, PLATFORM_TAGS, TOOLS_CATALOG } from '../js/tools-data.js';
+import {
+  isStackBaseDomain,
+  extractDomain,
+  scoreToolMatch,
+  filterAndSortTools,
+  computeCatalogStats,
+} from '../js/search.js';
+import {
+  createDefaultState,
+  sanitizeState,
+  togglePinInState,
+  recordLaunchInState,
+  exportPreferencesPayload,
+  parsePreferencesPayload,
+} from '../js/storage.js';
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const ROOT = path.resolve(__dirname, '..');
+
+test('Catalog contains all 17 tools with unique IDs, valid URLs, and existing icons', () => {
+  assert.equal(TOOLS_CATALOG.length, 17);
+
+  const ids = new Set();
+  const validCategories = new Set(CATEGORIES.filter((c) => c.id !== 'all').map((c) => c.id));
+  const validPlatforms = new Set(PLATFORM_TAGS.map((p) => p.id));
+
+  for (const tool of TOOLS_CATALOG) {
+    assert.ok(tool.id && !ids.has(tool.id), `Duplicate or missing id: ${tool.id}`);
+    ids.add(tool.id);
+
+    assert.ok(tool.name.zh && tool.name.en, `Missing bilingual name for ${tool.id}`);
+    assert.ok(tool.summary.zh && tool.summary.en, `Missing bilingual summary for ${tool.id}`);
+    assert.ok(validCategories.has(tool.category), `Invalid category ${tool.category} for ${tool.id}`);
+    assert.ok(Array.isArray(tool.platforms) && tool.platforms.length > 0, `Missing platforms for ${tool.id}`);
+    for (const p of tool.platforms) {
+      assert.ok(validPlatforms.has(p), `Invalid platform ${p} for ${tool.id}`);
+    }
+
+    assert.doesNotThrow(() => new URL(tool.url), `Invalid URL for ${tool.id}: ${tool.url}`);
+    assert.doesNotThrow(() => new URL(tool.repo), `Invalid repo URL for ${tool.id}: ${tool.repo}`);
+
+    const iconAbs = path.join(ROOT, tool.icon);
+    assert.ok(fs.existsSync(iconAbs), `Missing icon file on disk: ${tool.icon}`);
+  }
+
+  for (const pinId of SITE_META.defaultPins) {
+    assert.ok(ids.has(pinId), `Default pin ${pinId} not found in catalog`);
+  }
+});
+
+test('Catalog statistics match STACK_BASE_TOOLS_CATALOG.md counts', () => {
+  const stats = computeCatalogStats(TOOLS_CATALOG);
+  assert.equal(stats.total, 17);
+  assert.equal(stats.stackBase, 14);
+  assert.equal(stats.external, 3);
+  assert.equal(stats.web, 14);
+  assert.equal(stats.pwa, 13);
+  assert.equal(stats.extension, 6);
+  assert.equal(stats.android, 1);
+
+  assert.equal(isStackBaseDomain('https://parchment.stack-base.com/'), true);
+  assert.equal(isStackBaseDomain('https://office-forms.stack-base.com/'), true);
+  assert.equal(isStackBaseDomain('https://stack-base.com/'), true);
+  assert.equal(isStackBaseDomain('https://bruce-yang-422.github.io/TextView/'), false);
+
+  const stackBaseOnly = filterAndSortTools(TOOLS_CATALOG, { domainScope: 'stack-base' });
+  const externalOnly = filterAndSortTools(TOOLS_CATALOG, { domainScope: 'external' });
+  assert.equal(stackBaseOnly.length, 14);
+  assert.deepEqual(
+    externalOnly.map((t) => t.id),
+    ['image_palette_studio', 'landlord-billing-manager', 'TextView']
+  );
+});
+
+test('Search matches Chinese keywords, English names, domains, and multi-token queries', () => {
+  const formResults = filterAndSortTools(TOOLS_CATALOG, { query: '請款單' });
+  assert.equal(formResults[0].id, 'accounting_hr_forms');
+
+  const pdfResults = filterAndSortTools(TOOLS_CATALOG, { query: 'pdf 解鎖' });
+  assert.equal(pdfResults.length, 1);
+  assert.equal(pdfResults[0].id, 'pdf-batch-unlocker');
+
+  const fxResults = filterAndSortTools(TOOLS_CATALOG, { query: '匯率' });
+  assert.equal(fxResults[0].id, 'TWD-RatePulse');
+
+  const eatResults = filterAndSortTools(TOOLS_CATALOG, { query: 'eat.stack-base.com' });
+  assert.equal(eatResults[0].id, 'what-to-eat');
+
+  const androidResults = filterAndSortTools(TOOLS_CATALOG, { platforms: ['android'] });
+  assert.equal(androidResults.length, 1);
+  assert.equal(androidResults[0].id, 'parchment');
+
+  assert.equal(extractDomain('https://parchment.stack-base.com/'), 'parchment.stack-base.com');
+  assert.equal(
+    extractDomain('https://bruce-yang-422.github.io/image-palette-studio/'),
+    'bruce-yang-422.github.io/image-palette-studio'
+  );
+  const blankflow = TOOLS_CATALOG.find((t) => t.id === 'blankflow');
+  assert.ok(scoreToolMatch(blankflow, 'blankflow') > scoreToolMatch(blankflow, '社群'));
+});
+
+test('Sorting by frequent and recent reflects usage state', () => {
+  const usage = { qrforge: 10, Tarot: 3 };
+  const sortedFreq = filterAndSortTools(TOOLS_CATALOG, { sort: 'frequent', usage });
+  assert.equal(sortedFreq[0].id, 'qrforge');
+  assert.equal(sortedFreq[1].id, 'Tarot');
+
+  const recent = [{ id: 'what-to-eat', ts: 200 }, { id: 'blankflow', ts: 100 }];
+  const sortedRecent = filterAndSortTools(TOOLS_CATALOG, { sort: 'recent', recent });
+  assert.equal(sortedRecent[0].id, 'what-to-eat');
+  assert.equal(sortedRecent[1].id, 'blankflow');
+});
+
+test('Storage pin toggle, launch recording, and JSON export/import roundtrip', () => {
+  const validIds = new Set(TOOLS_CATALOG.map((t) => t.id));
+  let state = createDefaultState();
+
+  // Toggle pin off then on
+  const off = togglePinInState(state, 'parchment');
+  assert.equal(off.pinned, false);
+  assert.ok(!off.state.pins.includes('parchment'));
+
+  const on = togglePinInState(off.state, 'Tarot');
+  assert.equal(on.pinned, true);
+  assert.ok(on.state.pins.includes('Tarot'));
+
+  // Record launch twice
+  state = recordLaunchInState(on.state, 'Tarot', 1000);
+  state = recordLaunchInState(state, 'qrforge', 2000);
+  state = recordLaunchInState(state, 'Tarot', 3000);
+  assert.equal(state.usage.Tarot, 2);
+  assert.equal(state.usage.qrforge, 1);
+  assert.equal(state.recent[0].id, 'Tarot');
+  assert.equal(state.recent[1].id, 'qrforge');
+
+  // Export & import roundtrip + invalid ID filtering
+  const payload = exportPreferencesPayload(state);
+  const restored = parsePreferencesPayload(payload, validIds);
+  assert.deepEqual(restored.pins, state.pins);
+  assert.deepEqual(restored.usage, state.usage);
+
+  const sanitized = sanitizeState({ pins: ['Tarot', 'nonexistent', 'Tarot'], theme: 'dark', view: 'compact' }, validIds);
+  assert.deepEqual(sanitized.pins, ['Tarot']);
+  assert.equal(sanitized.theme, 'dark');
+  assert.equal(sanitized.view, 'compact');
+});
+
+test('HTML DOM IDs, Service Worker precache assets, and PWA manifest are consistent', () => {
+  const html = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
+  const appJs = fs.readFileSync(path.join(ROOT, 'js', 'app.js'), 'utf8');
+  const swJs = fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf8');
+  const manifest = JSON.parse(fs.readFileSync(path.join(ROOT, 'manifest.webmanifest'), 'utf8'));
+
+  const idMatches = [...appJs.matchAll(/getElementById\('([^']+)'\)/g)].map((m) => m[1]);
+  assert.ok(idMatches.length > 20);
+  for (const id of idMatches) {
+    assert.ok(html.includes(`id="${id}"`), `Missing DOM element id="${id}" in index.html`);
+  }
+
+  const precachePaths = [...swJs.matchAll(/'(\.\/[^']+)'/g)].map((m) => m[1]).filter((p) => p !== './');
+  assert.ok(precachePaths.length >= 25);
+  for (const rel of precachePaths) {
+    assert.ok(fs.existsSync(path.join(ROOT, rel.slice(2))), `Missing SW precache asset: ${rel}`);
+  }
+
+  for (const icon of manifest.icons) {
+    assert.ok(fs.existsSync(path.join(ROOT, icon.src)), `Missing manifest icon: ${icon.src}`);
+  }
+  assert.equal(manifest.display, 'standalone');
+  assert.ok(manifest.id, 'Manifest should declare stable id');
+  assert.ok(manifest.icons.some((i) => i.purpose === 'any'), 'Manifest should include purpose=any icon');
+  assert.ok(manifest.icons.some((i) => i.purpose === 'maskable'), 'Manifest should include purpose=maskable icon');
+  assert.ok(Array.isArray(manifest.shortcuts) && manifest.shortcuts.length >= 2, 'Manifest should include PWA shortcuts');
+  assert.ok(swJs.includes('SKIP_WAITING'), 'Service Worker should support controlled SKIP_WAITING update protocol');
+  assert.ok(precachePaths.includes('./offline.html'), 'Service Worker should precache offline.html');
+  assert.ok(precachePaths.includes('./js/pwa.js'), 'Service Worker should precache js/pwa.js');
+
+  for (const tool of TOOLS_CATALOG) {
+    assert.equal('folder' in tool, false, `Public tool data should not expose local folder field: ${tool.id}`);
+  }
+  assert.ok(!appJs.includes('drawerWorkspace'), 'UI should not render local project folder paths');
+});

@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>離線模式｜Stack Base</title>
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml" />
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #f7f6f2;
+      --surface: #ffffff;
+      --ink: #141821;
+      --muted: #525b6d;
+      --border: rgba(20, 24, 33, 0.1);
+      --accent: #2563eb;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0d1017;
+        --surface: #151923;
+        --ink: #f1f5f9;
+        --muted: #a1acbf;
+        --border: rgba(241, 245, 249, 0.1);
+        --accent: #3b82f6;
+      }
+    }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      font-family: -apple-system, BlinkMacSystemFont, 'Noto Sans TC', 'Segoe UI', sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+    }
+    main {
+      max-width: 440px;
+      width: 100%;
+      padding: 32px;
+      text-align: center;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+    }
+    .badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      background: rgba(217, 119, 6, 0.14);
+      color: #d97706;
+      margin-bottom: 12px;
+    }
+    h1 {
+      margin: 0 0 10px;
+      font-size: 22px;
+    }
+    p {
+      margin: 0 0 22px;
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.65;
+    }
+    .actions {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    a, button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 18px;
+      border-radius: 10px;
+      font: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+    }
+    .primary {
+      background: var(--accent);
+      color: #ffffff;
+      border: none;
+    }
+    .secondary {
+      background: transparent;
+      color: var(--ink);
+      border: 1px solid var(--border);
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="badge">OFFLINE</div>
+    <h1>目前處於離線狀態</h1>
+    <p>無法連線至網路。你可以回到已快取的 Stack Base 入口頁查看工具目錄，或在恢復連線後重新整理。</p>
+    <div class="actions">
+      <a class="primary" href="./">開啟快取入口頁</a>
+      <button class="secondary" type="button" onclick="location.reload()">重新嘗試連線</button>
+    </div>
+  </main>
+</body>
+</html>

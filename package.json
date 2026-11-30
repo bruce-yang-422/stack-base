@@ -1,0 +1,11 @@
+{
+  "name": "stack-base-hub",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Stack Base — Local-First Web Tools & Browser Extensions Hub",
+  "scripts": {
+    "dev": "python -m http.server 4173",
+    "test": "node --test tests/hub.test.mjs"
+  }
+}

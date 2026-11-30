@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Stack Base｜本機優先網頁工具與瀏覽器擴充集合</title>
+  <meta name="description" content="收錄由 Bruce Yang 開發的 17 款本機優先網頁工具、PWA 與瀏覽器擴充功能，涵蓋表單填寫中心、Parchment、PDF 本機工具箱、Switch Image、BlankFlow、QRForge、TWD Rate Pulse 等。免登入、資料不上傳，開箱即用。" />
+  <meta name="author" content="Bruce Yang" />
+  <meta name="theme-color" content="#f7f6f2" id="metaThemeColor" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="application-name" content="Stack Base" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Stack Base" />
+  <link rel="canonical" href="https://stack-base.com/" />
+
+  <!-- Icons & PWA -->
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml" />
+  <link rel="icon" href="icons/favicon-32.png" sizes="32x32" type="image/png" />
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+  <link rel="manifest" href="manifest.webmanifest" />
+
+  <!-- Open Graph / Twitter -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="zh_TW" />
+  <meta property="og:site_name" content="Stack Base" />
+  <meta property="og:url" content="https://stack-base.com/" />
+  <meta property="og:title" content="Stack Base｜本機優先網頁工具與瀏覽器擴充集合" />
+  <meta property="og:description" content="收錄 17 款本機優先網頁工具、PWA 與瀏覽器擴充功能，涵蓋文字閱讀、圖片處理、文件表單、條碼與生活財務。免註冊、資料不上傳，開箱即用。" />
+  <meta property="og:image" content="https://stack-base.com/icons/icon-512.png" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Stack Base｜本機優先網頁工具與瀏覽器擴充集合" />
+  <meta name="twitter:description" content="17 款免註冊、本機優先的網頁工具、PWA 與瀏覽器擴充功能統一入口。" />
+  <meta name="twitter:image" content="https://stack-base.com/icons/icon-512.png" />
+
+  <!-- Structured Data -->
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "CollectionPage",
+      "name": "Stack Base",
+      "url": "https://stack-base.com/",
+      "description": "收錄 Bruce Yang 開發的 17 款本機優先網頁工具、PWA 與瀏覽器擴充功能。",
+      "author": {
+        "@type": "Person",
+        "name": "Bruce Yang",
+        "url": "https://github.com/bruce-yang-422"
+      }
+    }
+  </script>
+
+  <!-- Optional Web Fonts (falls back gracefully offline) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Flash-free Theme Bootstrap -->
+  <script>
+    (function () {
+      try {
+        var raw = localStorage.getItem('stack-base:hub:v1');
+        var saved = raw ? JSON.parse(raw).theme : 'system';
+        var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        var resolved = saved === 'dark' || (saved !== 'light' && prefersDark) ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', resolved);
+        var meta = document.getElementById('metaThemeColor');
+        if (meta) meta.setAttribute('content', resolved === 'dark' ? '#0d1017' : '#f7f6f2');
+      } catch (e) {}
+    })();
+  </script>
+
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- Sticky Topbar -->
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand-link" href="./" aria-label="Stack Base Home">
+        <img class="brand-mark" src="icons/icon.svg" alt="" width="32" height="32" />
+        <span class="brand-text">
+          <span class="brand-name">Stack Base</span>
+          <span class="brand-sub">stack-base.com</span>
+        </span>
+      </a>
+
+      <div class="search-shell" role="search">
+        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="8"></circle>
+          <path d="m21 21-4.3-4.3"></path>
+        </svg>
+        <input
+          type="search"
+          id="inlineSearch"
+          class="search-input"
+          autocomplete="off"
+          spellcheck="false"
+          aria-label="搜尋工具"
+        />
+        <div class="search-actions">
+          <button type="button" id="searchClearBtn" class="search-clear-btn" aria-label="清除搜尋" hidden>&times;</button>
+          <button type="button" id="openPaletteBtn" class="palette-trigger-kbd" title="Command Palette (Ctrl+K / ⌘K)">
+            <span id="paletteKbdLabel">⌘K</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <span id="offlineBadge" class="offline-pill" hidden></span>
+        <button type="button" id="installPwaBtn" class="icon-btn icon-btn--accent" hidden></button>
+        <button type="button" id="langToggleBtn" class="icon-btn" title="切換語言 / Switch Language">EN</button>
+        <button type="button" id="themeToggleBtn" class="icon-btn" aria-label="切換外觀主題"></button>
+        <a class="icon-btn" href="https://github.com/bruce-yang-422" target="_blank" rel="noopener noreferrer" title="GitHub: bruce-yang-422" aria-label="GitHub">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2z" />
+          </svg>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Compact Editorial Hero -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-card">
+          <div class="hero-copy">
+            <div class="hero-eyebrow">
+              <span class="hero-eyebrow-dot" aria-hidden="true"></span>
+              <span id="heroBadgeText"></span>
+            </div>
+            <h1 class="hero-title">
+              <span id="heroTitleMain"></span><span id="heroTitleAccent" class="hero-title-accent"></span>
+            </h1>
+            <p id="heroDescText" class="hero-desc"></p>
+          </div>
+          <div class="hero-stats" id="heroStats" aria-label="Suite statistics"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Personal Quick-Launch Zone: Pinned + Recently Used -->
+    <section class="quick-zone" aria-label="快速啟動區">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-title-group">
+            <h2 class="section-title">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
+              </svg>
+              <span id="pinnedTitleText"></span>
+            </h2>
+            <span id="pinnedHintText" class="section-hint"></span>
+          </div>
+        </div>
+        <div id="pinnedContainer" class="pinned-grid"></div>
+      </div>
+
+      <div class="container">
+        <div id="recentBar" class="recent-bar" hidden>
+          <span class="recent-label">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"></circle>
+              <polyline points="12 6 12 12 16 14"></polyline>
+            </svg>
+            <span id="recentTitleText"></span>
+          </span>
+          <div id="recentPills" class="recent-pills"></div>
+          <button type="button" id="clearRecentBtn" class="text-link-btn"></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Tools Directory -->
+    <section class="directory-section" aria-label="工具目錄">
+      <div class="container">
+        <div class="controls-bar">
+          <div class="controls-row-top">
+            <div id="categoryTabs" class="category-tabs" role="group" aria-label="分類篩選"></div>
+            <div class="view-toggle" role="group" aria-label="檢視模式">
+              <button type="button" id="viewShowcaseBtn" class="view-btn" aria-pressed="true"></button>
+              <button type="button" id="viewCompactBtn" class="view-btn" aria-pressed="false"></button>
+            </div>
+          </div>
+
+          <div class="controls-row-bottom">
+            <div class="platform-filters" role="group" aria-label="網域與平台篩選">
+              <div id="domainFilterGroup" class="platform-filters">
+                <span id="domainFilterLabel" class="filter-label"></span>
+                <div id="domainChips" class="platform-filters"></div>
+                <span class="filter-divider" aria-hidden="true"></span>
+              </div>
+              <span id="platformFilterLabel" class="filter-label"></span>
+              <div id="platformChips" class="platform-filters"></div>
+              <button type="button" id="resetFiltersBtn" class="text-link-btn" hidden></button>
+            </div>
+
+            <div class="controls-right">
+              <span id="resultsMeta" class="results-meta"></span>
+              <label for="sortSelect" class="sr-only" id="sortSelectLabel">Sort</label>
+              <select id="sortSelect" class="sort-select"></select>
+            </div>
+          </div>
+        </div>
+
+        <div id="toolsGrid" class="tools-grid" data-view="showcase"></div>
+
+        <div id="emptyState" class="empty-state" hidden>
+          <h3 id="emptyTitle" class="empty-title"></h3>
+          <p id="emptyDesc" class="empty-desc"></p>
+          <button type="button" id="emptyResetBtn" class="btn-secondary"></button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Studio Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-info">
+        <p id="footerTitleText" class="footer-brand"></p>
+        <p id="footerDescText" class="footer-desc"></p>
+        <div id="footerMetaText" class="footer-meta"></div>
+      </div>
+
+      <div class="footer-links">
+        <button type="button" id="openShortcutsBtn" class="btn-secondary"></button>
+        <button type="button" id="exportPrefsBtn" class="btn-secondary"></button>
+        <button type="button" id="importPrefsBtn" class="btn-secondary"></button>
+        <a id="footerGithubLink" class="btn-secondary" href="https://github.com/bruce-yang-422" target="_blank" rel="noopener noreferrer"></a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Hidden file input for JSON preferences import -->
+  <input type="file" id="importFileInput" accept="application/json,.json" hidden />
+
+  <!-- Backdrop -->
+  <div id="backdrop" class="overlay-backdrop" aria-hidden="true"></div>
+
+  <!-- Tool Detail Slide-Over Drawer -->
+  <aside id="detailDrawer" class="detail-drawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle" aria-hidden="true">
+    <div class="drawer-header">
+      <div class="drawer-identity">
+        <img id="drawerIcon" class="drawer-icon" src="" alt="" width="54" height="54" />
+        <div>
+          <h2 id="drawerTitle" class="drawer-title"></h2>
+          <p id="drawerSubtitle" class="drawer-subtitle"></p>
+        </div>
+      </div>
+      <button type="button" id="closeDrawerBtn" class="close-btn" aria-label="關閉詳情">&times;</button>
+    </div>
+    <div id="drawerBody" class="drawer-body"></div>
+    <div id="drawerFooter" class="drawer-footer"></div>
+  </aside>
+
+  <!-- Global Command Palette Modal -->
+  <div id="paletteModal" class="modal-shell" role="dialog" aria-modal="true" aria-label="Command Palette" aria-hidden="true">
+    <div class="palette-card">
+      <div class="palette-input-wrap">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="8"></circle>
+          <path d="m21 21-4.3-4.3"></path>
+        </svg>
+        <input type="text" id="paletteInput" class="palette-input" autocomplete="off" spellcheck="false" />
+        <kbd>Esc</kbd>
+      </div>
+      <div id="paletteResults" class="palette-results" role="listbox"></div>
+      <div id="paletteFooter" class="palette-footer"></div>
+    </div>
+  </div>
+
+  <!-- Keyboard Shortcuts Modal -->
+  <div id="shortcutsModal" class="modal-shell" role="dialog" aria-modal="true" aria-labelledby="shortcutsModalTitle" aria-hidden="true">
+    <div class="shortcuts-card">
+      <div class="drawer-header">
+        <h2 id="shortcutsModalTitle" class="drawer-title" style="font-size:17px;"></h2>
+        <button type="button" id="closeShortcutsBtn" class="close-btn" aria-label="關閉">&times;</button>
+      </div>
+      <div id="shortcutsList" class="shortcuts-list"></div>
+    </div>
+  </div>
+
+  <!-- PWA Update Banner -->
+  <div id="pwaUpdateBanner" class="pwa-update-banner" role="status" aria-live="polite" hidden>
+    <span id="pwaUpdateText" class="pwa-update-text"></span>
+    <div class="pwa-update-actions">
+      <button type="button" id="pwaUpdateApplyBtn" class="btn-primary pwa-update-btn"></button>
+      <button type="button" id="pwaUpdateDismissBtn" class="btn-secondary pwa-update-btn"></button>
+    </div>
+  </div>
+
+  <!-- Toast Stack -->
+  <div id="toastRegion" class="toast-region" aria-live="polite" aria-atomic="true"></div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
