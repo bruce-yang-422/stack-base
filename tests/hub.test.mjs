@@ -33,8 +33,8 @@ import { LOCALE_ID } from '../js/locales/id.js';
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
 
-test('Catalog contains all 17 tools with unique IDs, valid URLs, and existing icons', () => {
-  assert.equal(TOOLS_CATALOG.length, 17);
+test('Catalog contains all 19 tools with unique IDs, valid URLs, and existing icons', () => {
+  assert.equal(TOOLS_CATALOG.length, 19);
 
   const ids = new Set();
   const validCategories = new Set(CATEGORIES.filter((c) => c.id !== 'all').map((c) => c.id));
@@ -138,10 +138,10 @@ test('Changing the language select updates the rendered hub in all eight locales
 
 test('Catalog statistics match STACK_BASE_TOOLS_CATALOG.md counts', () => {
   const stats = computeCatalogStats(TOOLS_CATALOG);
-  assert.equal(stats.total, 17);
-  assert.equal(stats.stackBase, 17);
+  assert.equal(stats.total, 19);
+  assert.equal(stats.stackBase, 19);
   assert.equal(stats.external, 0);
-  assert.equal(stats.web, 14);
+  assert.equal(stats.web, 16);
   assert.equal(stats.pwa, 13);
   assert.equal(stats.extension, 6);
   assert.equal(stats.android, 1);
@@ -156,7 +156,7 @@ test('Catalog statistics match STACK_BASE_TOOLS_CATALOG.md counts', () => {
 
   const stackBaseOnly = filterAndSortTools(TOOLS_CATALOG, { domainScope: 'stack-base' });
   const externalOnly = filterAndSortTools(TOOLS_CATALOG, { domainScope: 'external' });
-  assert.equal(stackBaseOnly.length, 17);
+  assert.equal(stackBaseOnly.length, 19);
   assert.deepEqual(externalOnly, []);
 });
 

@@ -133,6 +133,22 @@ export const LOCALE_VI = {
     android: 'Ứng dụng Android',
   },
   tools: {
+    english_case_converter: {
+      name: "Đổi chữ hoa, chữ thường tiếng Anh",
+      subtitle: "Định dạng văn bản và tên biến",
+      summary: "Đổi chữ hoa, chữ thường hoặc snake_case và xem ngay số ký tự, từ và dòng.",
+      description: "Dùng để chuẩn hóa tiêu đề tiếng Anh, tên biến và tên trường cơ sở dữ liệu. Đặt giới hạn ký tự để biết còn bao nhiêu hoặc đã vượt bao nhiêu ký tự.",
+      highlights: ["Đổi kiểu chữ và quy tắc đặt tên","Sao chép kết quả hoặc tải tệp TXT với tên tùy chọn"],
+      privacy: "Văn bản được xử lý ngay trong trình duyệt.",
+    },
+    paperscale: {
+      name: "PaperScale – So sánh khổ giấy",
+      subtitle: "Đối chiếu khổ giấy và cỡ ảnh in",
+      summary: "So sánh kích thước giấy và ảnh, rồi quy đổi giữa mm, cm, inch và pixel theo DPI.",
+      description: "Chồng tối đa bốn kích thước để đối chiếu, từ khổ ISO, khổ in Đài Loan, chuẩn ANSI Bắc Mỹ đến các cỡ ảnh thông dụng.",
+      highlights: ["Hiệu chỉnh màn hình để xem kích thước thật","Tính kích thước in từ số pixel và tải tệp SVG"],
+      privacy: "Việc quy đổi và xem trước diễn ra trong trình duyệt.",
+    },
     accounting_hr_forms: {
       name: 'Trung Tâm Biểu Mẫu Văn Phòng',
       subtitle: 'Biểu mẫu hành chính, thanh toán & mua sắm để in',

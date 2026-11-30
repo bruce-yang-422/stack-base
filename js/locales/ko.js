@@ -133,6 +133,22 @@ export const LOCALE_KO = {
     android: 'Android 앱',
   },
   tools: {
+    english_case_converter: {
+      name: "영문 대소문자 변환기",
+      subtitle: "영문 텍스트와 코드 이름 형식 변환",
+      summary: "대문자, 소문자, snake_case로 바꾸고 글자 수, 단어 수, 줄 수를 바로 확인하세요.",
+      description: "영문 제목이나 변수명, 데이터베이스 필드명을 정리할 때 유용합니다. 글자 수 제한을 설정하면 남은 글자 수나 초과한 글자 수를 확인할 수 있습니다.",
+      highlights: ["대소문자 및 이름 표기 형식 변환","결과를 복사하거나 원하는 파일 이름으로 TXT 저장"],
+      privacy: "입력한 텍스트는 브라우저에서 처리됩니다.",
+    },
+    paperscale: {
+      name: "PaperScale 종이 크기 비교",
+      subtitle: "용지 및 사진 인화 크기 비교",
+      summary: "용지와 사진 크기를 비교하고 DPI에 따라 mm, cm, 인치, 픽셀을 변환하세요.",
+      description: "ISO, 대만 인쇄 규격, 북미 ANSI, 사진 인화 규격 중 최대 네 가지 크기를 겹쳐서 비교할 수 있습니다.",
+      highlights: ["화면 보정 후 실제 크기로 보기","픽셀 수로 인쇄 크기를 계산하고 SVG로 저장"],
+      privacy: "크기 계산과 미리보기는 브라우저에서 처리됩니다.",
+    },
     accounting_hr_forms: {
       name: '업무 양식 작성 센터',
       subtitle: '인사·회계·구매 인쇄용 서식 작성 도구',

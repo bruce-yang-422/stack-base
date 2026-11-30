@@ -129,6 +129,22 @@ export const LOCALE_ID = {
     android: 'Aplikasi Android',
   },
   tools: {
+    english_case_converter: {
+      name: "Pengubah Huruf Besar dan Kecil",
+      subtitle: "Format teks bahasa Inggris dan nama variabel",
+      summary: "Ubah teks menjadi huruf besar, huruf kecil, atau snake_case. Lihat jumlah karakter, kata, dan baris secara langsung.",
+      description: "Rapikan judul bahasa Inggris, nama variabel, atau nama kolom basis data. Tetapkan batas karakter untuk melihat jumlah yang tersisa atau terlampaui.",
+      highlights: ["Ubah kapitalisasi dan format penamaan","Salin hasil atau unduh berkas TXT dengan nama pilihan"],
+      privacy: "Teks diproses langsung di browser.",
+    },
+    paperscale: {
+      name: "PaperScale – Ukuran Kertas",
+      subtitle: "Perbandingan ukuran kertas dan cetak foto",
+      summary: "Bandingkan ukuran kertas dan foto, lalu konversi mm, cm, inci, atau piksel berdasarkan DPI.",
+      description: "Tumpuk hingga empat ukuran untuk dibandingkan, termasuk standar ISO, ukuran cetak Taiwan, ANSI Amerika Utara, dan ukuran cetak foto umum.",
+      highlights: ["Kalibrasi layar untuk melihat ukuran sebenarnya","Hitung ukuran cetak dari jumlah piksel dan unduh SVG"],
+      privacy: "Konversi dan pratinjau diproses di browser.",
+    },
     accounting_hr_forms: {
       name: 'Pusat Formulir Kantor',
       subtitle: 'Formulir administrasi, keuangan, dan pengadaan',

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'stack-base-hub-v13';
+const CACHE_NAME = 'stack-base-hub-v14';
 
 const PRECACHE_ASSETS = [
   './',
@@ -42,6 +42,8 @@ const PRECACHE_ASSETS = [
   './assets/tools/TWD-RatePulse.png',
   './assets/tools/what-to-eat.png',
   './assets/tools/wifi_qr_code_generator.svg',
+  './assets/tools/english_case_converter.ico',
+  './assets/tools/paperscale.svg',
 ];
 
 self.addEventListener('install', (event) => {

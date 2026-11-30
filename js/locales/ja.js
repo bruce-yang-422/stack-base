@@ -133,6 +133,22 @@ export const LOCALE_JA = {
     android: 'Android アプリ',
   },
   tools: {
+    english_case_converter: {
+      name: "英字の大文字・小文字変換",
+      subtitle: "英文とプログラムの命名形式を整える",
+      summary: "英字の大文字・小文字や snake_case を変換し、文字数・単語数・行数を確認できます。",
+      description: "見出しや変数名、データベースのフィールド名の整形に便利です。文字数の上限を設定すると、残りや超過分がすぐに分かります。",
+      highlights: ["大文字・小文字や命名形式を変換","結果をコピー、または任意のファイル名で TXT 保存"],
+      privacy: "入力したテキストはブラウザー内で処理します。",
+    },
+    paperscale: {
+      name: "PaperScale（紙サイズ比較）",
+      subtitle: "用紙と写真プリントのサイズ比較",
+      summary: "用紙や写真の寸法を比較し、指定した DPI で mm・cm・インチ・ピクセルを換算できます。",
+      description: "ISO 規格や台湾の印刷規格、北米 ANSI、写真プリントなどから最大 4 種類を重ねて比較できます。",
+      highlights: ["画面を校正して実寸表示","画像のピクセル数から印刷寸法を計算し、SVG を保存"],
+      privacy: "寸法の換算やプレビューはブラウザー内で行います。",
+    },
     accounting_hr_forms: {
       name: '業務フォーム作成センター',
       subtitle: '勤怠・経費精算・購買の印刷用フォーム作成',

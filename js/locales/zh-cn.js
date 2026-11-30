@@ -133,6 +133,22 @@ export const LOCALE_ZH_CN = {
     android: 'Android 应用',
   },
   tools: {
+    english_case_converter: {
+      name: "英文大小写转换工具",
+      subtitle: "英文文本与代码命名格式转换",
+      summary: "转换英文大小写和 snake_case，并实时统计字符数、单词数和行数。",
+      description: "整理英文标题、变量名和数据库字段名。设置字符上限后，可查看剩余或超出的字符数。",
+      highlights: ["支持大小写、首字母和命名格式转换","一键复制结果，或自定义文件名下载 TXT"],
+      privacy: "文本在浏览器本地处理。",
+    },
+    paperscale: {
+      name: "纸尺 PaperScale",
+      subtitle: "纸张和照片尺寸对比",
+      summary: "对比纸张和照片尺寸，根据 DPI 在毫米、厘米、英寸和像素之间换算。",
+      description: "支持重叠对比最多四种尺寸，涵盖 ISO、台湾常用印刷规格、北美 ANSI 和常见照片规格。",
+      highlights: ["校准屏幕后按实际尺寸显示","通过像素反算打印尺寸，并下载 SVG"],
+      privacy: "尺寸换算和预览均在浏览器本地完成。",
+    },
     accounting_hr_forms: {
       name: '表单填写中心',
       subtitle: '行政人事、财务报销与采购打印表单',
