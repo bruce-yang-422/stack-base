@@ -82,12 +82,20 @@ const dom = {
   emptyDesc: document.getElementById('emptyDesc'),
   emptyResetBtn: document.getElementById('emptyResetBtn'),
 
+  extPromoBadge: document.getElementById('extPromoBadge'),
+  extPromoTitle: document.getElementById('extPromoTitle'),
+  extPromoDesc: document.getElementById('extPromoDesc'),
+  extPromoFeatures: document.getElementById('extPromoFeatures'),
+  extDownloadBtn: document.getElementById('extDownloadBtn'),
+  extGuideLink: document.getElementById('extGuideLink'),
+
   footerTitleText: document.getElementById('footerTitleText'),
   footerDescText: document.getElementById('footerDescText'),
   footerMetaText: document.getElementById('footerMetaText'),
   openShortcutsBtn: document.getElementById('openShortcutsBtn'),
   exportPrefsBtn: document.getElementById('exportPrefsBtn'),
   importPrefsBtn: document.getElementById('importPrefsBtn'),
+  footerExtLink: document.getElementById('footerExtLink'),
   footerGithubLink: document.getElementById('footerGithubLink'),
   importFileInput: document.getElementById('importFileInput'),
 
@@ -340,12 +348,22 @@ function renderStaticCopy() {
   dom.emptyDesc.textContent = copy.emptyDesc;
   dom.emptyResetBtn.textContent = copy.emptyReset;
 
+  dom.extPromoBadge.textContent = copy.extPromoBadge;
+  dom.extPromoTitle.textContent = copy.extPromoTitle;
+  dom.extPromoDesc.textContent = copy.extPromoDesc;
+  dom.extPromoFeatures.innerHTML = copy.extPromoFeatures
+    .map((feat) => `<span class="ext-feature-chip">${escapeHtml(feat)}</span>`)
+    .join('');
+  dom.extDownloadBtn.innerHTML = `${ICONS.download}<span>${escapeHtml(copy.extDownloadBtn)}</span>`;
+  dom.extGuideLink.innerHTML = `<span>${escapeHtml(copy.extGuideLink)}</span>${ICONS.external}`;
+
   dom.footerTitleText.textContent = copy.footerTitle;
   dom.footerDescText.textContent = copy.footerDesc;
   dom.footerMetaText.textContent = `© ${new Date().getFullYear()} ${SITE_META.author} · ${copy.footerCatalogNote} ${SITE_META.catalogUpdated}`;
   dom.openShortcutsBtn.textContent = copy.footerShortcuts;
   dom.exportPrefsBtn.textContent = copy.footerBackup;
   dom.importPrefsBtn.textContent = copy.footerRestore;
+  dom.footerExtLink.textContent = copy.footerExt;
   dom.footerGithubLink.textContent = copy.footerGithub;
 
   dom.paletteInput.placeholder = copy.palettePlaceholder;

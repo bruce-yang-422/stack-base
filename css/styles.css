@@ -853,7 +853,124 @@ kbd {
    Filter & Controls Toolbar
    ========================================================================== */
 .directory-section {
-  padding-bottom: 64px;
+  padding-bottom: 36px;
+}
+
+/* ==========================================================================
+   Browser Extension Showcase & Download Section
+   ========================================================================== */
+.ext-section {
+  padding: 0 0 56px;
+}
+
+.ext-promo-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px 32px;
+  padding: 24px 28px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  position: relative;
+  overflow: hidden;
+}
+
+.ext-promo-card::before {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 3px;
+  background: linear-gradient(180deg, var(--tag-ext-ink) 0%, var(--accent) 100%);
+}
+
+.ext-promo-main {
+  display: flex;
+  align-items: flex-start;
+  gap: 18px;
+  min-width: 0;
+  flex: 1;
+}
+
+.ext-promo-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  flex-shrink: 0;
+  box-shadow: var(--shadow-xs);
+}
+
+.ext-promo-copy {
+  min-width: 0;
+}
+
+.ext-promo-badges {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+  flex-wrap: wrap;
+}
+
+.ext-version-pill {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: var(--bg-subtle);
+  color: var(--ink-secondary);
+}
+
+.ext-promo-title {
+  margin: 0 0 6px;
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--ink-primary);
+}
+
+.ext-promo-desc {
+  margin: 0 0 12px;
+  font-size: 13.5px;
+  line-height: 1.65;
+  color: var(--ink-secondary);
+  max-width: 660px;
+}
+
+.ext-promo-features {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+
+.ext-feature-chip {
+  display: inline-flex;
+  align-items: center;
+  height: 24px;
+  padding: 0 9px;
+  border-radius: var(--radius-pill);
+  background: var(--bg-canvas);
+  border: 1px solid var(--border-subtle);
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--ink-secondary);
+}
+
+.ext-promo-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex-shrink: 0;
+  min-width: 196px;
+}
+
+.ext-cta-btn {
+  width: 100%;
+  flex: 0 0 auto;
+  white-space: nowrap;
 }
 
 .controls-bar {
@@ -1987,6 +2104,18 @@ kbd {
   }
   .hero-stats {
     grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .ext-promo-card {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 20px;
+  }
+  .ext-promo-actions {
+    flex-direction: row;
+    min-width: 0;
+  }
+  .ext-cta-btn {
+    flex: 1;
   }
   .brand-sub {
     display: none;

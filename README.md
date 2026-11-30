@@ -11,12 +11,14 @@
 <p align="center">
   <a href="https://stack-base.com/"><strong>立即使用</strong></a> ·
   <a href="https://stack-base.com/?view=compact">精簡清單檢視</a> ·
+  <a href="https://github.com/bruce-yang-422/stack-base/releases/tag/ext-v1.0.0">下載瀏覽器擴充功能</a> ·
   <a href="https://github.com/bruce-yang-422/stack-base/issues">回報問題</a>
 </p>
 
 <p align="center">
   <a href="https://stack-base.com/"><img alt="部署：GitHub Pages" src="https://img.shields.io/badge/部署-GitHub%20Pages-222222?logo=github" /></a>
   <a href="manifest.webmanifest"><img alt="PWA：支援離線" src="https://img.shields.io/badge/PWA-支援離線-2563EB" /></a>
+  <a href="https://github.com/bruce-yang-422/stack-base/releases/tag/ext-v1.0.0"><img alt="擴充功能：ext-v1.0.0" src="https://img.shields.io/badge/Chrome%20%2F%20Edge%20擴充功能-v1.0.0-7C3AED" /></a>
   <img alt="技術：原生前端" src="https://img.shields.io/badge/HTML%20%2F%20CSS%20%2F%20ES%20Modules-零建置-059669" />
   <img alt="收錄工具：17 款" src="https://img.shields.io/badge/收錄工具-17%20款-475569" />
 </p>
@@ -79,6 +81,14 @@
 | `V` | 切換「卡片檢視」與「精簡清單」 |
 | `Esc` | 關閉視窗或清除搜尋條件 |
 
+### 瀏覽器擴充功能（Chrome / Edge）
+
+提供獨立的 Manifest V3 瀏覽器擴充版本，支援正方形圖示（`4×N`）／雙欄小卡（`2×N`）／單欄清單（`1×N`）、獨立工具顯示開關、拖曳排序、亮色／暗色／系統同步主題、自訂網址與網頁右鍵選單：
+
+1. 前往 [GitHub Releases (`ext-v1.0.0`)](https://github.com/bruce-yang-422/stack-base/releases/tag/ext-v1.0.0) 下載 `stack-base-extension-v1.0.0.zip` 並解壓縮。
+2. 開啟 `chrome://extensions/`（Edge 為 `edge://extensions/`），啟用右上角「**開發人員模式**」。
+3. 點選「**載入未封裝項目**」選擇解壓縮資料夾即可使用；詳細說明見 [browser-extension/README.md](browser-extension/README.md)。
+
 ### 本機執行與測試
 
 本專案無任何第三方 npm 相依套件，只需準備 **Node.js 22+**（執行測試）與 **Python 3**（本機靜態預覽）：
@@ -107,7 +117,9 @@ npm run dev
 - [js/pwa.js](js/pwa.js) 與 [sw.js](sw.js)：PWA 安裝提示、離線偵測與受控版本更新（`SKIP_WAITING`）
 - [js/app.js](js/app.js)：主介面渲染與互動事件控制
 - [manifest.webmanifest](manifest.webmanifest)、[offline.html](offline.html)、[404.html](404.html)：PWA 設定與備援頁面
-- [tests/hub.test.mjs](tests/hub.test.mjs)：Node 內建測試腳本
+- [tests/hub.test.mjs](tests/hub.test.mjs) 與 [tests/extension.test.mjs](tests/extension.test.mjs)：主站與擴充功能自動化測試
+- [browser-extension/README.md](browser-extension/README.md)：Chrome／Edge Manifest V3 瀏覽器擴充功能原始碼與說明
+- [scripts/sync-extension.mjs](scripts/sync-extension.mjs) 與 [scripts/build-extension.mjs](scripts/build-extension.mjs)：擴充功能目錄同步與 `dist/`／`.zip` 打包腳本
 - [.github/workflows/pages.yml](.github/workflows/pages.yml)：GitHub Actions 自動測試與 GitHub Pages 部署流程
 
 ### 新增或更新工具
