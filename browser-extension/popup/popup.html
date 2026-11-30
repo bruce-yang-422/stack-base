@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Stack Base</title>
+  <script src="../shared/theme-init.js"></script>
+  <link rel="stylesheet" href="../shared/tokens.css" />
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="popup-app">
+    <!-- Compact Top Header -->
+    <header class="popup-header">
+      <div class="brand">
+        <img src="../icons/icon-32.png" alt="" width="22" height="22" class="brand-icon" />
+        <span class="brand-title">Stack Base</span>
+      </div>
+
+      <div class="header-actions">
+        <button type="button" id="toggleViewBtn" class="icon-btn" aria-label="切換檢視"></button>
+        <button type="button" id="openHubBtn" class="icon-btn" aria-label="開啟總入口">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+            <polyline points="15 3 21 3 21 9" />
+            <line x1="10" y1="14" x2="21" y2="3" />
+          </svg>
+        </button>
+        <button type="button" id="openOptionsBtn" class="icon-btn" aria-label="設定">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="3" />
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Instant Search -->
+    <div class="search-wrap">
+      <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="11" cy="11" r="8" />
+        <path d="m21 21-4.3-4.3" />
+      </svg>
+      <input
+        type="search"
+        id="searchInput"
+        class="search-input"
+        autocomplete="off"
+        spellcheck="false"
+        autofocus
+      />
+      <button type="button" id="searchClearBtn" class="clear-btn" hidden>&times;</button>
+    </div>
+
+    <!-- Compact 1-Row Category Tabs -->
+    <nav id="categoryBar" class="category-bar" aria-label="分類"></nav>
+
+    <!-- Main Launcher Grid (4xN Icon Tiles or 2xN Compact Cards) -->
+    <main class="tools-scroll">
+      <div id="toolsList" class="tools-grid" data-view="icons" role="listbox"></div>
+      <div id="emptyBox" class="empty-box" hidden>
+        <p id="emptyTitle" class="empty-title"></p>
+        <button type="button" id="emptyResetBtn" class="reset-btn"></button>
+      </div>
+    </main>
+
+    <!-- Optional Recently Opened Strip -->
+    <section id="recentSection" class="recent-section" hidden>
+      <span id="recentTitle" class="recent-label"></span>
+      <div id="recentStrip" class="recent-strip"></div>
+    </section>
+
+    <!-- Minimal Footer Hint -->
+    <footer class="popup-footer">
+      <span id="footerHint" class="footer-hint"></span>
+      <span id="toastPill" class="toast-pill" hidden></span>
+    </footer>
+  </div>
+
+  <script type="module" src="popup.js"></script>
+</body>
+</html>

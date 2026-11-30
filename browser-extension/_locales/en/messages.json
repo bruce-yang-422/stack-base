@@ -1,0 +1,14 @@
+{
+  "extName": {
+    "message": "Stack Base — Quick Tool Launcher"
+  },
+  "extDescription": {
+    "message": "Instantly search and launch all Stack Base local-first web tools from your browser toolbar with pinned shortcuts, custom links, and context menus."
+  },
+  "actionTitle": {
+    "message": "Open Stack Base Tool Launcher"
+  },
+  "commandOpenPopup": {
+    "message": "Open Stack Base Quick Launcher"
+  }
+}

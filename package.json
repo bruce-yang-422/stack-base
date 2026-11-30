@@ -6,6 +6,9 @@
   "description": "Stack Base — Local-First Web Tools & Browser Extensions Hub",
   "scripts": {
     "dev": "python -m http.server 4173",
-    "test": "node --test tests/hub.test.mjs"
+    "sync:ext": "node scripts/sync-extension.mjs",
+    "build:ext": "node scripts/build-extension.mjs",
+    "release:ext": "npm test && node scripts/build-extension.mjs",
+    "test": "node --test tests/hub.test.mjs tests/extension.test.mjs"
   }
 }

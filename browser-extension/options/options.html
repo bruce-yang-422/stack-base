@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Stack Base｜擴充功能設定</title>
+  <link rel="icon" href="../icons/icon-32.png" type="image/png" />
+  <script src="../shared/theme-init.js"></script>
+  <link rel="stylesheet" href="../shared/tokens.css" />
+  <link rel="stylesheet" href="options.css" />
+</head>
+<body>
+  <div class="options-shell">
+    <!-- Top Header -->
+    <header class="opt-header">
+      <div class="opt-header-inner">
+        <div class="opt-brand">
+          <img src="../icons/icon-48.png" alt="" width="36" height="36" class="opt-brand-icon" />
+          <div>
+            <h1 id="optPageHeading" class="opt-title"></h1>
+            <p id="optSubtitle" class="opt-subtitle"></p>
+          </div>
+        </div>
+        <div class="opt-header-right">
+          <span id="optSummaryStat" class="opt-stat-pill"></span>
+          <button type="button" id="headerThemeBtn" class="btn-secondary theme-quick-btn" aria-label="切換主題"></button>
+          <a id="optOpenHubBtn" class="btn-secondary" href="https://stack-base.com/" target="_blank" rel="noopener noreferrer"></a>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main 2-column Dashboard -->
+    <div class="opt-layout">
+      <nav class="opt-nav" role="tablist" aria-label="設定分頁">
+        <button type="button" class="nav-tab" data-tab="general" role="tab" aria-selected="true" id="tabGeneralBtn"></button>
+        <button type="button" class="nav-tab" data-tab="tools" role="tab" aria-selected="false" id="tabToolsBtn"></button>
+        <button type="button" class="nav-tab" data-tab="custom" role="tab" aria-selected="false" id="tabCustomBtn"></button>
+        <button type="button" class="nav-tab" data-tab="backup" role="tab" aria-selected="false" id="tabBackupBtn"></button>
+      </nav>
+
+      <main class="opt-content">
+        <!-- Tab 1: General & Appearance -->
+        <section id="panel-general" class="tab-panel" role="tabpanel">
+          <div class="card">
+            <h2 id="secAppearanceTitle" class="card-heading"></h2>
+
+            <div class="setting-row">
+              <div class="setting-info">
+                <span id="themeLabel" class="setting-label"></span>
+                <p id="themeDesc" class="setting-desc"></p>
+              </div>
+              <div id="themeSegmented" class="segmented-control" role="group" aria-labelledby="themeLabel"></div>
+            </div>
+
+            <div class="setting-row">
+              <div class="setting-info">
+                <label for="langSelect" id="langLabel" class="setting-label"></label>
+                <p id="langDesc" class="setting-desc"></p>
+              </div>
+              <select id="langSelect" class="form-select">
+                <option value="zh">繁體中文（台灣）</option>
+                <option value="en">English</option>
+              </select>
+            </div>
+
+            <div class="setting-row">
+              <div class="setting-info">
+                <span id="viewLabel" class="setting-label"></span>
+                <p id="viewDesc" class="setting-desc"></p>
+              </div>
+              <div id="viewSegmented" class="segmented-control" role="group" aria-labelledby="viewLabel"></div>
+            </div>
+
+            <div class="setting-row">
+              <div class="setting-info">
+                <label for="sortSelect" id="sortLabel" class="setting-label"></label>
+                <p id="sortDesc" class="setting-desc"></p>
+              </div>
+              <select id="sortSelect" class="form-select"></select>
+            </div>
+          </div>
+
+          <div class="card">
+            <h2 id="secBehaviorTitle" class="card-heading"></h2>
+
+            <label class="switch-row">
+              <span class="setting-info">
+                <span id="bgTabLabel" class="setting-label"></span>
+                <span id="bgTabDesc" class="setting-desc"></span>
+              </span>
+              <input type="checkbox" id="bgTabToggle" class="toggle-input" />
+            </label>
+
+            <label class="switch-row">
+              <span class="setting-info">
+                <span id="autoCloseLabel" class="setting-label"></span>
+                <span id="autoCloseDesc" class="setting-desc"></span>
+              </span>
+              <input type="checkbox" id="autoCloseToggle" class="toggle-input" />
+            </label>
+
+            <label class="switch-row">
+              <span class="setting-info">
+                <span id="showPinnedLabel" class="setting-label"></span>
+                <span id="showPinnedDesc" class="setting-desc"></span>
+              </span>
+              <input type="checkbox" id="showPinnedToggle" class="toggle-input" />
+            </label>
+
+            <label class="switch-row">
+              <span class="setting-info">
+                <span id="showCategoryLabel" class="setting-label"></span>
+                <span id="showCategoryDesc" class="setting-desc"></span>
+              </span>
+              <input type="checkbox" id="showCategoryToggle" class="toggle-input" />
+            </label>
+
+            <label class="switch-row">
+              <span class="setting-info">
+                <span id="showRecentLabel" class="setting-label"></span>
+                <span id="showRecentDesc" class="setting-desc"></span>
+              </span>
+              <input type="checkbox" id="showRecentToggle" class="toggle-input" />
+            </label>
+
+            <label class="switch-row">
+              <span class="setting-info">
+                <span id="contextMenuLabel" class="setting-label"></span>
+                <span id="contextMenuDesc" class="setting-desc"></span>
+              </span>
+              <input type="checkbox" id="contextMenuToggle" class="toggle-input" />
+            </label>
+          </div>
+
+          <div class="card info-callout">
+            <h3 id="shortcutTitle" class="callout-title"></h3>
+            <p id="shortcutDesc" class="callout-desc"></p>
+          </div>
+        </section>
+
+        <!-- Tab 2: Tools & Pinned Order -->
+        <section id="panel-tools" class="tab-panel" role="tabpanel" hidden>
+          <div class="card">
+            <div class="card-head-row">
+              <div>
+                <h2 id="pinnedOrderTitle" class="card-heading"></h2>
+                <p id="pinnedOrderDesc" class="card-subdesc"></p>
+              </div>
+            </div>
+            <div id="pinnedOrderList" class="manage-list"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-head-row">
+              <div>
+                <h2 id="builtInTitle" class="card-heading"></h2>
+                <p id="builtInDesc" class="card-subdesc"></p>
+              </div>
+              <div class="batch-actions">
+                <span id="visibleSummaryBadge" class="opt-stat-pill"></span>
+                <button type="button" id="showAllHiddenBtn" class="small-btn"></button>
+                <button type="button" id="keepPinnedOnlyBtn" class="small-btn"></button>
+                <button type="button" id="resetOrderBtn" class="small-btn"></button>
+              </div>
+            </div>
+            <input type="search" id="toolsFilterInput" class="form-input" autocomplete="off" />
+            <div id="builtInList" class="manage-list"></div>
+          </div>
+        </section>
+
+        <!-- Tab 3: Custom Links -->
+        <section id="panel-custom" class="tab-panel" role="tabpanel" hidden>
+          <div class="card">
+            <h2 id="customFormTitle" class="card-heading"></h2>
+            <p id="customFormDesc" class="card-subdesc"></p>
+
+            <form id="customToolForm" class="custom-form">
+              <input type="hidden" id="customEditId" value="" />
+
+              <div class="form-grid">
+                <div class="field">
+                  <label for="customNameInput" id="fieldNameLabel" class="field-label"></label>
+                  <input type="text" id="customNameInput" class="form-input" maxlength="60" required />
+                </div>
+                <div class="field">
+                  <label for="customUrlInput" id="fieldUrlLabel" class="field-label"></label>
+                  <input type="text" id="customUrlInput" class="form-input" required />
+                </div>
+                <div class="field">
+                  <label for="customSubInput" id="fieldSubLabel" class="field-label"></label>
+                  <input type="text" id="customSubInput" class="form-input" maxlength="80" />
+                </div>
+                <div class="field">
+                  <label for="customCatSelect" id="fieldCatLabel" class="field-label"></label>
+                  <select id="customCatSelect" class="form-select"></select>
+                </div>
+              </div>
+
+              <div class="field">
+                <span id="fieldColorLabel" class="field-label"></span>
+                <div id="colorSwatches" class="color-swatches"></div>
+              </div>
+
+              <div class="form-actions">
+                <button type="submit" id="customSubmitBtn" class="btn-primary"></button>
+                <button type="button" id="customCancelBtn" class="btn-secondary" hidden></button>
+              </div>
+            </form>
+          </div>
+
+          <div class="card">
+            <h2 id="customListTitle" class="card-heading"></h2>
+            <div id="customToolsList" class="manage-list"></div>
+          </div>
+        </section>
+
+        <!-- Tab 4: Sync & Backup -->
+        <section id="panel-backup" class="tab-panel" role="tabpanel" hidden>
+          <div class="card info-callout">
+            <h2 id="syncInfoTitle" class="callout-title"></h2>
+            <p id="syncInfoDesc" class="callout-desc"></p>
+          </div>
+
+          <div class="card">
+            <h2 id="backupTitle" class="card-heading"></h2>
+            <p id="backupDesc" class="card-subdesc"></p>
+            <div class="action-row">
+              <button type="button" id="exportBtn" class="btn-primary"></button>
+              <button type="button" id="importBtn" class="btn-secondary"></button>
+            </div>
+            <input type="file" id="importFileInput" accept="application/json,.json" hidden />
+          </div>
+
+          <div class="card danger-card">
+            <h2 id="dangerTitle" class="card-heading"></h2>
+            <div class="action-row">
+              <button type="button" id="clearActivityBtn" class="btn-secondary"></button>
+              <button type="button" id="resetAllBtn" class="btn-danger"></button>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <div id="toast" class="opt-toast" role="status" aria-live="polite" hidden></div>
+
+  <script type="module" src="options.js"></script>
+</body>
+</html>

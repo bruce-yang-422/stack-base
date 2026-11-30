@@ -1,0 +1,14 @@
+{
+  "extName": {
+    "message": "Stack Base｜工具快速入口"
+  },
+  "extDescription": {
+    "message": "從瀏覽器工具列快速搜尋並開啟 Stack Base 全系列本機優先網頁工具，支援常用釘選、鍵盤開啟、自訂網址與右鍵選單。"
+  },
+  "actionTitle": {
+    "message": "開啟 Stack Base 工具面板"
+  },
+  "commandOpenPopup": {
+    "message": "開啟 Stack Base 工具面板"
+  }
+}
