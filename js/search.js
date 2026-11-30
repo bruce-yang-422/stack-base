@@ -37,6 +37,7 @@ const LANG_TO_LOCALE = {
   ko: 'ko',
   vi: 'vi',
   th: 'th',
+  id: 'id',
 };
 
 export function scoreToolMatch(tool, rawQuery, localizedCopy = null) {

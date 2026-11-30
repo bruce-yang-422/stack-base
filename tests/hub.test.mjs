@@ -26,7 +26,9 @@ import {
   getCategoryLabel,
   getPlatformLabelForLang,
   getToolCopy,
+  detectBrowserLang,
 } from '../js/i18n.js';
+import { LOCALE_ID } from '../js/locales/id.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
@@ -62,10 +64,10 @@ test('Catalog contains all 17 tools with unique IDs, valid URLs, and existing ic
   }
 });
 
-test('All seven locales provide complete UI and localized catalog copy', () => {
+test('All eight locales provide complete UI and localized catalog copy', () => {
   assert.deepEqual(
     LANG_OPTIONS.map(({ code }) => code),
-    ['zh', 'en', 'ja', 'zh-CN', 'ko', 'vi', 'th']
+    ['zh', 'en', 'ja', 'zh-CN', 'ko', 'vi', 'th', 'id']
   );
 
   const requiredUiKeys = Object.keys(I18N.zh);
@@ -86,6 +88,51 @@ test('All seven locales provide complete UI and localized catalog copy', () => {
       }
       assert.ok(localized.highlights.length > 0, `Missing tool highlights ${code}.${tool.id}`);
     }
+  }
+});
+
+test('Indonesian copy is available without fallback and can be found in search', () => {
+  assert.equal(detectBrowserLang({ languages: ['id-ID', 'en'] }), 'id');
+  assert.equal(sanitizeState({ lang: 'id-ID' }).lang, 'id');
+  for (const tool of TOOLS_CATALOG) {
+    assert.deepEqual(getToolCopy(tool, 'id'), LOCALE_ID.tools[tool.id]);
+  }
+  const results = filterAndSortTools(TOOLS_CATALOG, { query: 'meter tagihan sewa', lang: 'id', getToolCopy });
+  assert.equal(results[0]?.id, 'landlord-billing-manager');
+  const sw = fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf8');
+  assert.ok(sw.includes("'./js/locales/id.js'"));
+});
+
+test('Changing the language select updates the rendered hub in all eight locales', async () => {
+  class Element extends EventTarget {
+    dataset = {};
+    setAttribute() {}
+  }
+
+  const html = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
+  const elements = new Map([...html.matchAll(/\bid="([^"]+)"/g)].map(([, id]) => [id, new Element()]));
+  const document = Object.assign(new EventTarget(), {
+    documentElement: new Element(),
+    getElementById: (id) => elements.get(id) ?? null,
+    querySelector: () => null,
+  });
+  const window = Object.assign(new EventTarget(), { navigator: globalThis.navigator, location: { search: '' } });
+
+  Object.assign(globalThis, { document, window });
+  try {
+    await import('../js/app.js');
+    const select = elements.get('langSelect');
+    for (const { code, htmlLang } of [...LANG_OPTIONS.slice(1), LANG_OPTIONS[0]]) {
+      assert.ok(html.includes(`<option value="${code}"`));
+      select.value = code;
+      select.dispatchEvent(new Event('change'));
+      assert.equal(document.documentElement.lang, htmlLang);
+      assert.equal(document.title, I18N[code].siteTitle);
+      assert.equal(elements.get('heroDescText').textContent, I18N[code].heroDesc);
+    }
+  } finally {
+    delete globalThis.document;
+    delete globalThis.window;
   }
 });
 

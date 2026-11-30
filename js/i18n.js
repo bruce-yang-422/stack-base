@@ -1,7 +1,7 @@
 /**
  * Stack Base — UI & Catalog Internationalization
  * Supported languages: zh (繁體中文), en (English), ja (日本語), zh-CN (简体中文),
- * ko (한국어), vi (Tiếng Việt), th (ภาษาไทย)
+ * ko (한국어), vi (Tiếng Việt), th (ภาษาไทย), id (Bahasa Indonesia)
  */
 
 import { LOCALE_ZH_CN } from './locales/zh-cn.js';
@@ -9,6 +9,7 @@ import { LOCALE_JA } from './locales/ja.js';
 import { LOCALE_KO } from './locales/ko.js';
 import { LOCALE_VI } from './locales/vi.js';
 import { LOCALE_TH } from './locales/th.js';
+import { LOCALE_ID } from './locales/id.js';
 
 export const LANG_OPTIONS = [
   { code: 'zh', label: '繁體中文', htmlLang: 'zh-Hant-TW', bcp47: 'zh-Hant' },
@@ -18,6 +19,7 @@ export const LANG_OPTIONS = [
   { code: 'ko', label: '한국어', htmlLang: 'ko', bcp47: 'ko' },
   { code: 'vi', label: 'Tiếng Việt', htmlLang: 'vi', bcp47: 'vi' },
   { code: 'th', label: 'ภาษาไทย', htmlLang: 'th', bcp47: 'th' },
+  { code: 'id', label: 'Bahasa Indonesia', htmlLang: 'id', bcp47: 'id' },
 ];
 
 export const SUPPORTED_LANGS = LANG_OPTIONS.map((opt) => opt.code);
@@ -28,6 +30,7 @@ const LOCALE_PACKS = {
   ko: LOCALE_KO,
   vi: LOCALE_VI,
   th: LOCALE_TH,
+  id: LOCALE_ID,
 };
 
 export function normalizeLang(raw, fallback = 'zh') {
@@ -46,6 +49,7 @@ export function normalizeLang(raw, fallback = 'zh') {
   if (lower === 'ko' || lower.startsWith('ko-')) return 'ko';
   if (lower === 'vi' || lower.startsWith('vi-')) return 'vi';
   if (lower === 'th' || lower.startsWith('th-')) return 'th';
+  if (lower === 'id' || lower.startsWith('id-') || lower === 'in' || lower.startsWith('in-')) return 'id';
 
   return fallback;
 }
@@ -303,6 +307,7 @@ export const I18N = {
   ko: LOCALE_KO.ui,
   vi: LOCALE_VI.ui,
   th: LOCALE_TH.ui,
+  id: LOCALE_ID.ui,
 };
 
 export function getCategoryLabel(category, lang = 'zh') {

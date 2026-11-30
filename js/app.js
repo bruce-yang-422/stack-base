@@ -821,7 +821,7 @@ function getHubCommands() {
       label: copy.actionToggleLang,
       sub: state.lang === 'zh' ? '繁體中文 → English' : 'English → 繁體中文',
       keywords: 'language lang zh en 語言 英文 中文',
-      run: () => toggleLang(),
+      run: cycleLang,
     },
     {
       type: 'action',
@@ -1077,7 +1077,7 @@ function bindEvents() {
 
   // Topbar controls
   dom.openPaletteBtn.addEventListener('click', openPalette);
-  dom.langToggleBtn.addEventListener('click', toggleLang);
+  dom.langSelect.addEventListener('change', (event) => setLang(event.currentTarget.value));
   dom.themeToggleBtn.addEventListener('click', cycleTheme);
 
   // Hero quick-filter stat tiles

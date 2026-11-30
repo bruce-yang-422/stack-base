@@ -18,7 +18,7 @@ export function createDefaultState() {
     usage: {},  // { [id]: number }
     view: 'showcase', // 'showcase' | 'compact'
     theme: 'system',  // 'system' | 'light' | 'dark'
-    lang: 'zh',       // 'zh' | 'en' | 'ja' | 'zh-CN' | 'ko' | 'vi' | 'th'
+    lang: 'zh',       // Supported language code from i18n.js
     sort: 'default',  // 'default' | 'frequent' | 'recent' | 'alpha'
   };
 }
