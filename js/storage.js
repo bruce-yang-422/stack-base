@@ -5,6 +5,7 @@
  */
 
 import { SITE_META } from './tools-data.js';
+import { normalizeLang } from './i18n.js';
 
 export const STORAGE_KEY = 'stack-base:hub:v1';
 export const MAX_RECENT = 8;
@@ -17,7 +18,7 @@ export function createDefaultState() {
     usage: {},  // { [id]: number }
     view: 'showcase', // 'showcase' | 'compact'
     theme: 'system',  // 'system' | 'light' | 'dark'
-    lang: 'zh',       // 'zh' | 'en'
+    lang: 'zh',       // 'zh' | 'en' | 'ja' | 'zh-CN' | 'ko' | 'vi' | 'th'
     sort: 'default',  // 'default' | 'frequent' | 'recent' | 'alpha'
   };
 }
@@ -54,10 +55,19 @@ export function sanitizeState(raw, validIds) {
 
   if (raw.view === 'showcase' || raw.view === 'compact') base.view = raw.view;
   if (raw.theme === 'system' || raw.theme === 'light' || raw.theme === 'dark') base.theme = raw.theme;
-  if (raw.lang === 'zh' || raw.lang === 'en') base.lang = raw.lang;
+  const normalizedLang = normalizeLang(raw.lang, null);
+  if (normalizedLang) base.lang = normalizedLang;
   if (['default', 'frequent', 'recent', 'alpha'].includes(raw.sort)) base.sort = raw.sort;
 
   return base;
+}
+
+export function hasSavedState(storage = globalThis.localStorage) {
+  try {
+    return Boolean(storage && storage.getItem(STORAGE_KEY));
+  } catch {
+    return false;
+  }
 }
 
 export function loadState(validIds, storage = globalThis.localStorage) {

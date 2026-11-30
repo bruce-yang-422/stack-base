@@ -3,11 +3,21 @@
  */
 
 import { SITE_META, CATEGORIES, PLATFORM_TAGS, TOOLS_CATALOG } from './tools-data.js';
-import { I18N } from './i18n.js';
+import {
+  I18N,
+  LANG_OPTIONS,
+  normalizeLang,
+  getLangMeta,
+  detectBrowserLang,
+  getCategoryLabel,
+  getPlatformLabelForLang,
+  getToolCopy,
+} from './i18n.js';
 import {
   createDefaultState,
   loadState,
   saveState,
+  hasSavedState,
   togglePinInState,
   recordLaunchInState,
   exportPreferencesPayload,
@@ -46,7 +56,7 @@ const dom = {
   paletteKbdLabel: document.getElementById('paletteKbdLabel'),
   offlineBadge: document.getElementById('offlineBadge'),
   installPwaBtn: document.getElementById('installPwaBtn'),
-  langToggleBtn: document.getElementById('langToggleBtn'),
+  langSelect: document.getElementById('langSelect'),
   themeToggleBtn: document.getElementById('themeToggleBtn'),
   metaThemeColor: document.getElementById('metaThemeColor'),
 
@@ -158,7 +168,7 @@ function escapeHtml(str) {
 
 function getPlatformLabel(platformId) {
   const found = PLATFORM_TAGS.find((p) => p.id === platformId);
-  return found ? found[state.lang] : platformId;
+  return getPlatformLabelForLang(found || platformId, state.lang);
 }
 
 function showToast(message) {
@@ -201,10 +211,18 @@ function cycleTheme() {
   applyTheme();
 }
 
-function toggleLang() {
-  state = { ...state, lang: state.lang === 'zh' ? 'en' : 'zh' };
+function setLang(nextLang) {
+  const normalized = normalizeLang(nextLang, null);
+  if (!normalized || normalized === state.lang) return;
+  state = { ...state, lang: normalized };
   saveState(state);
   renderAll();
+}
+
+function cycleLang() {
+  const idx = LANG_OPTIONS.findIndex((opt) => opt.code === state.lang);
+  const next = LANG_OPTIONS[(idx + 1) % LANG_OPTIONS.length];
+  setLang(next.code);
 }
 
 function setViewMode(view) {
@@ -221,7 +239,7 @@ function handlePinToggle(toolId) {
   const result = togglePinInState(state, toolId);
   state = result.state;
   saveState(state);
-  const name = tool.name[state.lang];
+  const name = getToolCopy(tool, state.lang).name;
   showToast(result.pinned ? t().toastPinned(name) : t().toastUnpinned(name));
   renderPinned();
   renderToolsGrid();
@@ -258,7 +276,7 @@ async function copyToolUrl(toolId) {
     document.execCommand('copy');
     tmp.remove();
   }
-  showToast(t().toastCopied(tool.name[state.lang]));
+  showToast(t().toastCopied(getToolCopy(tool, state.lang).name));
 }
 
 // ============================================================================
@@ -267,11 +285,17 @@ async function copyToolUrl(toolId) {
 
 function renderStaticCopy() {
   const copy = t();
-  document.documentElement.lang = state.lang === 'zh' ? 'zh-TW' : 'en';
+  const langMeta = getLangMeta(state.lang);
+  document.documentElement.lang = langMeta.htmlLang;
   document.title = copy.siteTitle;
+  const metaDesc = document.querySelector('meta[name="description"]');
+  if (metaDesc) metaDesc.setAttribute('content', copy.heroDesc);
 
   dom.inlineSearch.placeholder = copy.searchPlaceholder(STATS.total);
-  dom.langToggleBtn.textContent = state.lang === 'zh' ? 'EN' : '繁中';
+  dom.inlineSearch.setAttribute('aria-label', copy.searchTriggerShort);
+  dom.langSelect.value = state.lang;
+  dom.langSelect.title = copy.actionToggleLang;
+  dom.langSelect.setAttribute('aria-label', copy.actionToggleLang);
   dom.offlineBadge.textContent = copy.pwaOfflineBadge;
   dom.installPwaBtn.innerHTML = `${ICONS.download}<span>${escapeHtml(copy.pwaInstallBtn)}</span>`;
   dom.installPwaBtn.title = copy.pwaInstallAction;
@@ -411,7 +435,7 @@ function renderPinned() {
   dom.pinnedContainer.className = 'pinned-grid';
   dom.pinnedContainer.innerHTML = pinnedTools
     .map((tool, idx) => {
-      const name = tool.name[state.lang];
+      const { name } = getToolCopy(tool, state.lang);
       const domain = extractDomain(tool.url);
       const hotkey = idx < 9 ? `<kbd class="pinned-hotkey" title="Press ${idx + 1}">${idx + 1}</kbd>` : '';
       return `
@@ -445,7 +469,7 @@ function renderRecent() {
   dom.recentBar.hidden = false;
   dom.recentPills.innerHTML = recentTools
     .map((tool) => {
-      const name = tool.name[state.lang];
+      const { name } = getToolCopy(tool, state.lang);
       return `
         <a class="recent-pill" href="${escapeHtml(tool.url)}" target="_blank" rel="noopener noreferrer" data-action="launch" data-id="${escapeHtml(tool.id)}">
           <img src="${escapeHtml(tool.icon)}" alt="" width="18" height="18" loading="lazy" />
@@ -468,7 +492,7 @@ function renderFilters() {
     const isActive = activeCategory === cat.id;
     return `
       <button type="button" class="cat-tab" data-category="${escapeHtml(cat.id)}" aria-pressed="${isActive}">
-        <span>${escapeHtml(cat[state.lang])}</span>
+        <span>${escapeHtml(getCategoryLabel(cat, state.lang))}</span>
         <span class="cat-count">${count}</span>
       </button>
     `;
@@ -501,7 +525,7 @@ function renderFilters() {
     const isActive = activePlatforms.includes(tag.id);
     return `
       <button type="button" class="platform-chip" data-platform="${escapeHtml(tag.id)}" aria-pressed="${isActive}">
-        <span>${escapeHtml(tag[state.lang])}</span>
+        <span>${escapeHtml(getPlatformLabelForLang(tag, state.lang))}</span>
       </button>
     `;
   }).join('');
@@ -518,7 +542,8 @@ function renderFilters() {
 function renderToolCardHtml(tool, copy) {
   const isPinned = state.pins.includes(tool.id);
   const isStackBase = isStackBaseDomain(tool.url);
-  const name = tool.name[state.lang];
+  const localized = getToolCopy(tool, state.lang);
+  const { name } = localized;
   const domain = extractDomain(tool.url);
   const hostClass = isStackBase ? '' : ' tool-card--external';
 
@@ -549,8 +574,7 @@ function renderToolCardHtml(tool, copy) {
     `;
   }
 
-  const subtitle = tool.subtitle[state.lang];
-  const summary = tool.summary[state.lang];
+  const { subtitle, summary } = localized;
   const count = state.usage[tool.id] || 0;
   const ctaText = tool.isWebApp ? copy.ctaLaunch : copy.ctaSite;
   const hostBadgeHtml = isStackBase
@@ -620,6 +644,7 @@ function renderToolsGrid() {
     lang: state.lang,
     usage: state.usage,
     recent: state.recent,
+    getToolCopy,
   });
 
   dom.resultsMeta.textContent = copy.resultsCount(filtered.length, TOOLS_CATALOG.length);
@@ -669,12 +694,13 @@ function renderToolsGrid() {
 
 function renderDrawerContent(tool) {
   const copy = t();
+  const localized = getToolCopy(tool, state.lang);
   const isPinned = state.pins.includes(tool.id);
   const isStackBase = isStackBaseDomain(tool.url);
 
   dom.drawerIcon.src = tool.icon;
-  dom.drawerTitle.textContent = tool.name[state.lang];
-  dom.drawerSubtitle.textContent = tool.subtitle[state.lang];
+  dom.drawerTitle.textContent = localized.name;
+  dom.drawerSubtitle.textContent = localized.subtitle;
 
   const pillsHtml = tool.platforms
     .map(
@@ -684,7 +710,7 @@ function renderDrawerContent(tool) {
 
   const hostBadgeHtml = `<span class="host-badge ${isStackBase ? 'host-badge--stackbase' : 'host-badge--external'}">${escapeHtml(isStackBase ? copy.badgeStackBase : copy.badgeExternal)}</span>`;
 
-  const highlightsHtml = (tool.highlights[state.lang] || [])
+  const highlightsHtml = localized.highlights
     .map((h) => `<li>${escapeHtml(h)}</li>`)
     .join('');
 
@@ -705,7 +731,7 @@ function renderDrawerContent(tool) {
 
     <div>
       <h3 class="drawer-block-title">${escapeHtml(copy.drawerAbout)}</h3>
-      <p class="drawer-desc">${escapeHtml(tool.description[state.lang])}</p>
+      <p class="drawer-desc">${escapeHtml(localized.description)}</p>
     </div>
 
     <div>
@@ -717,7 +743,7 @@ function renderDrawerContent(tool) {
       <h3 class="drawer-block-title">${escapeHtml(copy.drawerPrivacy)}</h3>
       <div class="drawer-privacy-box">
         ${ICONS.shield}
-        <span>${escapeHtml(tool.privacy[state.lang])}</span>
+        <span>${escapeHtml(localized.privacy)}</span>
       </div>
     </div>
 
@@ -848,6 +874,7 @@ function renderPaletteResults() {
     lang: state.lang,
     usage: state.usage,
     recent: state.recent,
+    getToolCopy,
   });
 
   const matchedActions = getHubCommands().filter((cmd) => {
@@ -865,16 +892,17 @@ function renderPaletteResults() {
       paletteFlatItems.push({ type: 'tool', tool });
       const isPinned = state.pins.includes(tool.id);
       const isStackBase = isStackBaseDomain(tool.url);
+      const localized = getToolCopy(tool, state.lang);
       html += `
         <button type="button" class="palette-item ${idx === paletteSelectedIndex ? 'is-active' : ''}" data-palette-index="${idx}" role="option" aria-selected="${idx === paletteSelectedIndex}">
           <img class="palette-item-icon" src="${escapeHtml(tool.icon)}" alt="" width="32" height="32" />
           <div class="palette-item-text">
             <div class="palette-item-name">
-              <span>${escapeHtml(tool.name[state.lang])}</span>
+              <span>${escapeHtml(localized.name)}</span>
               ${isPinned ? '<span style="color:var(--pin-gold);font-size:12px;">★</span>' : ''}
               ${isStackBase ? '' : `<span class="host-badge host-badge--external">${escapeHtml(copy.badgeExternal)}</span>`}
             </div>
-            <div class="palette-item-sub">${escapeHtml(tool.subtitle[state.lang])}</div>
+            <div class="palette-item-sub">${escapeHtml(localized.subtitle)}</div>
           </div>
           <span class="palette-item-domain">${escapeHtml(extractDomain(tool.url))}</span>
         </button>

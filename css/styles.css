@@ -57,7 +57,7 @@
   --container-max: 1220px;
 
   /* Font Stacks */
-  --font-sans: 'Plus Jakarta Sans', 'Inter', 'Noto Sans TC', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-sans: 'Plus Jakarta Sans', 'Inter', 'Noto Sans TC', 'Noto Sans JP', 'Noto Sans SC', 'Noto Sans KR', 'Noto Sans Thai', 'Hiragino Sans', 'PingFang TC', 'PingFang SC', 'Apple SD Gothic Neo', 'Malgun Gothic', 'Leelawadee UI', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
   /* Transitions */
@@ -394,6 +394,71 @@ kbd {
 
 .icon-btn[hidden] {
   display: none;
+}
+
+.lang-select-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  height: 36px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+  color: var(--ink-secondary);
+  box-shadow: var(--shadow-xs);
+  transition: border-color 0.15s ease, color 0.15s ease, transform 0.15s ease;
+}
+
+.lang-select-wrap:hover {
+  border-color: var(--border-strong);
+  color: var(--ink-primary);
+  transform: translateY(-1px);
+}
+
+.lang-select-wrap:focus-within {
+  border-color: var(--border-focus);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.lang-select-icon {
+  position: absolute;
+  left: 9px;
+  width: 15px;
+  height: 15px;
+  pointer-events: none;
+  color: currentColor;
+}
+
+.lang-select {
+  appearance: none;
+  -webkit-appearance: none;
+  height: 100%;
+  padding: 0 24px 0 28px;
+  border: none;
+  background: transparent;
+  color: inherit;
+  font-size: 12.5px;
+  font-weight: 500;
+  cursor: pointer;
+  outline: none;
+}
+
+.lang-select option {
+  background: var(--bg-surface);
+  color: var(--ink-primary);
+}
+
+.lang-select-wrap::after {
+  content: '';
+  position: absolute;
+  right: 9px;
+  width: 5px;
+  height: 5px;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: translateY(-1px) rotate(45deg);
+  pointer-events: none;
+  opacity: 0.7;
 }
 
 .icon-btn--accent {
@@ -1022,8 +1087,8 @@ kbd {
 
 .cat-tab[aria-pressed='true'] {
   color: var(--ink-on-accent);
-  background: var(--ink-primary);
-  border-color: var(--ink-primary);
+  background: var(--accent);
+  border-color: var(--accent);
 }
 
 [data-theme='dark'] .cat-tab[aria-pressed='true'] {
@@ -1457,15 +1522,15 @@ kbd {
   height: 36px;
   padding: 0 14px;
   border-radius: 10px;
-  background: var(--ink-primary);
-  color: var(--bg-surface);
+  background: var(--accent);
+  color: var(--ink-on-accent);
   font-size: 13px;
   font-weight: 600;
   transition: background-color 0.16s ease, transform 0.16s ease;
 }
 
 .btn-primary:hover {
-  background: var(--accent);
+  background: var(--accent-hover);
   color: #ffffff;
 }
 
@@ -2131,6 +2196,12 @@ kbd {
   }
   .topbar-inner {
     gap: 10px;
+  }
+  .lang-select {
+    max-width: 96px;
+    padding: 0 20px 0 26px;
+    font-size: 12px;
+    text-overflow: ellipsis;
   }
   .palette-trigger-kbd {
     display: none;

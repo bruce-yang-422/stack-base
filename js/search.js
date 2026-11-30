@@ -29,17 +29,28 @@ export function extractDomain(url) {
   }
 }
 
-export function scoreToolMatch(tool, rawQuery) {
+const LANG_TO_LOCALE = {
+  zh: 'zh-Hant',
+  'zh-CN': 'zh-Hans',
+  en: 'en',
+  ja: 'ja',
+  ko: 'ko',
+  vi: 'vi',
+  th: 'th',
+};
+
+export function scoreToolMatch(tool, rawQuery, localizedCopy = null) {
   const query = (rawQuery || '').trim().toLowerCase();
   if (!query) return 1;
 
   const tokens = query.split(/\s+/).filter(Boolean);
   const nameZh = tool.name.zh.toLowerCase();
   const nameEn = tool.name.en.toLowerCase();
+  const nameLocal = localizedCopy && localizedCopy.name ? localizedCopy.name.toLowerCase() : '';
   const slug = tool.id.toLowerCase();
   const domain = extractDomain(tool.url).toLowerCase();
-  const subtitle = `${tool.subtitle.zh} ${tool.subtitle.en}`.toLowerCase();
-  const summary = `${tool.summary.zh} ${tool.summary.en} ${tool.description.zh} ${tool.description.en}`.toLowerCase();
+  const subtitle = `${tool.subtitle.zh} ${tool.subtitle.en} ${(localizedCopy && localizedCopy.subtitle) || ''}`.toLowerCase();
+  const summary = `${tool.summary.zh} ${tool.summary.en} ${tool.description.zh} ${tool.description.en} ${(localizedCopy && localizedCopy.summary) || ''} ${(localizedCopy && localizedCopy.description) || ''}`.toLowerCase();
   const keywords = (tool.keywords || []).join(' ').toLowerCase();
   const tech = (tool.tech || []).join(' ').toLowerCase();
   const platforms = (tool.platforms || []).join(' ').toLowerCase();
@@ -48,11 +59,21 @@ export function scoreToolMatch(tool, rawQuery) {
 
   for (const token of tokens) {
     let tokenScore = 0;
-    if (nameZh === token || nameEn === token || slug === token) {
+    if (nameZh === token || nameEn === token || (nameLocal && nameLocal === token) || slug === token) {
       tokenScore = 100;
-    } else if (nameZh.startsWith(token) || nameEn.startsWith(token) || slug.startsWith(token)) {
+    } else if (
+      nameZh.startsWith(token) ||
+      nameEn.startsWith(token) ||
+      (nameLocal && nameLocal.startsWith(token)) ||
+      slug.startsWith(token)
+    ) {
       tokenScore = 70;
-    } else if (nameZh.includes(token) || nameEn.includes(token) || slug.includes(token)) {
+    } else if (
+      nameZh.includes(token) ||
+      nameEn.includes(token) ||
+      (nameLocal && nameLocal.includes(token)) ||
+      slug.includes(token)
+    ) {
       tokenScore = 50;
     } else if (domain.includes(token)) {
       tokenScore = 40;
@@ -83,6 +104,7 @@ export function filterAndSortTools(tools, options = {}) {
     lang = 'zh',
     usage = {},
     recent = [],
+    getToolCopy = null,
   } = options;
 
   const recentRank = new Map();
@@ -107,13 +129,15 @@ export function filterAndSortTools(tools, options = {}) {
       if (!hasAllPlatforms) continue;
     }
 
-    const score = scoreToolMatch(tool, query);
+    const localizedCopy = typeof getToolCopy === 'function' ? getToolCopy(tool, lang) : null;
+    const score = scoreToolMatch(tool, query, localizedCopy);
     if (score === 0) continue;
 
-    matched.push({ tool, score, originalIndex: i });
+    matched.push({ tool, localizedCopy, score, originalIndex: i });
   }
 
   const hasQuery = Boolean((query || '').trim());
+  const sortLocale = LANG_TO_LOCALE[lang] || 'en';
 
   matched.sort((a, b) => {
     if (hasQuery && b.score !== a.score) {
@@ -127,9 +151,9 @@ export function filterAndSortTools(tools, options = {}) {
       const diff = (recentRank.get(b.tool.id) || 0) - (recentRank.get(a.tool.id) || 0);
       if (diff !== 0) return diff;
     } else if (sort === 'alpha') {
-      const nameA = a.tool.name[lang] || a.tool.name.zh;
-      const nameB = b.tool.name[lang] || b.tool.name.zh;
-      return nameA.localeCompare(nameB, lang === 'zh' ? 'zh-Hant' : 'en');
+      const nameA = (a.localizedCopy && a.localizedCopy.name) || a.tool.name[lang] || a.tool.name.zh;
+      const nameB = (b.localizedCopy && b.localizedCopy.name) || b.tool.name[lang] || b.tool.name.zh;
+      return nameA.localeCompare(nameB, sortLocale);
     }
 
     return a.originalIndex - b.originalIndex;

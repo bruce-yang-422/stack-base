@@ -1,4 +1,4 @@
-const CACHE_NAME = 'stack-base-hub-v10';
+const CACHE_NAME = 'stack-base-hub-v11';
 
 const PRECACHE_ASSETS = [
   './',
@@ -9,6 +9,11 @@ const PRECACHE_ASSETS = [
   './js/pwa.js',
   './js/tools-data.js',
   './js/i18n.js',
+  './js/locales/zh-cn.js',
+  './js/locales/ja.js',
+  './js/locales/ko.js',
+  './js/locales/vi.js',
+  './js/locales/th.js',
   './js/storage.js',
   './js/search.js',
   './manifest.webmanifest',

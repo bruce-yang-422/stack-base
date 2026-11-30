@@ -20,6 +20,13 @@ import {
   exportPreferencesPayload,
   parsePreferencesPayload,
 } from '../js/storage.js';
+import {
+  I18N,
+  LANG_OPTIONS,
+  getCategoryLabel,
+  getPlatformLabelForLang,
+  getToolCopy,
+} from '../js/i18n.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
@@ -52,6 +59,33 @@ test('Catalog contains all 17 tools with unique IDs, valid URLs, and existing ic
 
   for (const pinId of SITE_META.defaultPins) {
     assert.ok(ids.has(pinId), `Default pin ${pinId} not found in catalog`);
+  }
+});
+
+test('All seven locales provide complete UI and localized catalog copy', () => {
+  assert.deepEqual(
+    LANG_OPTIONS.map(({ code }) => code),
+    ['zh', 'en', 'ja', 'zh-CN', 'ko', 'vi', 'th']
+  );
+
+  const requiredUiKeys = Object.keys(I18N.zh);
+  for (const { code } of LANG_OPTIONS) {
+    for (const key of requiredUiKeys) {
+      assert.ok(key in I18N[code], `Missing UI translation ${code}.${key}`);
+    }
+    for (const category of CATEGORIES) {
+      assert.ok(getCategoryLabel(category, code), `Missing category translation ${code}.${category.id}`);
+    }
+    for (const platform of PLATFORM_TAGS) {
+      assert.ok(getPlatformLabelForLang(platform, code), `Missing platform translation ${code}.${platform.id}`);
+    }
+    for (const tool of TOOLS_CATALOG) {
+      const localized = getToolCopy(tool, code);
+      for (const field of ['name', 'subtitle', 'summary', 'description', 'privacy']) {
+        assert.ok(localized[field], `Missing tool translation ${code}.${tool.id}.${field}`);
+      }
+      assert.ok(localized.highlights.length > 0, `Missing tool highlights ${code}.${tool.id}`);
+    }
   }
 });
 

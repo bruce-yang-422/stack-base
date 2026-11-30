@@ -1,6 +1,71 @@
 /**
- * Stack Base — UI Internationalization Dictionary (zh-TW / en)
+ * Stack Base — UI & Catalog Internationalization
+ * Supported languages: zh (繁體中文), en (English), ja (日本語), zh-CN (简体中文),
+ * ko (한국어), vi (Tiếng Việt), th (ภาษาไทย)
  */
+
+import { LOCALE_ZH_CN } from './locales/zh-cn.js';
+import { LOCALE_JA } from './locales/ja.js';
+import { LOCALE_KO } from './locales/ko.js';
+import { LOCALE_VI } from './locales/vi.js';
+import { LOCALE_TH } from './locales/th.js';
+
+export const LANG_OPTIONS = [
+  { code: 'zh', label: '繁體中文', htmlLang: 'zh-Hant-TW', bcp47: 'zh-Hant' },
+  { code: 'en', label: 'English', htmlLang: 'en', bcp47: 'en' },
+  { code: 'ja', label: '日本語', htmlLang: 'ja', bcp47: 'ja' },
+  { code: 'zh-CN', label: '简体中文', htmlLang: 'zh-CN', bcp47: 'zh-Hans' },
+  { code: 'ko', label: '한국어', htmlLang: 'ko', bcp47: 'ko' },
+  { code: 'vi', label: 'Tiếng Việt', htmlLang: 'vi', bcp47: 'vi' },
+  { code: 'th', label: 'ภาษาไทย', htmlLang: 'th', bcp47: 'th' },
+];
+
+export const SUPPORTED_LANGS = LANG_OPTIONS.map((opt) => opt.code);
+
+const LOCALE_PACKS = {
+  'zh-CN': LOCALE_ZH_CN,
+  ja: LOCALE_JA,
+  ko: LOCALE_KO,
+  vi: LOCALE_VI,
+  th: LOCALE_TH,
+};
+
+export function normalizeLang(raw, fallback = 'zh') {
+  if (!raw || typeof raw !== 'string') return fallback;
+  const cleaned = raw.trim().replace(/_/g, '-');
+  const lower = cleaned.toLowerCase();
+
+  if (lower === 'zh-cn' || lower === 'zh-hans' || lower === 'zh-sg' || lower.startsWith('zh-hans-') || lower.startsWith('zh-cn-')) {
+    return 'zh-CN';
+  }
+  if (lower === 'zh' || lower === 'zh-tw' || lower === 'zh-hk' || lower === 'zh-mo' || lower === 'zh-hant' || lower.startsWith('zh-hant-') || lower.startsWith('zh-tw-')) {
+    return 'zh';
+  }
+  if (lower === 'en' || lower.startsWith('en-')) return 'en';
+  if (lower === 'ja' || lower.startsWith('ja-')) return 'ja';
+  if (lower === 'ko' || lower.startsWith('ko-')) return 'ko';
+  if (lower === 'vi' || lower.startsWith('vi-')) return 'vi';
+  if (lower === 'th' || lower.startsWith('th-')) return 'th';
+
+  return fallback;
+}
+
+export function getLangMeta(lang) {
+  const code = normalizeLang(lang, 'zh');
+  return LANG_OPTIONS.find((opt) => opt.code === code) || LANG_OPTIONS[0];
+}
+
+export function detectBrowserLang(nav = globalThis.navigator) {
+  if (!nav) return 'zh';
+  const candidates = [];
+  if (Array.isArray(nav.languages)) candidates.push(...nav.languages);
+  if (typeof nav.language === 'string') candidates.push(nav.language);
+  for (const cand of candidates) {
+    const matched = normalizeLang(cand, null);
+    if (matched) return matched;
+  }
+  return 'zh';
+}
 
 export const I18N = {
   zh: {
@@ -69,7 +134,7 @@ export const I18N = {
     paletteHintPin: 'Alt+P 釘選',
     paletteHintClose: 'Esc 關閉',
     actionToggleTheme: '切換淺色／深色模式',
-    actionToggleLang: '切換介面語言（繁中 / EN）',
+    actionToggleLang: '切換介面語言',
     actionToggleView: '切換卡片檢視／精簡清單',
     actionExportPrefs: '匯出釘選與偏好設定（JSON）',
     actionImportPrefs: '匯入偏好設定備份（JSON）',
@@ -184,7 +249,7 @@ export const I18N = {
     paletteHintPin: 'Alt+P Pin',
     paletteHintClose: 'Esc Close',
     actionToggleTheme: 'Cycle Theme (System / Light / Dark)',
-    actionToggleLang: 'Switch Language (繁中 / EN)',
+    actionToggleLang: 'Switch Interface Language',
     actionToggleView: 'Toggle Showcase / Compact View',
     actionExportPrefs: 'Export Pinned & Usage Preferences (JSON)',
     actionImportPrefs: 'Import Preferences Backup (JSON)',
@@ -233,4 +298,60 @@ export const I18N = {
     usageCount: (n) => `Opened ${n}×`,
     localOnlyBadge: 'Local-First',
   },
+  ja: LOCALE_JA.ui,
+  'zh-CN': LOCALE_ZH_CN.ui,
+  ko: LOCALE_KO.ui,
+  vi: LOCALE_VI.ui,
+  th: LOCALE_TH.ui,
 };
+
+export function getCategoryLabel(category, lang = 'zh') {
+  const code = normalizeLang(lang, 'zh');
+  const id = typeof category === 'string' ? category : category.id;
+  const pack = LOCALE_PACKS[code];
+  if (pack && pack.categories && pack.categories[id]) {
+    return pack.categories[id];
+  }
+  if (typeof category === 'object' && category) {
+    return category[code] || category.zh || id;
+  }
+  return id;
+}
+
+export function getPlatformLabelForLang(platform, lang = 'zh') {
+  const code = normalizeLang(lang, 'zh');
+  const id = typeof platform === 'string' ? platform : platform.id;
+  const pack = LOCALE_PACKS[code];
+  if (pack && pack.platforms && pack.platforms[id]) {
+    return pack.platforms[id];
+  }
+  if (typeof platform === 'object' && platform) {
+    return platform[code] || platform.zh || id;
+  }
+  return id;
+}
+
+export function getToolCopy(tool, lang = 'zh') {
+  const code = normalizeLang(lang, 'zh');
+  if (code === 'zh' || code === 'en') {
+    return {
+      name: tool.name[code] || tool.name.zh,
+      subtitle: tool.subtitle[code] || tool.subtitle.zh,
+      summary: tool.summary[code] || tool.summary.zh,
+      description: tool.description[code] || tool.description.zh,
+      highlights: tool.highlights[code] || tool.highlights.zh || [],
+      privacy: tool.privacy[code] || tool.privacy.zh,
+    };
+  }
+
+  const pack = LOCALE_PACKS[code];
+  const localized = pack && pack.tools ? pack.tools[tool.id] : null;
+  return {
+    name: (localized && localized.name) || tool.name.en || tool.name.zh,
+    subtitle: (localized && localized.subtitle) || tool.subtitle.en || tool.subtitle.zh,
+    summary: (localized && localized.summary) || tool.summary.en || tool.summary.zh,
+    description: (localized && localized.description) || tool.description.en || tool.description.zh,
+    highlights: (localized && localized.highlights) || tool.highlights.en || tool.highlights.zh || [],
+    privacy: (localized && localized.privacy) || tool.privacy.en || tool.privacy.zh,
+  };
+}
