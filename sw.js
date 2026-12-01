@@ -1,4 +1,4 @@
-const CACHE_NAME = 'stack-base-hub-v23';
+const CACHE_NAME = 'stack-base-hub-v24';
 
 const PRECACHE_ASSETS = [
   './',

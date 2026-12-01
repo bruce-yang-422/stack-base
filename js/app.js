@@ -57,6 +57,9 @@ const dom = {
   paletteKbdLabel: document.getElementById('paletteKbdLabel'),
   offlineBadge: document.getElementById('offlineBadge'),
   installPwaBtn: document.getElementById('installPwaBtn'),
+  langMenuWrap: document.getElementById('langMenuWrap'),
+  langMenuBtn: document.getElementById('langMenuBtn'),
+  langMenu: document.getElementById('langMenu'),
   langSelect: document.getElementById('langSelect'),
   themeToggleBtn: document.getElementById('themeToggleBtn'),
   metaThemeColor: document.getElementById('metaThemeColor'),
@@ -155,6 +158,7 @@ const ICONS = {
   moon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>',
   monitor: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>',
   download: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>',
+  check: '<svg class="lang-menu-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>',
   command: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>',
 };
 
@@ -216,8 +220,28 @@ function cycleTheme() {
   applyTheme();
 }
 
+function setLangMenuOpen(open) {
+  if (!dom.langMenu || !dom.langMenuBtn) return;
+  dom.langMenu.hidden = !open;
+  dom.langMenuBtn.setAttribute('aria-expanded', String(Boolean(open)));
+}
+
+function renderLangMenu() {
+  if (!dom.langMenu) return;
+  dom.langMenu.innerHTML = LANG_OPTIONS.map((opt) => {
+    const isCurrent = opt.code === state.lang;
+    return `
+      <button type="button" class="lang-menu-item" role="menuitemradio" data-lang="${escapeHtml(opt.code)}" aria-checked="${isCurrent}" lang="${escapeHtml(opt.htmlLang)}">
+        <span>${escapeHtml(opt.label)}</span>
+        ${ICONS.check}
+      </button>
+    `;
+  }).join('');
+}
+
 function setLang(nextLang) {
   const normalized = normalizeLang(nextLang, null);
+  setLangMenuOpen(false);
   if (!normalized || normalized === state.lang) return;
   state = { ...state, lang: normalized };
   saveState(state);
@@ -307,8 +331,14 @@ function renderStaticCopy() {
   dom.inlineSearch.placeholder = copy.searchPlaceholder(STATS.total);
   dom.inlineSearch.setAttribute('aria-label', copy.searchTriggerShort);
   dom.langSelect.value = state.lang;
-  dom.langSelect.title = `${copy.actionToggleLang} (${langMeta.label})`;
-  dom.langSelect.setAttribute('aria-label', `${copy.actionToggleLang} (${langMeta.label})`);
+  const langLabel = `${copy.actionToggleLang} (${langMeta.label})`;
+  dom.langSelect.title = langLabel;
+  dom.langSelect.setAttribute('aria-label', langLabel);
+  if (dom.langMenuBtn) {
+    dom.langMenuBtn.title = langLabel;
+    dom.langMenuBtn.setAttribute('aria-label', langLabel);
+  }
+  renderLangMenu();
   dom.offlineBadge.textContent = copy.pwaOfflineBadge;
   dom.installPwaBtn.innerHTML = `${ICONS.download}<span>${escapeHtml(copy.pwaInstallBtn)}</span>`;
   dom.installPwaBtn.title = copy.pwaInstallAction;
@@ -1050,6 +1080,7 @@ function openShortcutsModal() {
 }
 
 function closeAllOverlays() {
+  setLangMenuOpen(false);
   openDrawerToolId = null;
   isPaletteOpen = false;
   isShortcutsOpen = false;
@@ -1144,6 +1175,30 @@ function bindEvents() {
   // Topbar controls
   dom.openPaletteBtn.addEventListener('click', openPalette);
   dom.langSelect.addEventListener('change', (event) => setLang(event.currentTarget.value));
+  if (dom.langMenuBtn) {
+    dom.langMenuBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      setLangMenuOpen(dom.langMenu.hidden);
+    });
+  }
+  if (dom.langMenu) {
+    dom.langMenu.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-lang]');
+      if (!btn) return;
+      setLang(btn.dataset.lang);
+    });
+  }
+  document.addEventListener('click', (e) => {
+    if (
+      dom.langMenu &&
+      !dom.langMenu.hidden &&
+      dom.langMenuWrap &&
+      typeof dom.langMenuWrap.contains === 'function' &&
+      !dom.langMenuWrap.contains(e.target)
+    ) {
+      setLangMenuOpen(false);
+    }
+  });
   dom.themeToggleBtn.addEventListener('click', cycleTheme);
 
   // Hero quick-filter stat tiles
@@ -1310,7 +1365,10 @@ function bindEvents() {
 
     // Escape
     if (e.key === 'Escape') {
-      if (isPaletteOpen || openDrawerToolId || isShortcutsOpen) {
+      if (dom.langMenu && !dom.langMenu.hidden) {
+        e.preventDefault();
+        setLangMenuOpen(false);
+      } else if (isPaletteOpen || openDrawerToolId || isShortcutsOpen) {
         e.preventDefault();
         closeAllOverlays();
       } else if (activeQuery.trim() !== '') {
