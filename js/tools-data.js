@@ -535,6 +535,44 @@ export const TOOLS_CATALOG = [
     keywords: ['週期', '生理期', '月經', '體溫', '基礎體溫', '排卵', 'bbt', 'cycle', 'stm', '健康', '日曆'],
   },
   {
+    id: 'date-calculator',
+    name: { zh: '日期計算器', en: 'Date Calculator' },
+    subtitle: { zh: '日期差、天數推算與結果圖卡匯出', en: 'Date Difference, Date Arithmetic & Shareable Cards' },
+    category: 'life',
+    url: 'https://date-calculator.stack-base.com/',
+    repo: 'https://github.com/bruce-yang-422/date-calculator',
+    icon: 'assets/tools/date-calculator.svg',
+    accent: '#047857',
+    platforms: ['web'],
+    isWebApp: true,
+    summary: {
+      zh: '清楚呈現計算規則的日期差與日期推算工具，支援首尾計日、月底調整、8 國語言與結果圖卡下載。',
+      en: 'Clear, transparent date difference and date offset calculator with inclusive counting, month-end rules, 8 languages, and PNG/JPG card export.',
+    },
+    description: {
+      zh: '在瀏覽器本機即時計算兩日期相差天數、週數與曆法期間，或從基準日往前／往後加減天、週、月、年；清楚標示是否計入首尾兩日與月底調整規則，支援西元 0001–9999 年、8 種介面語言，並可複製文字或下載 1080×1080 PNG／JPG 結果圖卡。',
+      en: 'Compute exact days, weeks, and calendar duration between two dates—or add and subtract days, weeks, months, or years from any base date. Shows counting and month-end rules explicitly across years 0001–9999, supports 8 languages, and exports 1080×1080 PNG/JPG result cards.',
+    },
+    highlights: {
+      zh: [
+        '整合「日期差」與「日期推算」，清楚呈現計算依據與首尾計日規則',
+        '按月／年推算支援月底自動調整或不計算，涵蓋西元 0001–9999 年',
+        '內建 8 種介面語言，可一鍵複製結果或下載 1080×1080 PNG／JPG 圖卡',
+      ],
+      en: [
+        'Date difference & add/subtract date arithmetic with explicit counting rules',
+        'Configurable month-end handling spanning years 0001–9999 via Temporal',
+        '8 interface languages, one-click text copy & 1080×1080 PNG/JPG card download',
+      ],
+    },
+    privacy: {
+      zh: '所有日期皆在你的裝置本機即時計算，絕不上傳伺服器。',
+      en: 'All dates are calculated locally on your device—nothing is uploaded.',
+    },
+    tech: ['React 19', 'TypeScript', 'Temporal API', 'Vite'],
+    keywords: ['日期', '日期差', '天數', '倒數', '推算', '期限', '日曆', '加減日期', '月底', 'date', 'calculator', 'days', 'diff', 'calendar', 'duration', 'countdown'],
+  },
+  {
     id: 'landlord-billing-manager',
     name: { zh: '房東帳務管理工具', en: 'Landlord Billing Manager' },
     subtitle: { zh: '租金、抄表與水電分攤帳單', en: 'Rent, Utilities & Meter Billing' },

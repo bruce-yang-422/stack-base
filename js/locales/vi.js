@@ -368,5 +368,17 @@ export const LOCALE_VI = {
       ],
       privacy: 'Bản nháp và ngắt dòng theo quy tắc xử lý hoàn toàn trên trình duyệt; khóa API tùy chọn chỉ lưu trong localStorage và gọi trực tiếp nhà cung cấp bạn chọn.',
     },
+    'date-calculator': {
+      name: 'Tính ngày',
+      subtitle: 'Tính khoảng cách ngày, cộng trừ thời gian & xuất ảnh kết quả',
+      summary: 'Công cụ tính khoảng cách và cộng trừ ngày minh bạch quy tắc: tính cả hai ngày, xử lý cuối tháng, 8 ngôn ngữ và xuất PNG/JPG.',
+      description: 'Tính nhanh số ngày, số tuần và khoảng thời gian theo lịch giữa hai mốc ngày, hoặc cộng trừ ngày, tuần, tháng, năm từ một ngày mốc. Hiển thị rõ quy tắc đếm ngày và xử lý ngày cuối tháng, hỗ trợ năm 0001–9999, 8 ngôn ngữ giao diện, sao chép kết quả và tải thẻ ảnh 1080×1080 PNG/JPG.',
+      highlights: [
+        'Tính khoảng cách ngày và cộng trừ thời gian kèm giải thích rõ quy tắc đếm',
+        'Tùy chọn điều chỉnh về cuối tháng khi cộng trừ tháng/năm (hỗ trợ năm 0001–9999)',
+        'Hỗ trợ 8 ngôn ngữ, sao chép nhanh kết quả và tải thẻ ảnh 1080×1080 PNG/JPG',
+      ],
+      privacy: 'Mọi phép tính ngày chỉ chạy trực tiếp trên thiết bị của bạn, không tải lên máy chủ.',
+    },
   },
 };

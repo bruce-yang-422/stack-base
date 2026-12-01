@@ -296,5 +296,17 @@ export const LOCALE_ID = {
       ],
       privacy: 'Draf dan pemotongan berbasis aturan diproses sepenuhnya di browser; kunci API opsional hanya disimpan di localStorage dan dikirim langsung ke penyedia pilihan Anda saat dipakai.',
     },
+    'date-calculator': {
+      name: 'Kalkulator Tanggal',
+      subtitle: 'Selisih tanggal, tambah/kurangi waktu, dan ekspor kartu hasil',
+      summary: 'Hitung selisih hari atau tambah/kurangi waktu dengan aturan yang jelas, dukungan akhir bulan, 8 bahasa, dan unduhan PNG/JPG.',
+      description: 'Hitung jumlah hari, minggu, dan durasi kalender antara dua tanggal, atau cari tanggal sebelum dan sesudah tanggal acuan dalam hari, minggu, bulan, atau tahun. Menampilkan aturan penghitungan dan aturan akhir bulan secara jelas untuk tahun 0001–9999, tersedia dalam 8 bahasa, serta bisa disalin atau diunduh sebagai kartu 1080×1080 PNG/JPG.',
+      highlights: [
+        'Hitung selisih tanggal serta tambah/kurangi waktu dengan rincian cara hitung yang jelas',
+        'Aturan akhir bulan yang dapat dipilih untuk perhitungan bulan/tahun (tahun 0001–9999)',
+        'Tersedia dalam 8 bahasa, salin teks hasil, atau unduh kartu gambar 1080×1080 PNG/JPG',
+      ],
+      privacy: 'Semua tanggal dihitung langsung di perangkat Anda tanpa diunggah ke server.',
+    },
   },
 };
