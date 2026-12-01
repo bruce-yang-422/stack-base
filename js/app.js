@@ -307,11 +307,12 @@ function renderStaticCopy() {
   dom.inlineSearch.placeholder = copy.searchPlaceholder(STATS.total);
   dom.inlineSearch.setAttribute('aria-label', copy.searchTriggerShort);
   dom.langSelect.value = state.lang;
-  dom.langSelect.title = copy.actionToggleLang;
-  dom.langSelect.setAttribute('aria-label', copy.actionToggleLang);
+  dom.langSelect.title = `${copy.actionToggleLang} (${langMeta.label})`;
+  dom.langSelect.setAttribute('aria-label', `${copy.actionToggleLang} (${langMeta.label})`);
   dom.offlineBadge.textContent = copy.pwaOfflineBadge;
   dom.installPwaBtn.innerHTML = `${ICONS.download}<span>${escapeHtml(copy.pwaInstallBtn)}</span>`;
   dom.installPwaBtn.title = copy.pwaInstallAction;
+  dom.installPwaBtn.setAttribute('aria-label', copy.pwaInstallBtn);
   dom.pwaUpdateText.textContent = copy.pwaUpdateAvailable;
   dom.pwaUpdateApplyBtn.textContent = copy.pwaUpdateNow;
   dom.pwaUpdateDismissBtn.textContent = copy.pwaUpdateLater;

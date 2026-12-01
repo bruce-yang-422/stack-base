@@ -260,6 +260,7 @@ kbd {
 .search-shell {
   position: relative;
   flex: 1;
+  min-width: 0;
   max-width: 500px;
   margin: 0 auto;
 }
@@ -400,6 +401,8 @@ kbd {
   position: relative;
   display: inline-flex;
   align-items: center;
+  justify-content: center;
+  width: 36px;
   height: 36px;
   border-radius: var(--radius-sm);
   border: 1px solid var(--border-subtle);
@@ -416,49 +419,35 @@ kbd {
 }
 
 .lang-select-wrap:focus-within {
-  border-color: var(--border-focus);
-  box-shadow: 0 0 0 3px var(--accent-soft);
+  outline: 2px solid var(--border-focus);
+  outline-offset: 2px;
 }
 
 .lang-select-icon {
-  position: absolute;
-  left: 9px;
-  width: 15px;
-  height: 15px;
+  width: 16px;
+  height: 16px;
   pointer-events: none;
   color: currentColor;
+  flex-shrink: 0;
 }
 
 .lang-select {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  border: none;
+  opacity: 0;
+  cursor: pointer;
   appearance: none;
   -webkit-appearance: none;
-  height: 100%;
-  padding: 0 24px 0 28px;
-  border: none;
-  background: transparent;
-  color: inherit;
-  font-size: 12.5px;
-  font-weight: 500;
-  cursor: pointer;
-  outline: none;
 }
 
 .lang-select option {
   background: var(--bg-surface);
   color: var(--ink-primary);
-}
-
-.lang-select-wrap::after {
-  content: '';
-  position: absolute;
-  right: 9px;
-  width: 5px;
-  height: 5px;
-  border-right: 1.5px solid currentColor;
-  border-bottom: 1.5px solid currentColor;
-  transform: translateY(-1px) rotate(45deg);
-  pointer-events: none;
-  opacity: 0.7;
 }
 
 .icon-btn--accent {
@@ -2392,19 +2381,77 @@ kbd {
     padding: 0 16px;
   }
   .topbar-inner {
-    gap: 10px;
+    flex-wrap: wrap;
+    height: auto;
+    padding-top: 9px;
+    padding-bottom: 9px;
+    gap: 8px;
   }
-  .lang-select {
-    max-width: 96px;
-    padding: 0 20px 0 26px;
-    font-size: 12px;
-    text-overflow: ellipsis;
+  .brand-link {
+    gap: 7px;
+    padding: 2px 0;
+  }
+  .brand-mark {
+    width: 26px;
+    height: 26px;
+    border-radius: 7px;
+  }
+  .brand-name {
+    font-size: 14px;
+  }
+  .topbar-actions {
+    margin-left: auto;
+    gap: 6px;
+  }
+  .topbar-actions .icon-btn {
+    height: 34px;
+    min-width: 34px;
+    padding: 0 8px;
+  }
+  #installPwaBtn {
+    width: 34px;
+    padding: 0;
+  }
+  #installPwaBtn span {
+    display: none;
+  }
+  .lang-select-wrap {
+    width: 34px;
+    height: 34px;
+  }
+  .search-shell {
+    order: 3;
+    flex: 1 0 100%;
+    max-width: none;
   }
   .palette-trigger-kbd {
     display: none;
   }
   .search-input {
+    height: 36px;
     padding-right: 36px;
+    font-size: 13.5px;
+  }
+  .pwa-update-banner {
+    left: 16px;
+    right: 16px;
+    bottom: 16px;
+    transform: none;
+    max-width: none;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+    padding: 14px 16px;
+  }
+  .pwa-update-text {
+    text-align: center;
+  }
+  .pwa-update-actions {
+    width: 100%;
+  }
+  .pwa-update-btn {
+    flex: 1;
+    height: 36px;
   }
   .hero {
     padding: 20px 0 14px;
