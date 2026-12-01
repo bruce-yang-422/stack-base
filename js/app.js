@@ -68,6 +68,8 @@ const dom = {
 
   pinnedTitleText: document.getElementById('pinnedTitleText'),
   pinnedHintText: document.getElementById('pinnedHintText'),
+  pinnedViewCardBtn: document.getElementById('pinnedViewCardBtn'),
+  pinnedViewAppBtn: document.getElementById('pinnedViewAppBtn'),
   pinnedContainer: document.getElementById('pinnedContainer'),
   recentBar: document.getElementById('recentBar'),
   recentTitleText: document.getElementById('recentTitleText'),
@@ -146,6 +148,8 @@ const ICONS = {
   shield: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>',
   grid: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>',
   compact: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>',
+  cardTile: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="6.5" rx="2"/><rect x="3" y="13.5" width="18" height="6.5" rx="2"/></svg>',
+  appGrid: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="4" height="4" rx="1"/><rect x="10" y="3" width="4" height="4" rx="1"/><rect x="17" y="3" width="4" height="4" rx="1"/><rect x="3" y="10" width="4" height="4" rx="1"/><rect x="10" y="10" width="4" height="4" rx="1"/><rect x="17" y="10" width="4" height="4" rx="1"/><rect x="3" y="17" width="4" height="4" rx="1"/><rect x="10" y="17" width="4" height="4" rx="1"/><rect x="17" y="17" width="4" height="4" rx="1"/></svg>',
   sun: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>',
   moon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>',
   monitor: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>',
@@ -231,6 +235,14 @@ function setViewMode(view) {
   saveState(state);
   renderViewButtons();
   renderToolsGrid();
+}
+
+function setPinnedViewMode(pinnedView) {
+  if (pinnedView !== 'card' && pinnedView !== 'app') return;
+  state = { ...state, pinnedView };
+  saveState(state);
+  renderViewButtons();
+  renderPinned();
 }
 
 function handlePinToggle(toolId) {
@@ -420,6 +432,12 @@ function renderViewButtons() {
   dom.viewCompactBtn.innerHTML = `${ICONS.compact}<span>${escapeHtml(copy.viewCompact)}</span>`;
   dom.viewShowcaseBtn.setAttribute('aria-pressed', String(state.view === 'showcase'));
   dom.viewCompactBtn.setAttribute('aria-pressed', String(state.view === 'compact'));
+
+  const pinnedMode = state.pinnedView === 'app' ? 'app' : 'card';
+  dom.pinnedViewCardBtn.innerHTML = `${ICONS.cardTile}<span>${escapeHtml(copy.pinnedViewCard)}</span>`;
+  dom.pinnedViewAppBtn.innerHTML = `${ICONS.appGrid}<span>${escapeHtml(copy.pinnedViewApp)}</span>`;
+  dom.pinnedViewCardBtn.setAttribute('aria-pressed', String(pinnedMode === 'card'));
+  dom.pinnedViewAppBtn.setAttribute('aria-pressed', String(pinnedMode === 'app'));
 }
 
 function renderPinned() {
@@ -432,12 +450,27 @@ function renderPinned() {
     return;
   }
 
-  dom.pinnedContainer.className = 'pinned-grid';
+  const isAppMode = state.pinnedView === 'app';
+  dom.pinnedContainer.className = isAppMode ? 'pinned-grid pinned-grid--app' : 'pinned-grid';
   dom.pinnedContainer.innerHTML = pinnedTools
     .map((tool, idx) => {
       const { name } = getToolCopy(tool, state.lang);
       const domain = extractDomain(tool.url);
       const hotkey = idx < 9 ? `<kbd class="pinned-hotkey" title="Press ${idx + 1}">${idx + 1}</kbd>` : '';
+      if (isAppMode) {
+        return `
+          <div class="pinned-tile pinned-tile--app" data-tool-id="${escapeHtml(tool.id)}">
+            ${hotkey}
+            <button type="button" class="pinned-unpin" data-action="pin" data-id="${escapeHtml(tool.id)}" title="${escapeHtml(copy.ctaUnpin)}" aria-label="${escapeHtml(copy.ctaUnpin)}">&times;</button>
+            <a class="pinned-tile-main" href="${escapeHtml(tool.url)}" target="_blank" rel="noopener noreferrer" data-action="launch" data-id="${escapeHtml(tool.id)}" title="${escapeHtml(`${name} · ${domain}`)}">
+              <img class="pinned-icon" src="${escapeHtml(tool.icon)}" alt="" width="52" height="52" loading="lazy" />
+              <div class="pinned-meta">
+                <div class="pinned-name">${escapeHtml(name)}</div>
+              </div>
+            </a>
+          </div>
+        `;
+      }
       return `
         <div class="pinned-tile" data-tool-id="${escapeHtml(tool.id)}">
           <a class="pinned-tile-main" href="${escapeHtml(tool.url)}" target="_blank" rel="noopener noreferrer" data-action="launch" data-id="${escapeHtml(tool.id)}">
@@ -833,6 +866,14 @@ function getHubCommands() {
     },
     {
       type: 'action',
+      id: 'cmd-pinned-view',
+      label: copy.actionTogglePinnedView,
+      sub: state.pinnedView === 'app' ? copy.pinnedViewApp : copy.pinnedViewCard,
+      keywords: 'pinned app icon card 釘選 圖示 卡片',
+      run: () => setPinnedViewMode(state.pinnedView === 'app' ? 'card' : 'app'),
+    },
+    {
+      type: 'action',
       id: 'cmd-export',
       label: copy.actionExportPrefs,
       sub: 'stack-base-hub-backup.json',
@@ -1140,6 +1181,8 @@ function bindEvents() {
 
   dom.viewShowcaseBtn.addEventListener('click', () => setViewMode('showcase'));
   dom.viewCompactBtn.addEventListener('click', () => setViewMode('compact'));
+  dom.pinnedViewCardBtn.addEventListener('click', () => setPinnedViewMode('card'));
+  dom.pinnedViewAppBtn.addEventListener('click', () => setPinnedViewMode('app'));
 
   // Recent clear
   dom.clearRecentBtn.addEventListener('click', () => {

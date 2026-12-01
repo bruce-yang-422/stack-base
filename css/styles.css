@@ -706,7 +706,8 @@ kbd {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: 10px 12px;
+  flex-wrap: wrap;
   margin-bottom: 10px;
 }
 
@@ -847,6 +848,75 @@ kbd {
 .pinned-unpin:hover {
   color: var(--ink-primary);
   background: var(--bg-subtle);
+}
+
+/* App-Icon Mode for Pinned Launcher */
+.pinned-grid--app {
+  grid-template-columns: repeat(auto-fill, minmax(98px, 1fr));
+  gap: 12px;
+}
+
+.pinned-tile--app {
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
+  gap: 0;
+  padding: 14px 8px 11px;
+  border-radius: 16px;
+}
+
+.pinned-tile--app .pinned-tile-main {
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  text-align: center;
+}
+
+.pinned-tile--app .pinned-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  box-shadow: var(--shadow-xs);
+  transition: transform 0.18s var(--ease-out);
+}
+
+.pinned-tile--app:hover .pinned-icon {
+  transform: scale(1.06);
+}
+
+.pinned-tile--app .pinned-meta {
+  width: 100%;
+}
+
+.pinned-tile--app .pinned-name {
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.3;
+  white-space: normal;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  word-break: break-word;
+}
+
+.pinned-tile--app .pinned-hotkey {
+  position: absolute;
+  top: 6px;
+  left: 6px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 4px;
+  font-size: 10px;
+  border-radius: 5px;
+}
+
+.pinned-tile--app .pinned-unpin {
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  width: 22px;
+  height: 22px;
 }
 
 .pinned-empty {
@@ -2338,6 +2408,22 @@ kbd {
   }
   .pinned-grid {
     grid-template-columns: 1fr;
+  }
+  .pinned-grid.pinned-grid--app {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .pinned-tile--app {
+    padding: 12px 6px 9px;
+    border-radius: 14px;
+  }
+  .pinned-tile--app .pinned-icon {
+    width: 46px;
+    height: 46px;
+    border-radius: 12px;
+  }
+  .pinned-tile--app .pinned-name {
+    font-size: 11px;
   }
   .palette-item-domain {
     display: none;

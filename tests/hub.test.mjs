@@ -250,10 +250,12 @@ test('Storage pin toggle, launch recording, and JSON export/import roundtrip', (
   assert.deepEqual(restored.pins, state.pins);
   assert.deepEqual(restored.usage, state.usage);
 
-  const sanitized = sanitizeState({ pins: ['Tarot', 'nonexistent', 'Tarot'], theme: 'dark', view: 'compact' }, validIds);
+  const sanitized = sanitizeState({ pins: ['Tarot', 'nonexistent', 'Tarot'], theme: 'dark', view: 'compact', pinnedView: 'app' }, validIds);
   assert.deepEqual(sanitized.pins, ['Tarot']);
   assert.equal(sanitized.theme, 'dark');
   assert.equal(sanitized.view, 'compact');
+  assert.equal(sanitized.pinnedView, 'app');
+  assert.equal(sanitizeState({ pinnedView: 'invalid' }, validIds).pinnedView, 'card');
 });
 
 test('HTML DOM IDs, Service Worker precache assets, and PWA manifest are consistent', () => {

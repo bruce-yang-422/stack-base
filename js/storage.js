@@ -17,6 +17,7 @@ export function createDefaultState() {
     recent: [], // [{ id, ts }]
     usage: {},  // { [id]: number }
     view: 'showcase', // 'showcase' | 'compact'
+    pinnedView: 'card', // 'card' | 'app'
     theme: 'system',  // 'system' | 'light' | 'dark'
     lang: 'zh',       // Supported language code from i18n.js
     sort: 'default',  // 'default' | 'frequent' | 'recent' | 'alpha'
@@ -54,6 +55,7 @@ export function sanitizeState(raw, validIds) {
   }
 
   if (raw.view === 'showcase' || raw.view === 'compact') base.view = raw.view;
+  if (raw.pinnedView === 'card' || raw.pinnedView === 'app') base.pinnedView = raw.pinnedView;
   if (raw.theme === 'system' || raw.theme === 'light' || raw.theme === 'dark') base.theme = raw.theme;
   const normalizedLang = normalizeLang(raw.lang, null);
   if (normalizedLang) base.lang = normalizedLang;
