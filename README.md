@@ -20,20 +20,20 @@
   <a href="manifest.webmanifest"><img alt="PWA：支援離線" src="https://img.shields.io/badge/PWA-支援離線-2563EB" /></a>
   <a href="https://github.com/bruce-yang-422/stack-base/releases/tag/ext-v1.0.0"><img alt="擴充功能：ext-v1.0.0" src="https://img.shields.io/badge/Chrome%20%2F%20Edge%20擴充功能-v1.0.0-7C3AED" /></a>
   <img alt="技術：原生前端" src="https://img.shields.io/badge/HTML%20%2F%20CSS%20%2F%20ES%20Modules-零建置-059669" />
-  <img alt="工具生態：24 款" src="https://img.shields.io/badge/工具生態-24%20款-475569" />
+  <img alt="工具生態：25 款" src="https://img.shields.io/badge/工具生態-25%20款-475569" />
 </p>
 
 ---
 
 ## 專案簡介
 
-**Stack Base**（[stack-base.com](https://stack-base.com/)）是一個純前端靜態入口網站，集中介紹由 [Bruce Yang](https://github.com/bruce-yang-422) 開發的 24 款工具：包含 21 款本機優先網頁工具、PWA、Chrome／Edge 擴充功能與 Android 應用程式，以及 3 款另設介紹與下載網站的 Windows 桌面工具。使用情境涵蓋文字閱讀、圖片處理、文件表單、條碼、生活財務、影音下載、提醒與電源管理。
+**Stack Base**（[stack-base.com](https://stack-base.com/)）是一個純前端靜態入口網站，集中介紹由 [Bruce Yang](https://github.com/bruce-yang-422) 開發的 25 款工具：包含 22 款本機優先網頁工具、PWA、Chrome／Edge 擴充功能與 Android 應用程式，以及 3 款另設介紹與下載網站的 Windows 桌面工具。使用情境涵蓋文字閱讀、圖片處理、文件表單、條碼、生活財務、影音下載、提醒與電源管理。
 
 本站採用零建置原生 HTML、CSS 與 ES Modules 開發，所有偏好設定僅儲存於瀏覽器本機，不需註冊帳號、不含第三方追蹤碼，並支援安裝為 PWA 離線使用。
 
 ## 為什麼使用 Stack Base
 
-- **單一入口查找網頁工具**：將 21 款分散於各子網域的網頁、PWA、瀏覽器擴充功能與 Android 工具集中於同一頁面，並在文件中提供 3 款 Windows 桌面工具的介紹與下載入口。
+- **單一入口查找網頁工具**：將 22 款分散於各子網域的網頁、PWA、瀏覽器擴充功能與 Android 工具集中於同一頁面，並在文件中提供 3 款 Windows 桌面工具的介紹與下載入口。
 - **鍵盤優先的快速啟動體驗**：內建 `⌘K` / `Ctrl+K` 快速指令面板，支援中英文名稱、網址與功能關鍵字即時搜尋，並可將常用工具釘選到上方以數字鍵 `1`–`9` 直接開啟。
 - **雙重檢視與詳細說明**：提供「卡片檢視」與高密度 4 欄「精簡清單」（按 `V` 切換）；點選「詳細說明」即可展開工具特色、隱私運作方式、使用技術與原始碼連結。
 - **本機優先與可攜備份**：釘選清單、最近開啟與開啟次數皆保存在瀏覽器 `localStorage`，支援 JSON 匯出與還原備份。
@@ -42,7 +42,7 @@
 
 ## 收錄工具一覽
 
-工具生態共 24 款，皆提供 `*.stack-base.com` 官方入口；其中 Windows 桌面工具的網站包含產品介紹、系統需求與最新版下載連結：
+工具生態共 25 款，皆提供 `*.stack-base.com` 官方入口；其中 Windows 桌面工具的網站包含產品介紹、系統需求與最新版下載連結：
 
 | 分類 | 工具 | 網址 | 主要用途 | 支援平台 |
 | --- | --- | --- | --- | --- |
@@ -52,6 +52,7 @@
 | 文字與閱讀 | Parchment | [parchment.stack-base.com](https://parchment.stack-base.com/) | 本機唯讀 Markdown／純文字閱讀器，支援搜尋、Wiki Links 與圖表 | 網頁版、PWA、Chrome 擴充功能、Android 應用程式 |
 | 圖片與設計 | Image Merger | [image-merger.stack-base.com](https://image-merger.stack-base.com/) | 最多 50 張圖片拖曳排序，直向、橫向或網格合併與分段下載 | 網頁版 |
 | 圖片與設計 | 圖片色票工作室 | [palette.stack-base.com](https://palette.stack-base.com/) | 圖片取色、Oklch 調和配色、WCAG 對比檢測與多格式匯出 | 網頁版、PWA |
+| 圖片與設計 | 台灣證件照 DIY | [idphoto.stack-base.com](https://idphoto.stack-base.com/) | 依證件規格裁切照片、對齊人像，輸出單張 JPG 或 300 DPI 的 4×6 吋沖印排版 | 網頁版 |
 | 圖片與設計 | Switch Image | [switchimage.stack-base.com](https://switchimage.stack-base.com/) | 14 類輸入（含 HEIC）與 9 種輸出批次轉檔、縮放、浮水印與 ZIP 下載 | 網頁版、PWA |
 | 文件與條碼 | PDF 本機工具箱 | [pdf.stack-base.com](https://pdf.stack-base.com/) | 透過 WebAssembly 在本機完成 PDF 解鎖、合併、分割與旋轉 | 網頁版、PWA、Chrome 擴充功能 |
 | 文件與條碼 | 表單填寫中心 | [office-forms.stack-base.com](https://office-forms.stack-base.com/) | 請假、請款、採購、收據等 12 種行政財務表單填寫與列印 | 網頁版、PWA |

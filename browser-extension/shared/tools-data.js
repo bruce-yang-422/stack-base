@@ -11,7 +11,7 @@ export const SITE_META = {
   url: 'https://stack-base.com/',
   author: 'Bruce Yang',
   githubProfile: 'https://github.com/bruce-yang-422',
-  catalogUpdated: '2026-12-01',
+  catalogUpdated: '2026-12-02',
   defaultPins: ['parchment', 'pdf-batch-unlocker', 'blankflow', 'switch-image'],
 };
 
@@ -280,6 +280,44 @@ export const TOOLS_CATALOG = [
     },
     tech: ['Vanilla JS', 'HEIC Decoder', 'PWA'],
     keywords: ['圖片', '轉檔', '格式', '壓縮', '縮放', '浮水印', 'heic', 'webp', 'png', 'jpg', 'ico', 'svg', 'convert', 'image', '批次'],
+  },
+  {
+    id: 'tw-id-photo-diy',
+    name: { zh: '台灣證件照 DIY', en: 'Taiwan ID Photo DIY' },
+    subtitle: { zh: '證件照裁切與 4×6 吋沖印排版', en: 'ID Photo Cropper & 4×6 Print Layout' },
+    category: 'image',
+    url: 'https://idphoto.stack-base.com/',
+    repo: 'https://github.com/bruce-yang-422/tw-id-photo-diy',
+    icon: 'assets/tools/tw-id-photo-diy.svg',
+    accent: '#0F766E',
+    platforms: ['web'],
+    isWebApp: true,
+    summary: {
+      zh: '依台灣證件規格裁切照片，下載單張 JPG 或 300 DPI 的 4×6 吋沖印排版。',
+      en: 'Crop photos to Taiwan ID specifications and export a single JPG or 300 DPI 4×6 print sheet.',
+    },
+    description: {
+      zh: '在瀏覽器內依護照、身分證、健保卡、台胞證、駕照、美國簽證與通用 2 吋半身照規格裁切照片，以頭頂、下顎和眼睛參考線協助對齊，再輸出單張證件照或可沖印的 4×6 吋排版。',
+      en: 'Crop photos in your browser for Taiwan passports, national IDs, NHI cards, Mainland Travel Permits, driver licenses, U.S. visas, and general 2-inch portraits. Alignment guides help position the head and eyes before exporting a single photo or printable 4×6 sheet.',
+    },
+    highlights: {
+      zh: [
+        '支援 7 類常用證件規格與頭頂、下顎、眼睛對齊參考線',
+        '輸出單張 JPG 或 300 DPI 的 4×6 吋沖印排版',
+        '8 種介面語言、深淺色模式與手機觸控操作',
+      ],
+      en: [
+        'Seven common document formats with head, chin, and eye alignment guides',
+        'Export a single JPG or a print-ready 300 DPI 4×6 sheet',
+        'Eight interface languages, dark mode, and touch-friendly controls',
+      ],
+    },
+    privacy: {
+      zh: '照片全程只在瀏覽器本機處理，不會上傳到伺服器。',
+      en: 'Photos are processed entirely in your browser and never uploaded.',
+    },
+    tech: ['HTML', 'CSS', 'Vanilla JS', 'Canvas'],
+    keywords: ['證件照', '護照', '身分證', '健保卡', '駕照', '簽證', '大頭照', '4x6', '沖印', '裁切', 'id photo', 'passport photo', 'visa photo', 'photo crop'],
   },
 
   // Docs & Codes (文件與條碼)

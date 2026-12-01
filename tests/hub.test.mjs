@@ -34,8 +34,8 @@ import { LOCALE_ID } from '../js/locales/id.js';
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
 
-test('Catalog contains all 21 tools with unique IDs, valid URLs, and existing icons', () => {
-  assert.equal(TOOLS_CATALOG.length, 21);
+test('Catalog contains all 22 tools with unique IDs, valid URLs, and existing icons', () => {
+  assert.equal(TOOLS_CATALOG.length, 22);
 
   const ids = new Set();
   const validCategories = new Set(CATEGORIES.filter((c) => c.id !== 'all').map((c) => c.id));
@@ -166,10 +166,10 @@ test('Changing the language select updates the rendered hub in all eight locales
 
 test('Catalog statistics match STACK_BASE_TOOLS_CATALOG.md counts', () => {
   const stats = computeCatalogStats(TOOLS_CATALOG);
-  assert.equal(stats.total, 21);
-  assert.equal(stats.stackBase, 21);
+  assert.equal(stats.total, 22);
+  assert.equal(stats.stackBase, 22);
   assert.equal(stats.external, 0);
-  assert.equal(stats.web, 18);
+  assert.equal(stats.web, 19);
   assert.equal(stats.pwa, 13);
   assert.equal(stats.extension, 6);
   assert.equal(stats.android, 1);
@@ -186,7 +186,7 @@ test('Catalog statistics match STACK_BASE_TOOLS_CATALOG.md counts', () => {
 
   const stackBaseOnly = filterAndSortTools(TOOLS_CATALOG, { domainScope: 'stack-base' });
   const externalOnly = filterAndSortTools(TOOLS_CATALOG, { domainScope: 'external' });
-  assert.equal(stackBaseOnly.length, 21);
+  assert.equal(stackBaseOnly.length, 22);
   assert.deepEqual(externalOnly, []);
 });
 
@@ -236,7 +236,7 @@ test('Sorting by frequent and recent reflects usage state', () => {
 
   const sortedAlpha = filterAndSortTools(TOOLS_CATALOG, { sort: 'alpha', lang: 'en' });
   const firstNonWebIdx = sortedAlpha.findIndex((t) => !isWebTool(t));
-  assert.equal(firstNonWebIdx, 18);
+  assert.equal(firstNonWebIdx, 19);
   assert.ok(sortedAlpha.slice(0, firstNonWebIdx).every((t) => isWebTool(t)));
   assert.ok(sortedAlpha.slice(firstNonWebIdx).every((t) => !isWebTool(t)));
 });

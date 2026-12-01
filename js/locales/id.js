@@ -196,6 +196,14 @@ export const LOCALE_ID = {
       highlights: ['Lihat pratinjau dan ubah urutan gambar', 'Tentukan tinggi potongan dan unduh hasil dalam ZIP', 'Gunakan CLI Python untuk pemrosesan sekaligus'],
       privacy: 'Gambar asli tetap di perangkat saat digabungkan atau dipotong.',
     },
+    'tw-id-photo-diy': {
+      name: 'DIY Foto Identitas Taiwan',
+      subtitle: 'Pemotong foto identitas & tata letak cetak 4×6',
+      summary: 'Potong foto sesuai spesifikasi dokumen Taiwan lalu ekspor JPG tunggal atau lembar cetak 4×6 300 DPI.',
+      description: 'Potong foto di browser untuk paspor Taiwan, kartu identitas, kartu NHI, izin perjalanan, SIM, visa AS, dan foto 2 inci. Garis panduan membantu menyelaraskan kepala dan mata sebelum ekspor.',
+      highlights: ['Tujuh format dokumen dengan panduan kepala, dagu, dan mata', 'Ekspor JPG tunggal atau lembar cetak 4×6 300 DPI', 'Delapan bahasa, mode gelap, dan kontrol ramah sentuh'],
+      privacy: 'Foto diproses sepenuhnya di browser dan tidak pernah diunggah.',
+    },
     'landlord-billing-manager': {
       name: 'Pengelola Tagihan Sewa',
       subtitle: 'Sewa, catatan meter, dan pembagian tagihan air dan listrik',

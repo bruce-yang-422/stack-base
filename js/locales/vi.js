@@ -224,6 +224,14 @@ export const LOCALE_VI = {
       ],
       privacy: 'Toàn bộ quá trình ghép và cắt ảnh chạy trực tiếp trên trình duyệt, không tải ảnh lên máy chủ.',
     },
+    'tw-id-photo-diy': {
+      name: 'Ảnh thẻ Đài Loan DIY',
+      subtitle: 'Cắt ảnh thẻ & bố cục in 4×6 inch',
+      summary: 'Cắt ảnh theo quy cách giấy tờ Đài Loan và xuất JPG đơn hoặc tờ in 4×6 300 DPI.',
+      description: 'Cắt ảnh ngay trong trình duyệt cho hộ chiếu, căn cước, thẻ NHI, giấy thông hành, bằng lái Đài Loan, visa Mỹ và ảnh 2 inch. Đường hướng dẫn giúp căn đầu và mắt.',
+      highlights: ['Bảy quy cách giấy tờ với đường căn đầu, cằm và mắt', 'Xuất JPG đơn hoặc tờ in 4×6 300 DPI', 'Tám ngôn ngữ, chế độ tối và điều khiển cảm ứng'],
+      privacy: 'Ảnh chỉ được xử lý trong trình duyệt và không bao giờ tải lên máy chủ.',
+    },
     'landlord-billing-manager': {
       name: 'Quản Lý Tiền Thuê & Điện Nước',
       subtitle: 'Tính tiền phòng, chỉ số công tơ & chia điện nước',
