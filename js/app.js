@@ -24,6 +24,7 @@ import {
   parsePreferencesPayload,
 } from './storage.js';
 import {
+  isWebTool,
   isStackBaseDomain,
   extractDomain,
   filterAndSortTools,
@@ -694,14 +695,14 @@ function renderToolsGrid() {
 
   const stackBaseTools = filtered.filter((tool) => isStackBaseDomain(tool.url));
   const externalTools = filtered.filter((tool) => !isStackBaseDomain(tool.url));
-  const shouldGroup =
+  const shouldGroupByDomain =
     activeDomainScope === 'all' &&
     state.sort === 'default' &&
     !activeQuery.trim() &&
     stackBaseTools.length > 0 &&
     externalTools.length > 0;
 
-  if (shouldGroup) {
+  if (shouldGroupByDomain) {
     dom.toolsGrid.className = 'tools-sections';
     delete dom.toolsGrid.dataset.view;
     dom.toolsGrid.innerHTML = `
@@ -711,6 +712,29 @@ function renderToolsGrid() {
       <hr class="tools-divider" aria-hidden="true" />
       <div class="tools-grid" data-view="${escapeHtml(state.view)}">
         ${externalTools.map((tool) => renderToolCardHtml(tool, copy)).join('')}
+      </div>
+    `;
+    return;
+  }
+
+  const webTools = filtered.filter((tool) => isWebTool(tool));
+  const nonWebTools = filtered.filter((tool) => !isWebTool(tool));
+  const shouldGroupByWeb =
+    (state.sort === 'default' || state.sort === 'alpha') &&
+    !activeQuery.trim() &&
+    webTools.length > 0 &&
+    nonWebTools.length > 0;
+
+  if (shouldGroupByWeb) {
+    dom.toolsGrid.className = 'tools-sections';
+    delete dom.toolsGrid.dataset.view;
+    dom.toolsGrid.innerHTML = `
+      <div class="tools-grid" data-view="${escapeHtml(state.view)}">
+        ${webTools.map((tool) => renderToolCardHtml(tool, copy)).join('')}
+      </div>
+      <hr class="tools-divider" aria-hidden="true" />
+      <div class="tools-grid" data-view="${escapeHtml(state.view)}">
+        ${nonWebTools.map((tool) => renderToolCardHtml(tool, copy)).join('')}
       </div>
     `;
     return;

@@ -852,7 +852,7 @@ kbd {
 
 /* App-Icon Mode for Pinned Launcher */
 .pinned-grid--app {
-  grid-template-columns: repeat(auto-fill, minmax(98px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(104px, 1fr));
   gap: 12px;
 }
 
@@ -861,7 +861,7 @@ kbd {
   align-items: stretch;
   justify-content: flex-start;
   gap: 0;
-  padding: 14px 8px 11px;
+  padding: 16px 10px 11px;
   border-radius: 16px;
 }
 
@@ -904,6 +904,7 @@ kbd {
   position: absolute;
   top: 6px;
   left: 6px;
+  z-index: 2;
   min-width: 18px;
   height: 18px;
   padding: 0 4px;
@@ -915,6 +916,7 @@ kbd {
   position: absolute;
   top: 5px;
   right: 5px;
+  z-index: 2;
   width: 22px;
   height: 22px;
 }
@@ -956,12 +958,14 @@ kbd {
   gap: 7px;
   flex-wrap: wrap;
   flex: 1;
+  min-width: 0;
 }
 
 .recent-pill {
   display: inline-flex;
   align-items: center;
   gap: 7px;
+  max-width: 100%;
   padding: 5px 11px 5px 7px;
   border-radius: var(--radius-pill);
   background: var(--bg-surface);
@@ -970,6 +974,12 @@ kbd {
   font-weight: 500;
   color: var(--ink-primary);
   transition: border-color 0.15s ease, transform 0.15s ease;
+}
+
+.recent-pill span {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .recent-pill:hover {
@@ -2414,16 +2424,40 @@ kbd {
     gap: 8px;
   }
   .pinned-tile--app {
-    padding: 12px 6px 9px;
+    padding: 10px 4px 9px;
     border-radius: 14px;
   }
+  .pinned-tile--app .pinned-hotkey {
+    display: none;
+  }
   .pinned-tile--app .pinned-icon {
-    width: 46px;
-    height: 46px;
+    width: 44px;
+    height: 44px;
     border-radius: 12px;
   }
   .pinned-tile--app .pinned-name {
     font-size: 11px;
+    line-height: 1.25;
+    letter-spacing: -0.01em;
+  }
+  .recent-bar {
+    justify-content: space-between;
+    row-gap: 8px;
+  }
+  .recent-label {
+    order: 1;
+  }
+  .recent-bar .text-link-btn {
+    order: 2;
+  }
+  .recent-pills {
+    order: 3;
+    flex: 1 0 100%;
+    gap: 6px;
+  }
+  .recent-pill {
+    padding: 5px 10px 5px 6px;
+    font-size: 12px;
   }
   .palette-item-domain {
     display: none;
