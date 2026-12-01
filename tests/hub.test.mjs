@@ -6,6 +6,7 @@ import { fileURLToPath } from 'node:url';
 
 import { SITE_META, CATEGORIES, PLATFORM_TAGS, TOOLS_CATALOG } from '../js/tools-data.js';
 import {
+  isWebTool,
   isStackBaseDomain,
   extractDomain,
   scoreToolMatch,
@@ -63,22 +64,30 @@ test('Catalog contains all 20 tools with unique IDs, valid URLs, and existing ic
     assert.ok(ids.has(pinId), `Default pin ${pinId} not found in catalog`);
   }
 
-  // Verify catalog is grouped by category order and sorted A-Z by English name within each category
+  // Verify catalog places web tools before non-web tools, grouped by category and sorted A-Z within each group
   const catRank = new Map(CATEGORIES.filter((c) => c.id !== 'all').map((c, i) => [c.id, i]));
   for (let i = 1; i < TOOLS_CATALOG.length; i++) {
     const prev = TOOLS_CATALOG[i - 1];
     const curr = TOOLS_CATALOG[i];
-    const prevRank = catRank.get(prev.category);
-    const currRank = catRank.get(curr.category);
+    const prevWeb = isWebTool(prev);
+    const currWeb = isWebTool(curr);
     assert.ok(
-      currRank >= prevRank,
-      `Catalog category out of order: ${prev.id} (${prev.category}) before ${curr.id} (${curr.category})`
+      Number(currWeb) <= Number(prevWeb),
+      `Non-web tool appeared before web tool: ${prev.id} before ${curr.id}`
     );
-    if (currRank === prevRank) {
+    if (prevWeb === currWeb) {
+      const prevRank = catRank.get(prev.category);
+      const currRank = catRank.get(curr.category);
       assert.ok(
-        prev.name.en.localeCompare(curr.name.en, 'en', { sensitivity: 'base' }) <= 0,
-        `Catalog alphabetical order violated within ${curr.category}: ${prev.name.en} before ${curr.name.en}`
+        currRank >= prevRank,
+        `Catalog category out of order: ${prev.id} (${prev.category}) before ${curr.id} (${curr.category})`
       );
+      if (currRank === prevRank) {
+        assert.ok(
+          prev.name.en.localeCompare(curr.name.en, 'en', { sensitivity: 'base' }) <= 0,
+          `Catalog alphabetical order violated within ${curr.category}: ${prev.name.en} before ${curr.name.en}`
+        );
+      }
     }
   }
 });
@@ -220,6 +229,12 @@ test('Sorting by frequent and recent reflects usage state', () => {
   const sortedRecent = filterAndSortTools(TOOLS_CATALOG, { sort: 'recent', recent });
   assert.equal(sortedRecent[0].id, 'what-to-eat');
   assert.equal(sortedRecent[1].id, 'blankflow');
+
+  const sortedAlpha = filterAndSortTools(TOOLS_CATALOG, { sort: 'alpha', lang: 'en' });
+  const firstNonWebIdx = sortedAlpha.findIndex((t) => !isWebTool(t));
+  assert.equal(firstNonWebIdx, 17);
+  assert.ok(sortedAlpha.slice(0, firstNonWebIdx).every((t) => isWebTool(t)));
+  assert.ok(sortedAlpha.slice(firstNonWebIdx).every((t) => !isWebTool(t)));
 });
 
 test('Storage pin toggle, launch recording, and JSON export/import roundtrip', () => {

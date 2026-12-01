@@ -165,44 +165,6 @@ export const TOOLS_CATALOG = [
     tech: ['Vanilla JS', 'PWA', 'Chrome MV3', 'Flutter Android'],
     keywords: ['markdown', 'md', 'txt', '筆記', '閱讀器', 'obsidian', 'wiki', 'mermaid', 'katex', 'notes', 'reader', 'android', '文件'],
   },
-  {
-    id: 'TextView',
-    name: { zh: 'TextView（字讀）', en: 'TextView' },
-    subtitle: { zh: '網頁純淨閱讀模式 Chrome 擴充', en: 'Distraction-Free Web Reader Extension' },
-    category: 'text',
-    url: 'https://textview.stack-base.com/',
-    repo: 'https://github.com/bruce-yang-422/TextView',
-    icon: 'assets/tools/TextView.svg',
-    accent: '#0F766E',
-    platforms: ['extension'],
-    isWebApp: false,
-    summary: {
-      zh: '將雜亂網頁擷取為乾淨閱讀版面，可細調字型、欄寬、行距與各網站專屬規則。',
-      en: 'Extract clean article views from web pages with custom typography, width, spacing & per-site rules.',
-    },
-    description: {
-      zh: 'Chrome Manifest V3 網頁閱讀模式擴充功能，自動擷取網頁內文並套用清爽閱讀版面；內建 Vue 設定頁，可建立排版範本、針對不同網域設定規則與備份偏好，官網也提供即時互動排版示範。',
-      en: 'Chrome MV3 reader mode extension that extracts main article content into a serene layout, complete with Vue-powered presets, per-site rules, backups, and an interactive web demo.',
-    },
-    highlights: {
-      zh: [
-        '自動擷取文章內文，去除側欄與干擾元素，專心閱讀',
-        '自由調整字型、文字大小、欄寬、行距與配色主題組合',
-        '支援網站專屬規則與設定備份，官網提供即時互動示範',
-      ],
-      en: [
-        'Smart content extraction removes clutter for focused reading',
-        'Fine-grained font, size, line-height, width, and theme presets',
-        'Per-domain rules, settings backup, and live demo on the site',
-      ],
-    },
-    privacy: {
-      zh: '文章解析與閱讀偏好完全在瀏覽器本機處理。',
-      en: 'Article parsing and reader preferences stay completely local.',
-    },
-    tech: ['Chrome MV3', 'Vue 3', 'Reader Engine'],
-    keywords: ['閱讀', '閱讀模式', '排版', '文章', '字讀', 'reader', 'textview', 'article', 'clean', '擴充'],
-  },
 
   // Image & Design (圖片與設計)
   {
@@ -532,45 +494,6 @@ export const TOOLS_CATALOG = [
     tech: ['Vanilla JS', 'Chrome MV3', 'PWA'],
     keywords: ['utm', 'url', 'link', '連結', '網址', '乾淨', '追蹤', '清除', 'fbclid', 'share', '分享', 'cleanlink'],
   },
-  {
-    id: 'CookieManager',
-    name: { zh: 'Cookie Manager', en: 'Cookie Manager' },
-    subtitle: { zh: '網站 Cookie 檢視與匯出擴充', en: 'Browser Cookie Inspector & Exporter' },
-    category: 'browser',
-    url: 'https://cookie-manager.stack-base.com/',
-    repo: 'https://github.com/bruce-yang-422/CookieManager',
-    storeUrl: 'https://chromewebstore.google.com/detail/cookie-manager/cepibofjjkncodmjaekeonggofoalcjb',
-    icon: 'assets/tools/CookieManager.png',
-    accent: '#D97706',
-    platforms: ['extension'],
-    isWebApp: false,
-    summary: {
-      zh: '依網域搜尋、分類、刪除網站 Cookie，支援 JSON／Netscape／Header 匯出。',
-      en: 'Search, group, delete, and export site cookies in JSON, Netscape, or Header format.',
-    },
-    description: {
-      zh: '專為開發與除錯打造的 Chrome／Edge Cookie 管理擴充功能，可快速依網站搜尋、分類與批次清除 Cookie，並匯出多種常見開發格式。',
-      en: 'Developer-friendly Chrome & Edge extension to inspect, categorize, delete, and export website cookies in JSON, Netscape, or HTTP Header formats.',
-    },
-    highlights: {
-      zh: [
-        '依網域快速搜尋、分類並批次刪除指定 Cookie',
-        '支援 JSON、Netscape 與 HTTP Header 三種格式匯出',
-        '產品網站提供完整功能說明與 Chrome 線上應用程式商店連結',
-      ],
-      en: [
-        'Fast per-domain search, grouping, and batch cookie deletion',
-        'Export in JSON, Netscape cookies.txt, or HTTP Header format',
-        'Dedicated product site with full guide and Chrome Web Store link',
-      ],
-    },
-    privacy: {
-      zh: '所有 Cookie 讀寫僅限瀏覽器本機，不經任何遠端伺服器。',
-      en: 'Cookie operations run strictly inside your browser with no remote sync.',
-    },
-    tech: ['Chrome MV3', 'Web Extension'],
-    keywords: ['cookie', 'dev', 'debug', 'json', 'netscape', 'header', '瀏覽器', '除錯', '開發', '匯出'],
-  },
 
   // Life & Finance (生活與財務)
   {
@@ -688,44 +611,6 @@ export const TOOLS_CATALOG = [
     keywords: ['塔羅', '抽牌', '占卜', '牌陣', 'prompt', 'tarot', 'ai', 'gemini', 'openai', 'claude', '問牌'],
   },
   {
-    id: 'TWD-RatePulse',
-    name: { zh: 'TWD Rate Pulse', en: 'TWD Rate Pulse' },
-    subtitle: { zh: '台幣匯率脈動・牌告換算與 5 年走勢', en: 'Taiwan Bank FX Rates & 5-Year Trends' },
-    category: 'life',
-    url: 'https://fxrate.stack-base.com/',
-    repo: 'https://github.com/bruce-yang-422/TWD-RatePulse',
-    icon: 'assets/tools/TWD-RatePulse.png',
-    accent: '#2563EB',
-    platforms: ['extension'],
-    isWebApp: false,
-    summary: {
-      zh: '台灣銀行即時即期／現金牌告、多幣別換算、央行 5 年歷史走勢與換匯情境試算。',
-      en: 'Real-time Bank of Taiwan FX quotes, multi-currency conversion, 5-year CBC trends & travel calculators.',
-    },
-    description: {
-      zh: '以新台幣為核心設計的 Chrome 擴充功能，整合台灣銀行盤中牌告、中央銀行歷史走勢與參考匯率，提供多幣別秒速換算，以及分批存匯、出國領現、海外刷卡等實用情境試算。',
-      en: 'TWD-centric Chrome extension combining Bank of Taiwan live quotes, Central Bank 5-year historical trends, multi-currency conversion, and travel/card/DCA exchange calculators.',
-    },
-    highlights: {
-      zh: [
-        '整合台灣銀行即時即期／現金買賣價與央行 5 年走勢圖',
-        '支援分批換匯、出國領現與海外刷卡手續費情境試算',
-        '內建 8 種介面語言，零廣告、免登入',
-      ],
-      en: [
-        'Live Bank of Taiwan spot/cash quotes plus 5-year CBC trend charts',
-        'Built-in travel cash, overseas card fee & DCA scenario calculators',
-        '8 interface languages, zero ads, no login required',
-      ],
-    },
-    privacy: {
-      zh: '僅向公開匯率資料來源取得報價，不追蹤個人查詢紀錄。匯率僅供參考。',
-      en: 'Fetches public FX feeds directly with zero tracking. Rates are for reference only.',
-    },
-    tech: ['Chrome MV3', 'Vue 3', 'TypeScript', 'Tailwind'],
-    keywords: ['匯率', '台幣', '日幣', '日圓', '美金', '美元', '換匯', '台銀', '央行', '外幣', 'fx', 'rate', 'currency', 'twd', 'jpy', 'usd'],
-  },
-  {
     id: 'what-to-eat',
     name: { zh: '今天吃什麼？', en: 'What to Eat?' },
     subtitle: { zh: '台灣外食抽籤與口袋餐廳紀錄', en: 'Taiwan Meal Picker & Restaurant Log' },
@@ -762,5 +647,127 @@ export const TOOLS_CATALOG = [
     },
     tech: ['Vanilla JS', 'PWA', 'OpenStreetMap'],
     keywords: ['吃', '午餐', '晚餐', '宵夜', '餐廳', '外食', '抽籤', '隨機', '美食', 'eat', 'food', 'meal', 'lunch', 'dinner'],
+  },
+
+  // Browser Extensions / Non-Web Tools (瀏覽器擴充功能／非網頁工具)
+  // Text & Reading (文字與閱讀)
+  {
+    id: 'TextView',
+    name: { zh: 'TextView（字讀）', en: 'TextView' },
+    subtitle: { zh: '網頁純淨閱讀模式 Chrome 擴充', en: 'Distraction-Free Web Reader Extension' },
+    category: 'text',
+    url: 'https://textview.stack-base.com/',
+    repo: 'https://github.com/bruce-yang-422/TextView',
+    icon: 'assets/tools/TextView.svg',
+    accent: '#0F766E',
+    platforms: ['extension'],
+    isWebApp: false,
+    summary: {
+      zh: '將雜亂網頁擷取為乾淨閱讀版面，可細調字型、欄寬、行距與各網站專屬規則。',
+      en: 'Extract clean article views from web pages with custom typography, width, spacing & per-site rules.',
+    },
+    description: {
+      zh: 'Chrome Manifest V3 網頁閱讀模式擴充功能，自動擷取網頁內文並套用清爽閱讀版面；內建 Vue 設定頁，可建立排版範本、針對不同網域設定規則與備份偏好，官網也提供即時互動排版示範。',
+      en: 'Chrome MV3 reader mode extension that extracts main article content into a serene layout, complete with Vue-powered presets, per-site rules, backups, and an interactive web demo.',
+    },
+    highlights: {
+      zh: [
+        '自動擷取文章內文，去除側欄與干擾元素，專心閱讀',
+        '自由調整字型、文字大小、欄寬、行距與配色主題組合',
+        '支援網站專屬規則與設定備份，官網提供即時互動示範',
+      ],
+      en: [
+        'Smart content extraction removes clutter for focused reading',
+        'Fine-grained font, size, line-height, width, and theme presets',
+        'Per-domain rules, settings backup, and live demo on the site',
+      ],
+    },
+    privacy: {
+      zh: '文章解析與閱讀偏好完全在瀏覽器本機處理。',
+      en: 'Article parsing and reader preferences stay completely local.',
+    },
+    tech: ['Chrome MV3', 'Vue 3', 'Reader Engine'],
+    keywords: ['閱讀', '閱讀模式', '排版', '文章', '字讀', 'reader', 'textview', 'article', 'clean', '擴充'],
+  },
+
+  // Links & Browser (連結與瀏覽器)
+  {
+    id: 'CookieManager',
+    name: { zh: 'Cookie Manager', en: 'Cookie Manager' },
+    subtitle: { zh: '網站 Cookie 檢視與匯出擴充', en: 'Browser Cookie Inspector & Exporter' },
+    category: 'browser',
+    url: 'https://cookie-manager.stack-base.com/',
+    repo: 'https://github.com/bruce-yang-422/CookieManager',
+    storeUrl: 'https://chromewebstore.google.com/detail/cookie-manager/cepibofjjkncodmjaekeonggofoalcjb',
+    icon: 'assets/tools/CookieManager.png',
+    accent: '#D97706',
+    platforms: ['extension'],
+    isWebApp: false,
+    summary: {
+      zh: '依網域搜尋、分類、刪除網站 Cookie，支援 JSON／Netscape／Header 匯出。',
+      en: 'Search, group, delete, and export site cookies in JSON, Netscape, or Header format.',
+    },
+    description: {
+      zh: '專為開發與除錯打造的 Chrome／Edge Cookie 管理擴充功能，可快速依網站搜尋、分類與批次清除 Cookie，並匯出多種常見開發格式。',
+      en: 'Developer-friendly Chrome & Edge extension to inspect, categorize, delete, and export website cookies in JSON, Netscape, or HTTP Header formats.',
+    },
+    highlights: {
+      zh: [
+        '依網域快速搜尋、分類並批次刪除指定 Cookie',
+        '支援 JSON、Netscape 與 HTTP Header 三種格式匯出',
+        '產品網站提供完整功能說明與 Chrome 線上應用程式商店連結',
+      ],
+      en: [
+        'Fast per-domain search, grouping, and batch cookie deletion',
+        'Export in JSON, Netscape cookies.txt, or HTTP Header format',
+        'Dedicated product site with full guide and Chrome Web Store link',
+      ],
+    },
+    privacy: {
+      zh: '所有 Cookie 讀寫僅限瀏覽器本機，不經任何遠端伺服器。',
+      en: 'Cookie operations run strictly inside your browser with no remote sync.',
+    },
+    tech: ['Chrome MV3', 'Web Extension'],
+    keywords: ['cookie', 'dev', 'debug', 'json', 'netscape', 'header', '瀏覽器', '除錯', '開發', '匯出'],
+  },
+
+  // Life & Finance (生活與財務)
+  {
+    id: 'TWD-RatePulse',
+    name: { zh: 'TWD Rate Pulse', en: 'TWD Rate Pulse' },
+    subtitle: { zh: '台幣匯率脈動・牌告換算與 5 年走勢', en: 'Taiwan Bank FX Rates & 5-Year Trends' },
+    category: 'life',
+    url: 'https://fxrate.stack-base.com/',
+    repo: 'https://github.com/bruce-yang-422/TWD-RatePulse',
+    icon: 'assets/tools/TWD-RatePulse.png',
+    accent: '#2563EB',
+    platforms: ['extension'],
+    isWebApp: false,
+    summary: {
+      zh: '台灣銀行即時即期／現金牌告、多幣別換算、央行 5 年歷史走勢與換匯情境試算。',
+      en: 'Real-time Bank of Taiwan FX quotes, multi-currency conversion, 5-year CBC trends & travel calculators.',
+    },
+    description: {
+      zh: '以新台幣為核心設計的 Chrome 擴充功能，整合台灣銀行盤中牌告、中央銀行歷史走勢與參考匯率，提供多幣別秒速換算，以及分批存匯、出國領現、海外刷卡等實用情境試算。',
+      en: 'TWD-centric Chrome extension combining Bank of Taiwan live quotes, Central Bank 5-year historical trends, multi-currency conversion, and travel/card/DCA exchange calculators.',
+    },
+    highlights: {
+      zh: [
+        '整合台灣銀行即時即期／現金買賣價與央行 5 年走勢圖',
+        '支援分批換匯、出國領現與海外刷卡手續費情境試算',
+        '內建 8 種介面語言，零廣告、免登入',
+      ],
+      en: [
+        'Live Bank of Taiwan spot/cash quotes plus 5-year CBC trend charts',
+        'Built-in travel cash, overseas card fee & DCA scenario calculators',
+        '8 interface languages, zero ads, no login required',
+      ],
+    },
+    privacy: {
+      zh: '僅向公開匯率資料來源取得報價，不追蹤個人查詢紀錄。匯率僅供參考。',
+      en: 'Fetches public FX feeds directly with zero tracking. Rates are for reference only.',
+    },
+    tech: ['Chrome MV3', 'Vue 3', 'TypeScript', 'Tailwind'],
+    keywords: ['匯率', '台幣', '日幣', '日圓', '美金', '美元', '換匯', '台銀', '央行', '外幣', 'fx', 'rate', 'currency', 'twd', 'jpy', 'usd'],
   },
 ];

@@ -3,6 +3,10 @@
  * Pure functions shared by the main directory grid and the Cmd+K Command Palette.
  */
 
+export function isWebTool(tool) {
+  return Boolean(tool && (tool.isWebApp || (Array.isArray(tool.platforms) && tool.platforms.includes('web'))));
+}
+
 export function isStackBaseDomain(url) {
   try {
     const { hostname } = new URL(url);
@@ -145,16 +149,23 @@ export function filterAndSortTools(tools, options = {}) {
       return b.score - a.score;
     }
 
+    const webDiff = Number(isWebTool(b.tool)) - Number(isWebTool(a.tool));
+
     if (sort === 'frequent') {
       const diff = (usage[b.tool.id] || 0) - (usage[a.tool.id] || 0);
       if (diff !== 0) return diff;
+      if (webDiff !== 0) return webDiff;
     } else if (sort === 'recent') {
       const diff = (recentRank.get(b.tool.id) || 0) - (recentRank.get(a.tool.id) || 0);
       if (diff !== 0) return diff;
+      if (webDiff !== 0) return webDiff;
     } else if (sort === 'alpha') {
+      if (webDiff !== 0) return webDiff;
       const nameA = (a.localizedCopy && a.localizedCopy.name) || a.tool.name[lang] || a.tool.name.zh;
       const nameB = (b.localizedCopy && b.localizedCopy.name) || b.tool.name[lang] || b.tool.name.zh;
       return nameA.localeCompare(nameB, sortLocale);
+    } else if (webDiff !== 0) {
+      return webDiff;
     }
 
     return a.originalIndex - b.originalIndex;
