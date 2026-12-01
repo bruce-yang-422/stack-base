@@ -44,31 +44,31 @@
 
 工具生態共 23 款，皆提供 `*.stack-base.com` 官方入口；其中 Windows 桌面工具的網站包含產品介紹、系統需求與最新版下載連結：
 
-| 工具 | 網址 | 主要用途 | 支援平台 |
-| --- | --- | --- | --- |
-| 表單填寫中心 | [office-forms.stack-base.com](https://office-forms.stack-base.com/) | 請假、請款、採購、收據等 12 種行政財務表單填寫與列印 | 網頁版、PWA |
-| BlankFlow | [blankflow.stack-base.com](https://blankflow.stack-base.com/) | 保留社群貼文空白行、中英數留白、全半形轉換與字數統計 | 網頁版、PWA |
-| Clean URL（乾淨連結） | [cleanlink.stack-base.com](https://cleanlink.stack-base.com/) | 移除 UTM 等追蹤參數、快速複製乾淨網址 | 網頁版、PWA、Chrome 擴充功能 |
-| Cookie Manager | [cookie-manager.stack-base.com](https://cookie-manager.stack-base.com/) | 依網域搜尋、分類、刪除與匯出網站 Cookie | Chrome 擴充功能 |
-| 圖片色票工作室 | [palette.stack-base.com](https://palette.stack-base.com/) | 圖片取色、Oklch 調和配色、WCAG 對比檢測與多格式匯出 | 網頁版、PWA |
-| Image Merger | [image-merger.stack-base.com](https://image-merger.stack-base.com/) | 最多 50 張圖片拖曳排序，直向、橫向或網格合併與分段下載 | 網頁版 |
-| 房東帳務管理工具 | [rentbill.stack-base.com](https://rentbill.stack-base.com/) | 多戶租金、抄表度數、水電分攤、儲值與 LINE 帳單文字 | 網頁版、PWA |
-| Parchment | [parchment.stack-base.com](https://parchment.stack-base.com/) | 本機唯讀 Markdown／純文字閱讀器，支援搜尋、Wiki Links 與圖表 | 網頁版、PWA、Chrome 擴充功能、Android 應用程式 |
-| PDF 本機工具箱 | [pdf.stack-base.com](https://pdf.stack-base.com/) | 透過 WebAssembly 在本機完成 PDF 解鎖、合併、分割與旋轉 | 網頁版、PWA、Chrome 擴充功能 |
-| QRForge | [qrforge.stack-base.com](https://qrforge.stack-base.com/) | 單張與 CSV／Excel 批次 QR Code、條碼產生與標籤紙列印 | 網頁版、PWA |
-| 週期與體溫計算器 | [cycle-bbt.stack-base.com](https://cycle-bbt.stack-base.com/) | 月經週期、基礎體溫、日曆紀錄與排卵估算（9 種語言） | 網頁版、PWA |
-| Switch Image | [switchimage.stack-base.com](https://switchimage.stack-base.com/) | 14 類輸入（含 HEIC）與 9 種輸出批次轉檔、縮放、浮水印與 ZIP 下載 | 網頁版、PWA |
-| 問牌 Prompt | [tarot.stack-base.com](https://tarot.stack-base.com/) | 78 張偉特塔羅抽牌、產生 AI 解牌 Prompt 與 BYOK 串接 | 網頁版、PWA |
-| TextView（字讀） | [textview.stack-base.com](https://textview.stack-base.com/) | 擷取網頁內文套用乾淨閱讀版面，支援字型與網站規則設定 | Chrome 擴充功能 |
-| TWD Rate Pulse | [fxrate.stack-base.com](https://fxrate.stack-base.com/) | 台銀即時牌告、多幣別換算、央行 5 年走勢與換匯試算 | Chrome 擴充功能 |
-| 今天吃什麼？ | [eat.stack-base.com](https://eat.stack-base.com/) | 212 種台灣日常外食與口袋餐廳抽籤、篩選及飲食紀錄 | 網頁版、PWA |
-| WiFi QR Code Generator | [wifiqr.stack-base.com](https://wifiqr.stack-base.com/) | 2.4G／5G／Wi-Fi 7 MLO QR Code 卡片、列印與 SVG／EPS 匯出 | 網頁版、PWA |
-| 英文命名與大小寫轉換工具 | [tool-a01.stack-base.com](https://tool-a01.stack-base.com/) | 英文大小寫、命名格式與字元統計 | 網頁版 |
-| 紙尺 PaperScale | [paperscale.stack-base.com](https://paperscale.stack-base.com/) | 紙張與相片尺寸比較、DPI 像素換算 | 網頁版 |
-| LINE 訊息排版 | [bubble.stack-base.com](https://bubble.stack-base.com/) | LINE 氣泡預覽、逐行寬度分析、智慧拆行與選用 BYOK AI 斷行 | 網頁版 |
-| 螢幕熄燈守門員 | [screenoff.stack-base.com](https://screenoff.stack-base.com/) | 讓 Windows 主機保持運作，同時依閒置狀態關閉螢幕並防止通知長時間喚醒 | Windows 10／11 x64、免安裝 |
-| VideoDownloader | [videodownloader.stack-base.com](https://videodownloader.stack-base.com/) | 透過 yt-dlp 與 FFmpeg 下載影片或音訊，支援佇列、格式轉換與下載紀錄 | Windows x64、安裝版 |
-| Cloud Alarm Overlay | [remind.stack-base.com](https://remind.stack-base.com/) | 本機任務、分級提醒、Google Sheets／日曆同步及健康計時工具 | Windows x64、安裝版 |
+| 分類 | 工具 | 網址 | 主要用途 | 支援平台 |
+| --- | --- | --- | --- | --- |
+| 文字與閱讀 | BlankFlow | [blankflow.stack-base.com](https://blankflow.stack-base.com/) | 保留社群貼文空白行、中英數留白、全半形轉換與字數統計 | 網頁版、PWA |
+| 文字與閱讀 | 英文命名與大小寫轉換工具 | [tool-a01.stack-base.com](https://tool-a01.stack-base.com/) | 英文大小寫、命名格式與字元統計 | 網頁版 |
+| 文字與閱讀 | LINE 訊息排版 | [bubble.stack-base.com](https://bubble.stack-base.com/) | LINE 氣泡預覽、逐行寬度分析、智慧拆行與選用 BYOK AI 斷行 | 網頁版 |
+| 文字與閱讀 | Parchment | [parchment.stack-base.com](https://parchment.stack-base.com/) | 本機唯讀 Markdown／純文字閱讀器，支援搜尋、Wiki Links 與圖表 | 網頁版、PWA、Chrome 擴充功能、Android 應用程式 |
+| 文字與閱讀 | TextView（字讀） | [textview.stack-base.com](https://textview.stack-base.com/) | 擷取網頁內文套用乾淨閱讀版面，支援字型與網站規則設定 | Chrome 擴充功能 |
+| 圖片與設計 | Image Merger | [image-merger.stack-base.com](https://image-merger.stack-base.com/) | 最多 50 張圖片拖曳排序，直向、橫向或網格合併與分段下載 | 網頁版 |
+| 圖片與設計 | 圖片色票工作室 | [palette.stack-base.com](https://palette.stack-base.com/) | 圖片取色、Oklch 調和配色、WCAG 對比檢測與多格式匯出 | 網頁版、PWA |
+| 圖片與設計 | Switch Image | [switchimage.stack-base.com](https://switchimage.stack-base.com/) | 14 類輸入（含 HEIC）與 9 種輸出批次轉檔、縮放、浮水印與 ZIP 下載 | 網頁版、PWA |
+| 文件與條碼 | PDF 本機工具箱 | [pdf.stack-base.com](https://pdf.stack-base.com/) | 透過 WebAssembly 在本機完成 PDF 解鎖、合併、分割與旋轉 | 網頁版、PWA、Chrome 擴充功能 |
+| 文件與條碼 | 表單填寫中心 | [office-forms.stack-base.com](https://office-forms.stack-base.com/) | 請假、請款、採購、收據等 12 種行政財務表單填寫與列印 | 網頁版、PWA |
+| 文件與條碼 | 紙尺 PaperScale | [paperscale.stack-base.com](https://paperscale.stack-base.com/) | 紙張與相片尺寸比較、DPI 像素換算 | 網頁版 |
+| 文件與條碼 | QRForge | [qrforge.stack-base.com](https://qrforge.stack-base.com/) | 單張與 CSV／Excel 批次 QR Code、條碼產生與標籤紙列印 | 網頁版、PWA |
+| 文件與條碼 | WiFi QR Code Generator | [wifiqr.stack-base.com](https://wifiqr.stack-base.com/) | 2.4G／5G／Wi-Fi 7 MLO QR Code 卡片、列印與 SVG／EPS 匯出 | 網頁版、PWA |
+| 連結與瀏覽器 | Clean URL（乾淨連結） | [cleanlink.stack-base.com](https://cleanlink.stack-base.com/) | 移除 UTM 等追蹤參數、快速複製乾淨網址 | 網頁版、PWA、Chrome 擴充功能 |
+| 連結與瀏覽器 | Cookie Manager | [cookie-manager.stack-base.com](https://cookie-manager.stack-base.com/) | 依網域搜尋、分類、刪除與匯出網站 Cookie | Chrome 擴充功能 |
+| 生活與財務 | 週期與體溫計算器 | [cycle-bbt.stack-base.com](https://cycle-bbt.stack-base.com/) | 月經週期、基礎體溫、日曆紀錄與排卵估算（9 種語言） | 網頁版、PWA |
+| 生活與財務 | 房東帳務管理工具 | [rentbill.stack-base.com](https://rentbill.stack-base.com/) | 多戶租金、抄表度數、水電分攤、儲值與 LINE 帳單文字 | 網頁版、PWA |
+| 生活與財務 | 問牌 Prompt | [tarot.stack-base.com](https://tarot.stack-base.com/) | 78 張偉特塔羅抽牌、產生 AI 解牌 Prompt 與 BYOK 串接 | 網頁版、PWA |
+| 生活與財務 | TWD Rate Pulse | [fxrate.stack-base.com](https://fxrate.stack-base.com/) | 台銀即時牌告、多幣別換算、央行 5 年走勢與換匯試算 | Chrome 擴充功能 |
+| 生活與財務 | 今天吃什麼？ | [eat.stack-base.com](https://eat.stack-base.com/) | 212 種台灣日常外食與口袋餐廳抽籤、篩選及飲食紀錄 | 網頁版、PWA |
+| Windows 桌面 | Cloud Alarm Overlay | [remind.stack-base.com](https://remind.stack-base.com/) | 本機任務、分級提醒、Google Sheets／日曆同步及健康計時工具 | Windows x64、安裝版 |
+| Windows 桌面 | 螢幕熄燈守門員 | [screenoff.stack-base.com](https://screenoff.stack-base.com/) | 讓 Windows 主機保持運作，同時依閒置狀態關閉螢幕並防止通知長時間喚醒 | Windows 10／11 x64、免安裝 |
+| Windows 桌面 | VideoDownloader | [videodownloader.stack-base.com](https://videodownloader.stack-base.com/) | 透過 yt-dlp 與 FFmpeg 下載影片或音訊，支援佇列、格式轉換與下載紀錄 | Windows x64、安裝版 |
 
 ## 快速開始
 

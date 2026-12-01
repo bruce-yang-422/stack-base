@@ -62,6 +62,25 @@ test('Catalog contains all 20 tools with unique IDs, valid URLs, and existing ic
   for (const pinId of SITE_META.defaultPins) {
     assert.ok(ids.has(pinId), `Default pin ${pinId} not found in catalog`);
   }
+
+  // Verify catalog is grouped by category order and sorted A-Z by English name within each category
+  const catRank = new Map(CATEGORIES.filter((c) => c.id !== 'all').map((c, i) => [c.id, i]));
+  for (let i = 1; i < TOOLS_CATALOG.length; i++) {
+    const prev = TOOLS_CATALOG[i - 1];
+    const curr = TOOLS_CATALOG[i];
+    const prevRank = catRank.get(prev.category);
+    const currRank = catRank.get(curr.category);
+    assert.ok(
+      currRank >= prevRank,
+      `Catalog category out of order: ${prev.id} (${prev.category}) before ${curr.id} (${curr.category})`
+    );
+    if (currRank === prevRank) {
+      assert.ok(
+        prev.name.en.localeCompare(curr.name.en, 'en', { sensitivity: 'base' }) <= 0,
+        `Catalog alphabetical order violated within ${curr.category}: ${prev.name.en} before ${curr.name.en}`
+      );
+    }
+  }
 });
 
 test('All eight locales provide complete UI and localized catalog copy', () => {
