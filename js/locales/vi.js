@@ -353,5 +353,17 @@ export const LOCALE_VI = {
       ],
       privacy: 'Tên mạng (SSID) và mật khẩu chỉ được mã hóa cục bộ trên trình duyệt, không gửi ra ngoài.',
     },
+    'line-msg-width-sim': {
+      name: 'Căn dòng tin nhắn LINE',
+      subtitle: 'Xem trước bong bóng chat, đo độ rộng dòng & ngắt dòng thông minh',
+      summary: 'Xem trước khung tin nhắn LINE và độ rộng từng dòng trước khi gửi, hỗ trợ ngắt dòng thông minh, nhiều bản nháp và AI BYOK.',
+      description: 'Không gian căn chỉnh tin nhắn văn bản thuần cho LINE với 3 độ rộng bong bóng (hẹp, tiêu chuẩn, rộng) cập nhật tức thì. Tính độ rộng từng dòng theo cụm ký tự gồm chữ Hoa-Việt-Latin, dấu câu toàn giác và emoji ghép; tích hợp ngắt dòng thông minh cho danh sách, ngắt toàn văn, lưu nhiều bản nháp cục bộ và tùy chọn AI (Gemini, OpenAI, Claude) bằng khóa API riêng.',
+      highlights: [
+        'Xem trước 3 độ rộng bong bóng LINE theo thời gian thực và cảnh báo dòng dễ tràn',
+        'Ngắt dòng thông minh và ngắt toàn văn theo quy tắc, xem trước an toàn trước khi lưu',
+        'Lưu nhiều bản nháp trên trình duyệt, giao diện đa ngôn ngữ và hỗ trợ AI BYOK',
+      ],
+      privacy: 'Bản nháp và ngắt dòng theo quy tắc xử lý hoàn toàn trên trình duyệt; khóa API tùy chọn chỉ lưu trong localStorage và gọi trực tiếp nhà cung cấp bạn chọn.',
+    },
   },
 };

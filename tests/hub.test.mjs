@@ -33,8 +33,8 @@ import { LOCALE_ID } from '../js/locales/id.js';
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
 
-test('Catalog contains all 19 tools with unique IDs, valid URLs, and existing icons', () => {
-  assert.equal(TOOLS_CATALOG.length, 19);
+test('Catalog contains all 20 tools with unique IDs, valid URLs, and existing icons', () => {
+  assert.equal(TOOLS_CATALOG.length, 20);
 
   const ids = new Set();
   const validCategories = new Set(CATEGORIES.filter((c) => c.id !== 'all').map((c) => c.id));
@@ -138,10 +138,10 @@ test('Changing the language select updates the rendered hub in all eight locales
 
 test('Catalog statistics match STACK_BASE_TOOLS_CATALOG.md counts', () => {
   const stats = computeCatalogStats(TOOLS_CATALOG);
-  assert.equal(stats.total, 19);
-  assert.equal(stats.stackBase, 19);
+  assert.equal(stats.total, 20);
+  assert.equal(stats.stackBase, 20);
   assert.equal(stats.external, 0);
-  assert.equal(stats.web, 16);
+  assert.equal(stats.web, 17);
   assert.equal(stats.pwa, 13);
   assert.equal(stats.extension, 6);
   assert.equal(stats.android, 1);
@@ -151,12 +151,13 @@ test('Catalog statistics match STACK_BASE_TOOLS_CATALOG.md counts', () => {
   assert.equal(isStackBaseDomain('https://textview.stack-base.com/'), true);
   assert.equal(isStackBaseDomain('https://palette.stack-base.com/'), true);
   assert.equal(isStackBaseDomain('https://rentbill.stack-base.com/'), true);
+  assert.equal(isStackBaseDomain('https://bubble.stack-base.com/'), true);
   assert.equal(isStackBaseDomain('https://stack-base.com/'), true);
   assert.equal(isStackBaseDomain('https://example.github.io/demo/'), false);
 
   const stackBaseOnly = filterAndSortTools(TOOLS_CATALOG, { domainScope: 'stack-base' });
   const externalOnly = filterAndSortTools(TOOLS_CATALOG, { domainScope: 'external' });
-  assert.equal(stackBaseOnly.length, 19);
+  assert.equal(stackBaseOnly.length, 20);
   assert.deepEqual(externalOnly, []);
 });
 
@@ -173,6 +174,9 @@ test('Search matches Chinese keywords, English names, domains, and multi-token q
 
   const eatResults = filterAndSortTools(TOOLS_CATALOG, { query: 'eat.stack-base.com' });
   assert.equal(eatResults[0].id, 'what-to-eat');
+
+  const bubbleResults = filterAndSortTools(TOOLS_CATALOG, { query: 'bubble.stack-base.com' });
+  assert.equal(bubbleResults[0].id, 'line-msg-width-sim');
 
   const androidResults = filterAndSortTools(TOOLS_CATALOG, { platforms: ['android'] });
   assert.equal(androidResults.length, 1);

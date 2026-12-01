@@ -11,7 +11,7 @@ export const SITE_META = {
   url: 'https://stack-base.com/',
   author: 'Bruce Yang',
   githubProfile: 'https://github.com/bruce-yang-422',
-  catalogUpdated: '2026-11-30',
+  catalogUpdated: '2026-12-01',
   defaultPins: ['parchment', 'pdf-batch-unlocker', 'blankflow', 'switch-image'],
 };
 
@@ -715,5 +715,43 @@ export const TOOLS_CATALOG = [
     isWebApp: true,
     tech: ['HTML', 'CSS', 'Vanilla JS', 'SVG'],
     keywords: ["紙張","紙尺","相片","印刷","DPI","paper","A4","photo","pixels"],
+  },
+  {
+    id: 'line-msg-width-sim',
+    name: { zh: 'LINE 訊息排版', en: 'LINE Message Layout' },
+    subtitle: { zh: '氣泡預覽、逐行寬度分析與智慧拆行', en: 'Chat Bubble Preview, Width Check & Smart Wrapping' },
+    category: 'text',
+    url: 'https://bubble.stack-base.com/',
+    repo: 'https://github.com/bruce-yang-422/line-msg-width-sim',
+    icon: 'assets/tools/line-msg-width-sim.svg',
+    accent: '#06C755',
+    platforms: ['web'],
+    isWebApp: true,
+    summary: {
+      zh: '發送前即時預覽 LINE 訊息氣泡與逐行寬度，一鍵智慧拆行、管理多份草稿，並支援 BYOK AI 斷行。',
+      en: 'Preview LINE chat bubbles and per-line widths before sending, apply smart line breaks, manage drafts, and optionally use BYOK AI.',
+    },
+    description: {
+      zh: '專為 LINE 純文字通知打造的排版工作區，提供窄版、標準、寬版三種氣泡即時預覽，並以字素叢集估算中英混排、全形標點與複合 Emoji 寬度；內建條列優先的「智慧拆行」與「全文拆行」、多份草稿暫存，並可自備 Gemini、OpenAI 或 Claude 金鑰輔助斷行。',
+      en: 'A plain-text layout workspace for LINE messages with narrow, standard, and wide chat bubble previews. Estimates per-line widths by grapheme clusters across CJK, Latin, full-width punctuation, and compound emoji, with rule-based Smart Wrap, Wrap All, multiple local drafts, and optional BYOK Gemini, OpenAI, or Claude wrapping.',
+    },
+    highlights: {
+      zh: [
+        '窄版、標準、寬版三種 LINE 氣泡即時預覽與逐行折行警示',
+        '規則式「智慧拆行」與「全文拆行」，預覽確認後才取代原文',
+        '支援多份本機草稿、中英日介面及自備 API 金鑰 AI 拆行',
+      ],
+      en: [
+        'Real-time narrow, standard, and wide LINE bubble previews with wrap alerts',
+        'Rule-based Smart Wrap and Wrap All with safe preview before saving',
+        'Multiple browser drafts, zh/en/ja UI, and optional BYOK AI line breaking',
+      ],
+    },
+    privacy: {
+      zh: '草稿與規則式拆行完全在瀏覽器本機處理；選用的 AI 金鑰僅存於 localStorage，呼叫時直接傳送給所選服務。',
+      en: 'Drafts and rule-based wrapping run locally in your browser; optional BYOK API keys stay in localStorage and call your chosen provider directly.',
+    },
+    tech: ['HTML', 'Tailwind CSS', 'Vanilla JS', 'BYOK AI'],
+    keywords: ['line', '訊息', '排版', '氣泡', '換行', '拆行', '斷行', '寬度', '文案', 'bubble', 'wrap', 'message', 'layout', 'ai', 'emoji'],
   },
 ];

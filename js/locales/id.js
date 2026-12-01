@@ -281,5 +281,17 @@ export const LOCALE_ID = {
       highlights: ['Kelola beberapa jaringan yang sering dipakai', 'Ekspor kartu A4 atau A5, PDF, PNG transparan, SVG, dan EPS K100', 'Impor data Excel atau Numbers dan cadangkan ke CSV'],
       privacy: 'Nama jaringan (SSID) dan kata sandi diubah menjadi kode QR di browser tanpa dikirim ke server.',
     },
+    'line-msg-width-sim': {
+      name: 'Tata Letak Pesan LINE',
+      subtitle: 'Pratinjau gelembung chat, cek lebar baris, dan pemotongan cerdas',
+      summary: 'Pratinjau gelembung pesan LINE dan lebar tiap baris sebelum dikirim, lengkap dengan pemotongan cerdas, banyak draf, dan AI BYOK.',
+      description: 'Ruang kerja untuk merapikan pesan teks polos LINE dengan pratinjau gelembung sempit, standar, dan lebar secara langsung. Menghitung lebar tiap baris berdasarkan klaster grafem untuk teks CJK, Latin, tanda baca lebar penuh, dan emoji majemuk; menyediakan pemotongan cerdas, potong semua baris, penyimpanan banyak draf lokal, serta dukungan opsional AI (Gemini, OpenAI, Claude) dengan kunci API sendiri.',
+      highlights: [
+        'Pratinjau langsung tiga lebar gelembung LINE dengan penanda baris yang berpotensi terpotong',
+        'Pemotongan baris berbasis aturan yang bisa ditinjau sebelum mengganti teks asli',
+        'Simpan banyak draf di browser, antarmuka multibahasa, dan opsi pemotongan AI BYOK',
+      ],
+      privacy: 'Draf dan pemotongan berbasis aturan diproses sepenuhnya di browser; kunci API opsional hanya disimpan di localStorage dan dikirim langsung ke penyedia pilihan Anda saat dipakai.',
+    },
   },
 };
