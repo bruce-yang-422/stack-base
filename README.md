@@ -116,19 +116,36 @@ npm run dev
 
 ## 專案結構與維護
 
-- [index.html](index.html)：主頁面結構、SEO 中繼資料與無閃白主題初始化
-- [css/styles.css](css/styles.css)：淺色／深色設計系統與響應式版面樣式
-- [js/tools-data.js](js/tools-data.js)：所有收錄工具的中英文資料與分類定義（單一資料來源）
-- [js/i18n.js](js/i18n.js)：繁體中文／英文介面文案字典
-- [js/search.js](js/search.js)：關鍵字搜尋評分、分類／平台／網域篩選與排序邏輯
-- [js/storage.js](js/storage.js)：`localStorage` 偏好讀寫與 JSON 備份還原
-- [js/pwa.js](js/pwa.js) 與 [sw.js](sw.js)：PWA 安裝提示、離線偵測與受控版本更新（`SKIP_WAITING`）
-- [js/app.js](js/app.js)：主介面渲染與互動事件控制
-- [manifest.webmanifest](manifest.webmanifest)、[offline.html](offline.html)、[404.html](404.html)：PWA 設定與備援頁面
-- [tests/hub.test.mjs](tests/hub.test.mjs) 與 [tests/extension.test.mjs](tests/extension.test.mjs)：主站與擴充功能自動化測試
-- [browser-extension/README.md](browser-extension/README.md)：Chrome／Edge Manifest V3 瀏覽器擴充功能原始碼與說明
-- [scripts/sync-extension.mjs](scripts/sync-extension.mjs) 與 [scripts/build-extension.mjs](scripts/build-extension.mjs)：擴充功能目錄同步與 `dist/`／`.zip` 打包腳本
-- [.github/workflows/pages.yml](.github/workflows/pages.yml)：GitHub Actions 自動測試與 GitHub Pages 部署流程
+```text
+stack-base/
+├── .github/
+│   └── workflows/
+│       └── pages.yml             # 自動測試與 GitHub Pages 部署
+├── assets/
+│   └── tools/                   # 工具圖示
+├── browser-extension/           # Chrome／Edge Manifest V3 擴充功能
+│   └── README.md                # 擴充功能開發與安裝說明
+├── css/
+│   └── styles.css               # 淺色／深色主題與響應式版面
+├── js/
+│   ├── app.js                   # 主介面渲染與互動事件
+│   ├── i18n.js                  # 介面翻譯與語系管理
+│   ├── pwa.js                   # PWA 安裝提示、離線偵測與更新
+│   ├── search.js                # 搜尋評分、篩選與排序
+│   ├── storage.js               # localStorage 偏好與 JSON 備份
+│   └── tools-data.js            # 工具資料與分類的單一來源
+├── scripts/
+│   ├── sync-extension.mjs       # 同步擴充功能的工具資料與圖示
+│   └── build-extension.mjs      # 建置 dist/ 並打包 ZIP
+├── tests/
+│   ├── extension.test.mjs       # 擴充功能自動化測試
+│   └── hub.test.mjs             # 主站自動化測試
+├── index.html                   # 首頁、SEO 與主題初始化
+├── manifest.webmanifest         # PWA 設定
+├── offline.html                 # 離線備援頁面
+├── 404.html                     # 找不到頁面時的備援
+└── sw.js                        # Service Worker 快取與版本更新（SKIP_WAITING）
+```
 
 ### 新增或更新工具
 
