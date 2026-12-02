@@ -37,11 +37,10 @@ venv/
 Thumbs.db
 Desktop.ini
 
-# Browser extension build output and release archives (keep release notes markdown)
+# Browser extension build output and local release files
 dist/
 browser-extension/dist/
-browser-extension/releases/*
-!browser-extension/releases/*.md
+/browser-extension/releases/
 
 # Temporary files
 *.tmp
