@@ -4,7 +4,9 @@
  * and chrome.storage.local for high-frequency usage/recent logs.
  */
 
-import { SITE_META, TOOLS_CATALOG } from './tools-data.js';
+import { SITE_META, WEB_TOOLS_CATALOG as TOOLS_CATALOG } from './tools-data.js';
+
+export const VIEW_COLUMNS = { icons: 4, 'icons-3': 3, 'icons-2': 2, cards: 2, list: 1 };
 
 export const SYNC_KEY = 'stackBaseExtSettings';
 export const LOCAL_KEY = 'stackBaseExtActivity';
@@ -27,7 +29,7 @@ export function createDefaultSettings() {
     version: 1,
     theme: 'system',          // 'system' | 'light' | 'dark'
     lang: 'zh',               // 'zh' | 'en'
-    view: 'icons',            // 'icons' (4xN square) | 'cards' (2xN) | 'list' (1xN)
+    view: 'icons',
     sort: 'default',          // 'default' | 'frequent' | 'recent' | 'alpha'
     openInBackground: false,  // false = foreground new tab, true = background new tab
     closePopupOnLaunch: true, // close popup immediately after opening tool
@@ -122,7 +124,7 @@ export function sanitizeSettings(raw) {
 
   if (['system', 'light', 'dark'].includes(raw.theme)) base.theme = raw.theme;
   if (['zh', 'en'].includes(raw.lang)) base.lang = raw.lang;
-  if (['icons', 'cards', 'list'].includes(raw.view)) {
+  if (Object.keys(VIEW_COLUMNS).includes(raw.view)) {
     base.view = raw.view;
   } else if (raw.view === 'grid') {
     base.view = 'icons';

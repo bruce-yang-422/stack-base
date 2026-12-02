@@ -847,3 +847,10 @@ export const TOOLS_CATALOG = [
     keywords: ['匯率', '台幣', '日幣', '日圓', '美金', '美元', '換匯', '台銀', '央行', '外幣', 'fx', 'rate', 'currency', 'twd', 'jpy', 'usd'],
   },
 ];
+
+// Launchable web tools used by surfaces such as the Stack Base browser
+// extension. Product pages for extension-only or desktop-only software are
+// intentionally excluded even when they live on a stack-base.com subdomain.
+export const WEB_TOOLS_CATALOG = TOOLS_CATALOG.filter(
+  (tool) => tool.isWebApp === true || tool.platforms?.includes('web')
+);

@@ -4,8 +4,11 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-import { TOOLS_CATALOG } from '../js/tools-data.js';
-import { TOOLS_CATALOG as EXT_TOOLS_CATALOG } from '../browser-extension/shared/tools-data.js';
+import { TOOLS_CATALOG, WEB_TOOLS_CATALOG } from '../js/tools-data.js';
+import {
+  TOOLS_CATALOG as EXT_FULL_CATALOG,
+  WEB_TOOLS_CATALOG as EXT_TOOLS_CATALOG,
+} from '../browser-extension/shared/tools-data.js';
 import {
   THEME_MODES,
   resolveThemeMode,
@@ -68,15 +71,25 @@ test('Manifest V3 structure, locales, icons, and referenced files are valid', ()
   }
 });
 
-test('Extension catalog and tool icons stay synced with web hub', () => {
-  assert.equal(EXT_TOOLS_CATALOG.length, TOOLS_CATALOG.length);
-  for (let i = 0; i < TOOLS_CATALOG.length; i++) {
-    assert.equal(EXT_TOOLS_CATALOG[i].id, TOOLS_CATALOG[i].id);
-    assert.equal(EXT_TOOLS_CATALOG[i].url, TOOLS_CATALOG[i].url);
+test('Extension catalog stays synced and only exposes launchable web tools', () => {
+  assert.equal(EXT_FULL_CATALOG.length, TOOLS_CATALOG.length);
+  assert.equal(EXT_TOOLS_CATALOG.length, WEB_TOOLS_CATALOG.length);
+  assert.ok(EXT_TOOLS_CATALOG.length < EXT_FULL_CATALOG.length);
+  for (let i = 0; i < WEB_TOOLS_CATALOG.length; i++) {
+    assert.equal(EXT_TOOLS_CATALOG[i].id, WEB_TOOLS_CATALOG[i].id);
+    assert.equal(EXT_TOOLS_CATALOG[i].url, WEB_TOOLS_CATALOG[i].url);
+    assert.ok(EXT_TOOLS_CATALOG[i].isWebApp || EXT_TOOLS_CATALOG[i].platforms.includes('web'));
     assert.ok(
       fs.existsSync(path.join(EXT_ROOT, EXT_TOOLS_CATALOG[i].icon)),
       `Missing extension tool icon: ${EXT_TOOLS_CATALOG[i].icon}`
     );
+  }
+
+  for (const excludedId of ['textview', 'cookie-manager', 'twd-rate-pulse']) {
+    assert.ok(!EXT_TOOLS_CATALOG.some((tool) => tool.id === excludedId));
+  }
+  for (const addedId of ['date-calculator', 'tw-id-photo-diy']) {
+    assert.ok(EXT_TOOLS_CATALOG.some((tool) => tool.id === addedId));
   }
 });
 
@@ -147,7 +160,7 @@ test('Extension storage mutations: pin ordering, hide toggle, custom tools CRUD,
   assert.equal(settings.customTools.length, 1);
 
   const allTools = buildAllTools(settings.customTools, '../');
-  assert.equal(allTools.length, TOOLS_CATALOG.length + 1);
+  assert.equal(allTools.length, WEB_TOOLS_CATALOG.length + 1);
 
   settings = togglePin(settings, added.tool.id).settings;
   assert.ok(settings.pins.includes(added.tool.id));

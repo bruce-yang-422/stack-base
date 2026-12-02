@@ -2,7 +2,7 @@
  * Stack Base Extension — Options Settings Page Controller
  */
 
-import { CATEGORIES, TOOLS_CATALOG } from '../shared/tools-data.js';
+import { CATEGORIES, WEB_TOOLS_CATALOG as TOOLS_CATALOG } from '../shared/tools-data.js';
 import { extractDomain } from '../shared/search.js';
 import { EXT_I18N } from '../shared/ext-i18n.js';
 import {
@@ -221,7 +221,9 @@ function renderCopyAndControls() {
     list: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="4" rx="1"/><rect x="3" y="10" width="18" height="4" rx="1"/><rect x="3" y="16" width="18" height="4" rx="1"/></svg>',
   };
   const viewModes = [
-    { id: 'icons', label: copy.optViewIcons },
+    { id: 'icons', label: copy.viewModeName.icons },
+    { id: 'icons-3', label: copy.viewModeName['icons-3'] },
+    { id: 'icons-2', label: copy.viewModeName['icons-2'] },
     { id: 'cards', label: copy.optViewCards },
     { id: 'list', label: copy.optViewList },
   ];
@@ -229,7 +231,7 @@ function renderCopyAndControls() {
     .map(
       (item) => `
       <button type="button" class="seg-btn" data-view-option="${item.id}" aria-pressed="${settings.view === item.id}">
-        ${viewIcons[item.id]}
+        ${viewIcons[item.id] ?? viewIcons.icons}
         <span>${escapeHtml(item.label)}</span>
       </button>
     `

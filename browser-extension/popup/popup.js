@@ -7,6 +7,7 @@ import { extractDomain, filterAndSortTools } from '../shared/search.js';
 import { EXT_I18N } from '../shared/ext-i18n.js';
 import {
   SYNC_KEY,
+  VIEW_COLUMNS,
   buildAllTools,
   getOrderedTools,
   loadExtensionState,
@@ -48,7 +49,7 @@ const dom = {
   toastPill: document.getElementById('toastPill'),
 };
 
-const VIEW_ORDER = ['icons', 'cards', 'list'];
+const VIEW_ORDER = Object.keys(VIEW_COLUMNS);
 
 const ICONS = {
   icons: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="5" height="5" rx="1"/><rect x="10" y="3" width="5" height="5" rx="1"/><rect x="17" y="3" width="4" height="5" rx="1"/><rect x="3" y="10" width="5" height="5" rx="1"/><rect x="10" y="10" width="5" height="5" rx="1"/><rect x="17" y="10" width="4" height="5" rx="1"/><rect x="3" y="17" width="5" height="4" rx="1"/><rect x="10" y="17" width="5" height="4" rx="1"/><rect x="17" y="17" width="4" height="4" rx="1"/></svg>',
@@ -137,6 +138,7 @@ function renderStaticCopy() {
   document.documentElement.lang = settings.lang === 'zh' ? 'zh-TW' : 'en';
   dom.searchInput.placeholder = copy.searchPlaceholder;
   dom.openHubBtn.title = copy.openWebHub;
+  dom.openHubBtn.setAttribute('aria-label', copy.openWebHub);
   dom.openOptionsBtn.title = copy.openOptions;
   dom.recentTitle.textContent = copy.recentTitle;
   dom.emptyTitle.textContent = copy.emptyTitle;
@@ -145,7 +147,7 @@ function renderStaticCopy() {
 
   const mode = VIEW_ORDER.includes(settings.view) ? settings.view : 'icons';
   const modeLabel = copy.viewModeName[mode];
-  dom.toggleViewBtn.innerHTML = ICONS[mode];
+  dom.toggleViewBtn.innerHTML = ICONS[mode] ?? ICONS.icons;
   dom.toggleViewBtn.title = copy.viewButtonTitle(modeLabel);
   dom.toggleViewBtn.setAttribute('aria-label', copy.viewButtonTitle(modeLabel));
 }
@@ -209,6 +211,7 @@ function renderTools() {
 
   dom.searchClearBtn.hidden = activeQuery.trim() === '';
   dom.toolsList.dataset.view = settings.view;
+  dom.toolsList.style.setProperty('--view-columns', VIEW_COLUMNS[settings.view]);
 
   if (renderedTools.length === 0) {
     dom.toolsList.innerHTML = '';
@@ -397,7 +400,7 @@ function bindEvents() {
   });
 
   document.addEventListener('keydown', (e) => {
-    const cols = settings.view === 'icons' ? 4 : settings.view === 'cards' ? 2 : 1;
+    const cols = VIEW_COLUMNS[settings.view];
     if (e.key === 'ArrowRight') {
       if (document.activeElement !== dom.searchInput || activeQuery === '') {
         e.preventDefault();

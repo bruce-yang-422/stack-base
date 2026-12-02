@@ -11,14 +11,14 @@
 <p align="center">
   <a href="https://stack-base.com/"><strong>立即使用</strong></a> ·
   <a href="https://stack-base.com/?view=compact">精簡清單檢視</a> ·
-  <a href="https://github.com/bruce-yang-422/stack-base/releases/tag/ext-v1.0.0">下載瀏覽器擴充功能</a> ·
+  <a href="https://github.com/bruce-yang-422/stack-base/releases/download/ext-v1.1.0/stack-base-extension-v1.1.0.zip">下載瀏覽器擴充功能</a> ·
   <a href="https://github.com/bruce-yang-422/stack-base/issues">回報問題</a>
 </p>
 
 <p align="center">
   <a href="https://stack-base.com/"><img alt="部署：GitHub Pages" src="https://img.shields.io/badge/部署-GitHub%20Pages-222222?logo=github" /></a>
   <a href="manifest.webmanifest"><img alt="PWA：支援離線" src="https://img.shields.io/badge/PWA-支援離線-2563EB" /></a>
-  <a href="https://github.com/bruce-yang-422/stack-base/releases/tag/ext-v1.0.0"><img alt="擴充功能：ext-v1.0.0" src="https://img.shields.io/badge/Chrome%20%2F%20Edge%20擴充功能-v1.0.0-7C3AED" /></a>
+  <a href="https://github.com/bruce-yang-422/stack-base/releases/tag/ext-v1.1.0"><img alt="擴充功能：ext-v1.1.0" src="https://img.shields.io/badge/Chrome%20%2F%20Edge%20擴充功能-v1.1.0-7C3AED" /></a>
   <img alt="技術：原生前端" src="https://img.shields.io/badge/HTML%20%2F%20CSS%20%2F%20ES%20Modules-零建置-059669" />
   <img alt="工具生態：25 款" src="https://img.shields.io/badge/工具生態-25%20款-475569" />
 </p>
@@ -93,7 +93,7 @@
 
 提供獨立的 Manifest V3 瀏覽器擴充版本，支援正方形圖示（`4×N`）／雙欄小卡（`2×N`）／單欄清單（`1×N`）、獨立工具顯示開關、拖曳排序、亮色／暗色／系統同步主題、自訂網址與網頁右鍵選單：
 
-1. 前往 [GitHub Releases (`ext-v1.0.0`)](https://github.com/bruce-yang-422/stack-base/releases/tag/ext-v1.0.0) 下載 `stack-base-extension-v1.0.0.zip` 並解壓縮。
+1. 下載 [stack-base-extension-v1.1.0.zip](https://github.com/bruce-yang-422/stack-base/releases/download/ext-v1.1.0/stack-base-extension-v1.1.0.zip) 並解壓縮。
 2. 開啟 `chrome://extensions/`（Edge 為 `edge://extensions/`），啟用右上角「**開發人員模式**」。
 3. 點選「**載入未封裝項目**」選擇解壓縮資料夾即可使用；詳細說明見 [browser-extension/README.md](browser-extension/README.md)。
 
