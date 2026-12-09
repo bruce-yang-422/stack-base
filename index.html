@@ -16,14 +16,6 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="Stack Base" />
   <link rel="canonical" href="https://stack-base.com/" />
-  <link rel="alternate" hreflang="zh-Hant-TW" href="https://stack-base.com/" />
-  <link rel="alternate" hreflang="en" href="https://stack-base.com/?lang=en" />
-  <link rel="alternate" hreflang="ja" href="https://stack-base.com/?lang=ja" />
-  <link rel="alternate" hreflang="zh-Hans" href="https://stack-base.com/?lang=zh-CN" />
-  <link rel="alternate" hreflang="ko" href="https://stack-base.com/?lang=ko" />
-  <link rel="alternate" hreflang="vi" href="https://stack-base.com/?lang=vi" />
-  <link rel="alternate" hreflang="th" href="https://stack-base.com/?lang=th" />
-  <link rel="alternate" hreflang="x-default" href="https://stack-base.com/" />
 
   <!-- Icons & PWA -->
   <link rel="icon" href="icons/icon.svg" type="image/svg+xml" />
@@ -588,8 +580,7 @@
         </div>
 
         <div id="toolsGrid" class="tools-grid" data-view="showcase">
-          <noscript>
-            <div style="grid-column: 1 / -1; padding: 20px; background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: 14px;">
+            <div id="staticToolCatalog" style="grid-column: 1 / -1; padding: 20px; background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: 14px;">
               <h2>Stack Base 收錄工具目錄（23 款）</h2>
               <ul>
                 <li><a href="https://blankflow.stack-base.com/">BlankFlow</a> — 保留社群貼文空白行、中英數留白、全半形轉換與字數統計</li>
@@ -617,7 +608,6 @@
                 <li><a href="https://bookmark-audit.stack-base.com/">書籤檢測分類工作室</a> — 批次檢測書籤連結、擷取摘要並整理標籤與資料夾</li>
               </ul>
             </div>
-          </noscript>
         </div>
 
         <div id="emptyState" class="empty-state" hidden>
@@ -723,6 +713,17 @@
           </div>
         </div>
       </div>
+    </section>
+    <section class="container tool-guide" id="tool-guide" lang="zh-Hant-TW" aria-labelledby="tool-guide-title">
+      <h2 id="tool-guide-title">依需求挑選 Stack Base 工具</h2>
+      <dl>
+        <dt>處理 PDF 或準備證件照</dt>
+        <dd>合併、分割或旋轉文件可用 <a href="https://pdf.stack-base.com/">PDF 本機工具箱</a>。要裁切台灣證件照並排版成 4×6 吋沖印檔，可用 <a href="https://idphoto.stack-base.com/">台灣證件照 DIY</a>。</dd>
+        <dt>整理書籤或移除網址追蹤參數</dt>
+        <dd>批次檢查書籤連結、整理標籤與資料夾可用 Chrome／Edge 擴充功能 <a href="https://bookmark-audit.stack-base.com/">Bookmark Audit Studio</a>。只需要移除 UTM 等追蹤參數時，可直接開啟 <a href="https://cleanlink.stack-base.com/">Clean URL</a>。</dd>
+        <dt>「本機優先」代表什麼？</dt>
+        <dd>Stack Base 入口將釘選與偏好保存在目前的瀏覽器。各工具的網路需求依功能而異。例如 Bookmark Audit Studio 會連線至目標網站檢查書籤，啟用選用 AI 功能時會將選取的書籤資料傳給設定的供應商。</dd>
+      </dl>
     </section>
   </main>
 

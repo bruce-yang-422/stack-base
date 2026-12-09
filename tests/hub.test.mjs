@@ -315,7 +315,6 @@ test('HTML DOM IDs, Service Worker precache assets, and PWA manifest are consist
 
   // SEO metadata & structured data (@graph) consistency checks
   assert.ok(html.includes('rel="canonical" href="https://stack-base.com/"'), 'Missing canonical link');
-  assert.ok(html.includes('hreflang="zh-Hant-TW"'), 'Missing hreflang alternate link');
   assert.ok(html.includes('property="og:image" content="https://stack-base.com/assets/og-image.jpg"'), 'Missing og:image');
   assert.ok(html.includes('name="twitter:card" content="summary_large_image"'), 'Missing twitter summary_large_image');
 
@@ -328,8 +327,11 @@ test('HTML DOM IDs, Service Worker precache assets, and PWA manifest are consist
   assert.equal(itemList.numberOfItems, TOOLS_CATALOG.length);
   assert.equal(itemList.itemListElement.length, TOOLS_CATALOG.length);
   const ldUrls = new Set(itemList.itemListElement.map((el) => el.item.url));
+  const staticCatalog = html.match(/<div id="staticToolCatalog"[^>]*>([\s\S]*?)<\/div>/);
+  assert.ok(staticCatalog, 'Missing static tool catalog');
+  assert.ok(!html.match(/<noscript\b[^>]*>[\s\S]*?id="staticToolCatalog"[\s\S]*?<\/noscript>/i), 'The static catalog should be available in the initial HTML');
   for (const tool of TOOLS_CATALOG) {
     assert.ok(ldUrls.has(tool.url), `JSON-LD ItemList missing tool URL: ${tool.url}`);
-    assert.ok(html.includes(`href="${tool.url}"`), `Static HTML noscript fallback missing tool link: ${tool.url}`);
+    assert.ok(staticCatalog[1].includes(`href="${tool.url}"`), `Static catalog missing tool link: ${tool.url}`);
   }
 });

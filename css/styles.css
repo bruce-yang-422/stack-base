@@ -2261,6 +2261,24 @@ kbd {
 /* ==========================================================================
    Footer & Toasts
    ========================================================================== */
+.tool-guide {
+  margin-block: 2rem;
+  line-height: 1.65;
+}
+
+.tool-guide dt {
+  margin-top: 1rem;
+  font-weight: 700;
+}
+
+.tool-guide dd {
+  margin-inline-start: 0;
+}
+
+.tool-guide a {
+  text-decoration: underline;
+}
+
 .site-footer {
   border-top: 1px solid var(--border-subtle);
   background: var(--bg-surface);
