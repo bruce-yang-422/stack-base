@@ -2266,13 +2266,21 @@ kbd {
   line-height: 1.65;
 }
 
-.tool-guide dt {
-  margin-top: 1rem;
-  font-weight: 700;
+.tool-guide-card {
+  min-width: 0;
+  padding: 14px 16px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-canvas);
 }
 
-.tool-guide dd {
-  margin-inline-start: 0;
+.tool-guide-card ul {
+  margin: 8px 0 0;
+  padding-inline-start: 1.2em;
+}
+
+.tool-guide-card li + li {
+  margin-top: 6px;
 }
 
 .tool-guide a {
