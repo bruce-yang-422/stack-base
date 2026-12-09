@@ -1,4 +1,4 @@
-const CACHE_NAME = 'stack-base-hub-v25';
+const CACHE_NAME = 'stack-base-hub-v26';
 
 const PRECACHE_ASSETS = [
   './',
@@ -27,6 +27,7 @@ const PRECACHE_ASSETS = [
   './icons/icon-maskable-512.png',
   './assets/tools/accounting_hr_forms.png',
   './assets/tools/blankflow.png',
+  './assets/tools/bookmark-audit-studio.svg',
   './assets/tools/clean_url_extension.png',
   './assets/tools/CookieManager.png',
   './assets/tools/image_palette_studio.png',

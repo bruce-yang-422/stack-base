@@ -768,6 +768,36 @@ export const TOOLS_CATALOG = [
 
   // Links & Browser (連結與瀏覽器)
   {
+    id: 'bookmark-audit-studio',
+    name: { zh: '書籤檢測分類工作室', en: 'Bookmark Audit Studio' },
+    subtitle: { zh: '書籤檢測與分類擴充功能', en: 'Bookmark Auditing & Organization Extension' },
+    category: 'browser',
+    url: 'https://bookmark-audit.stack-base.com/',
+    repo: 'https://github.com/bruce-yang-422/bookmark-audit-studio',
+    icon: 'assets/tools/bookmark-audit-studio.svg',
+    accent: '#4F6BF6',
+    platforms: ['extension'],
+    isWebApp: false,
+    summary: {
+      zh: '批次檢測書籤連結、擷取摘要並整理標籤與資料夾。',
+      en: 'Check bookmark links in bulk, extract summaries, and organize tags and folders.',
+    },
+    description: {
+      zh: '在 Chrome／Edge 工作台匯入、檢查與整理書籤，支援多種匯出格式及選用 AI 分類建議。',
+      en: 'Import, audit, and organize bookmarks in Chrome or Edge, with multiple export formats and optional AI suggestions.',
+    },
+    highlights: {
+      zh: ['批次檢測連結與擷取摘要', '整理標籤及瀏覽器資料夾', '匯出 CSV、JSON、Markdown 或書籤 HTML'],
+      en: ['Bulk link checks and summaries', 'Tag and browser folder management', 'CSV, JSON, Markdown, and bookmark HTML exports'],
+    },
+    privacy: {
+      zh: '工作台資料儲存在本機。檢測會連線至目標網站，選用 AI 時會將選取的書籤資料送給指定供應商。',
+      en: 'Workspace data is stored locally. Link checks contact target sites, and optional AI sends selected bookmark data to the configured provider.',
+    },
+    tech: ['Chrome MV3', 'IndexedDB', 'Vue 3'],
+    keywords: ['書籤', '失效連結', '標籤', 'bookmark', 'audit', 'dead links'],
+  },
+  {
     id: 'CookieManager',
     name: { zh: 'Cookie Manager', en: 'Cookie Manager' },
     subtitle: { zh: '網站 Cookie 檢視與匯出擴充', en: 'Browser Cookie Inspector & Exporter' },

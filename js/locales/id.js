@@ -132,6 +132,14 @@ export const LOCALE_ID = {
     android: 'Aplikasi Android',
   },
   tools: {
+    'bookmark-audit-studio': {
+      name: 'Bookmark Audit Studio',
+      subtitle: 'Ekstensi Pemeriksaan dan Pengelolaan Markah',
+      summary: 'Periksa tautan markah secara massal, ambil ringkasan, serta atur label dan folder.',
+      description: 'Impor, periksa, dan atur markah di Chrome atau Edge, dengan beberapa format ekspor dan saran AI opsional.',
+      highlights: ['Pemeriksaan tautan dan ringkasan massal', 'Pengelolaan label dan folder peramban', 'Ekspor CSV, JSON, Markdown, dan HTML markah'],
+      privacy: 'Data disimpan secara lokal. Pemeriksaan menghubungi situs tujuan, dan fitur AI opsional mengirim data markah terpilih ke penyedia yang dikonfigurasi.',
+    },
     english_case_converter: {
       name: "Pengubah Huruf Besar dan Kecil",
       subtitle: "Format teks bahasa Inggris dan nama variabel",
