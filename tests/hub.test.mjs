@@ -164,7 +164,7 @@ test('Changing the language select updates the rendered hub in all eight locales
   }
 });
 
-test('Catalog statistics match STACK_BASE_TOOLS_CATALOG.md counts', () => {
+test('Catalog statistics match the current tool catalog', () => {
   const stats = computeCatalogStats(TOOLS_CATALOG);
   assert.equal(stats.total, 23);
   assert.equal(stats.stackBase, 23);

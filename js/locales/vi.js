@@ -11,7 +11,7 @@ export const LOCALE_VI = {
     heroBadge: 'Bộ Công Cụ Ưu Tiên Cục Bộ',
     heroTitle: 'Những công cụ tiện ích mỗi ngày, ',
     heroTitleAccent: 'tập trung tại một nơi.',
-    heroDesc: 'Tổng hợp các ứng dụng web, PWA và tiện ích mở rộng trình duyệt ưu tiên xử lý cục bộ do Bruce Yang phát triển — bao gồm văn bản, hình ảnh, biểu mẫu, PDF, mã QR và tài chính đời sống. Không cần đăng nhập, không tải dữ liệu lên máy chủ.',
+    heroDesc: 'Tổng hợp các ứng dụng web, PWA và tiện ích mở rộng trình duyệt ưu tiên xử lý cục bộ do Bruce Yang phát triển — bao gồm văn bản, hình ảnh, biểu mẫu, PDF, mã QR và tài chính đời sống. Không cần đăng nhập.',
     statTools: 'Tổng công cụ',
     statStackBase: 'stack-base.com',
     statExternal: 'GitHub Pages',

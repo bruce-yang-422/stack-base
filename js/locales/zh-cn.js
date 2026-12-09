@@ -11,7 +11,7 @@ export const LOCALE_ZH_CN = {
     heroBadge: '本地优先工具合集',
     heroTitle: '顺手的日常小工具，',
     heroTitleAccent: '汇聚在同一个入口。',
-    heroDesc: '收录由 Bruce Yang 开发的本地优先网页工具、PWA 与浏览器插件，涵盖文字阅读、图片处理、文档表单、二维码与生活理财等常用场景。免注册、数据全程在浏览器本地处理，打开即用。',
+    heroDesc: '收录由 Bruce Yang 开发的本地优先网页工具、PWA 与浏览器插件，涵盖文字阅读、图片处理、文档表单、二维码与生活理财等常用场景。免注册，打开浏览器即可使用。',
     statTools: '收录工具',
     statStackBase: 'stack-base.com',
     statExternal: 'GitHub Pages',

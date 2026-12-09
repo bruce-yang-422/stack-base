@@ -20,20 +20,20 @@
   <a href="manifest.webmanifest"><img alt="PWA：支援離線" src="https://img.shields.io/badge/PWA-支援離線-2563EB" /></a>
   <a href="https://github.com/bruce-yang-422/stack-base/releases/tag/ext-v1.1.0"><img alt="擴充功能：ext-v1.1.0" src="https://img.shields.io/badge/Chrome%20%2F%20Edge%20擴充功能-v1.1.0-7C3AED" /></a>
   <img alt="技術：原生前端" src="https://img.shields.io/badge/HTML%20%2F%20CSS%20%2F%20ES%20Modules-零建置-059669" />
-  <img alt="工具生態：25 款" src="https://img.shields.io/badge/工具生態-25%20款-475569" />
+  <img alt="工具生態：26 款" src="https://img.shields.io/badge/工具生態-26%20款-475569" />
 </p>
 
 ---
 
 ## 專案簡介
 
-**Stack Base**（[stack-base.com](https://stack-base.com/)）是一個純前端靜態入口網站，集中介紹由 [Bruce Yang](https://github.com/bruce-yang-422) 開發的 25 款工具：包含 22 款本機優先網頁工具、PWA、Chrome／Edge 擴充功能與 Android 應用程式，以及 3 款另設介紹與下載網站的 Windows 桌面工具。使用情境涵蓋文字閱讀、圖片處理、文件表單、條碼、生活財務、影音下載、提醒與電源管理。
+**Stack Base**（[stack-base.com](https://stack-base.com/)）是一個純前端靜態入口網站，集中介紹由 [Bruce Yang](https://github.com/bruce-yang-422) 開發的 26 款工具：包含 23 款本機優先網頁工具、PWA、Chrome／Edge 擴充功能與 Android 應用程式，以及 3 款另設介紹與下載網站的 Windows 桌面工具。使用情境涵蓋文字閱讀、圖片處理、文件表單、條碼、生活財務、影音下載、提醒與電源管理。
 
 本站採用零建置原生 HTML、CSS 與 ES Modules 開發，所有偏好設定僅儲存於瀏覽器本機，不需註冊帳號、不含第三方追蹤碼，並支援安裝為 PWA 離線使用。
 
 ## 為什麼使用 Stack Base
 
-- **單一入口查找網頁工具**：將 22 款分散於各子網域的網頁、PWA、瀏覽器擴充功能與 Android 工具集中於同一頁面，並在文件中提供 3 款 Windows 桌面工具的介紹與下載入口。
+- **單一入口查找網頁工具**：將 23 款分散於各子網域的網頁、PWA、瀏覽器擴充功能與 Android 工具集中於同一頁面，並在文件中提供 3 款 Windows 桌面工具的介紹與下載入口。
 - **鍵盤優先的快速啟動體驗**：內建 `⌘K` / `Ctrl+K` 快速指令面板，支援中英文名稱、網址與功能關鍵字即時搜尋，並可將常用工具釘選到上方以數字鍵 `1`–`9` 直接開啟。
 - **雙重檢視與詳細說明**：提供「卡片檢視」與高密度 4 欄「精簡清單」（按 `V` 切換）；點選「詳細說明」即可展開工具特色、隱私運作方式、使用技術與原始碼連結。
 - **本機優先與可攜備份**：釘選清單、最近開啟與開啟次數皆保存在瀏覽器 `localStorage`，支援 JSON 匯出與還原備份。
@@ -42,7 +42,7 @@
 
 ## 收錄工具一覽
 
-工具生態共 25 款，皆提供 `*.stack-base.com` 官方入口；其中 Windows 桌面工具的網站包含產品介紹、系統需求與最新版下載連結：
+工具生態共 26 款，皆提供 `*.stack-base.com` 官方入口；其中 Windows 桌面工具的網站包含產品介紹、系統需求與最新版下載連結：
 
 | 分類 | 工具 | 網址 | 主要用途 | 支援平台 |
 | --- | --- | --- | --- | --- |
@@ -67,6 +67,7 @@
 | 生活與財務 | 今天吃什麼？ | [eat.stack-base.com](https://eat.stack-base.com/) | 212 種台灣日常外食與口袋餐廳抽籤、篩選及飲食紀錄 | 網頁版、PWA |
 | 瀏覽器擴充 | TextView（字讀） | [textview.stack-base.com](https://textview.stack-base.com/) | 擷取網頁內文套用乾淨閱讀版面，支援字型與網站規則設定 | Chrome 擴充功能 |
 | 瀏覽器擴充 | Cookie Manager | [cookie-manager.stack-base.com](https://cookie-manager.stack-base.com/) | 依網域搜尋、分類、刪除與匯出網站 Cookie | Chrome 擴充功能 |
+| 瀏覽器擴充 | 書籤檢測分類工作室（Bookmark Audit Studio） | [bookmark-audit.stack-base.com](https://bookmark-audit.stack-base.com/) | 批次檢測書籤連結、擷取摘要並整理標籤與資料夾 | Chrome／Edge 擴充功能 |
 | 瀏覽器擴充 | TWD Rate Pulse | [fxrate.stack-base.com](https://fxrate.stack-base.com/) | 台銀即時牌告、多幣別換算、央行 5 年走勢與換匯試算 | Chrome 擴充功能 |
 | Windows 桌面 | Cloud Alarm Overlay | [remind.stack-base.com](https://remind.stack-base.com/) | 本機任務、分級提醒、Google Sheets／日曆同步及健康計時工具 | Windows x64、安裝版 |
 | Windows 桌面 | 螢幕熄燈守門員 | [screenoff.stack-base.com](https://screenoff.stack-base.com/) | 讓 Windows 主機保持運作，同時依閒置狀態關閉螢幕並防止通知長時間喚醒 | Windows 10／11 x64、免安裝 |

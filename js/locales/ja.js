@@ -11,7 +11,7 @@ export const LOCALE_JA = {
     heroBadge: 'ローカル完結ツール集',
     heroTitle: '毎日使える便利なツールを、',
     heroTitleAccent: 'ひとつの入口に。',
-    heroDesc: 'Bruce Yang が開発したローカル完結の Web ツール、PWA、ブラウザ拡張機能をまとめました。テキスト・画像・帳票・PDF・QR コード・暮らしとお金まで、アカウント登録不要・データ送信なしで今すぐ使えます。',
+    heroDesc: 'Bruce Yang が開発したローカル処理を優先する Web ツール、PWA、ブラウザ拡張機能をまとめました。テキスト・画像・帳票・PDF・QR コード・暮らしとお金まで、アカウント登録不要で今すぐ使えます。',
     statTools: '収録ツール',
     statStackBase: 'stack-base.com',
     statExternal: 'GitHub Pages',

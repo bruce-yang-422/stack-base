@@ -7,7 +7,7 @@ export const LOCALE_ID = {
     heroBadge: 'Kumpulan alat dengan pemrosesan lokal',
     heroTitle: 'Beragam alat untuk kebutuhan sehari-hari, ',
     heroTitleAccent: 'semuanya di satu tempat.',
-    heroDesc: 'Temukan alat web, PWA, dan ekstensi browser buatan Bruce Yang untuk membaca teks, mengolah gambar, mengisi formulir, menangani PDF, membuat kode QR, dan mengelola keuangan sehari-hari. Langsung gunakan di browser tanpa perlu membuat akun atau mengunggah berkas.',
+    heroDesc: 'Temukan alat web, PWA, dan ekstensi browser buatan Bruce Yang untuk membaca teks, mengolah gambar, mengisi formulir, menangani PDF, membuat kode QR, dan mengelola keuangan sehari-hari. Langsung gunakan di browser tanpa perlu membuat akun.',
     statTools: 'Jumlah alat',
     statStackBase: 'stack-base.com',
     statExternal: 'GitHub Pages',

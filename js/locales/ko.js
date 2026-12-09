@@ -11,7 +11,7 @@ export const LOCALE_KO = {
     heroBadge: '로컬 우선 도구 모음',
     heroTitle: '매일 쓰는 실용 도구를, ',
     heroTitleAccent: '하나의 허브에서.',
-    heroDesc: 'Bruce Yang이 만든 로컬 우선 웹 앱, PWA, 브라우저 확장 프로그램을 한곳에 모았습니다. 문서·이미지·PDF·QR 코드·일상 금융까지 회원가입이나 서버 업로드 없이 브라우저에서 바로 사용할 수 있습니다.',
+    heroDesc: 'Bruce Yang이 만든 로컬 우선 웹 앱, PWA, 브라우저 확장 프로그램을 한곳에 모았습니다. 문서·이미지·PDF·QR 코드·일상 금융까지 회원가입 없이 브라우저에서 바로 사용할 수 있습니다.',
     statTools: '전체 도구',
     statStackBase: 'stack-base.com',
     statExternal: 'GitHub Pages',
